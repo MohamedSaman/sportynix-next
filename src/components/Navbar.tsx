@@ -45,17 +45,19 @@ export default function Navbar() {
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2">
             <motion.div
+              className="flex items-center gap-2"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
               <Image
                 src="/images/logo.png"
                 alt="Sportynix Logo"
-                width={220}
-                height={72}
-                className="h-16 md:h-18 w-auto"
+                width={40}
+                height={40}
+                className="h-10 w-auto"
                 priority
               />
+              <span className="text-white text-xl font-bold">Sportynix</span>
             </motion.div>
           </Link>
 
