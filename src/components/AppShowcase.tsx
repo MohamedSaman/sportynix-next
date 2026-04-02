@@ -9,27 +9,42 @@ const screenshots = [
   {
     id: 1,
     title: "Dashboard",
-    image: "images/image.png"
+    image: "/images/Dashboard.png"
   },
   {
     id: 2,
     title: "League & Tournaments ",
-    image: "https://placehold.co/375x812/1E293B/39FF14?text=League+&+Tournaments&font=montserrat"
+    image: "/images/League.png"
   },
   {
     id: 3,
     title: "Booking & Scheduling",
-    image: "https://placehold.co/375x812/1E293B/FF6B35?text=Booking+&+Scheduling&font=montserrat"
+    image: "/images/Booking.png"
   },
   {
     id: 4,
     title: "Profiles & Social",
-    image: "https://placehold.co/375x812/1E293B/A855F7?text=Profiles+&+Social&font=montserrat"
+    image: "/images/Profile.png"
   },
   {
     id: 5,
     title: "Challenges",
-    image: "https://placehold.co/375x812/1E293B/FFD700?text=Challenges&font=montserrat"
+    image: "/images/Challenges.png"
+  },
+  {
+    id: 6,
+    title: "Sports",
+    image: "/images/Sports.png"
+  },
+  {
+    id: 7,
+    title: "BookingSlot",
+    image: "/images/BookingSlot.png"
+  },
+  {
+    id: 8,
+    title: "Chat",
+    image: "/images/Chat.png"
   }
 ];
 
