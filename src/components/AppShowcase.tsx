@@ -9,42 +9,43 @@ const screenshots = [
   {
     id: 1,
     title: "Dashboard",
-    image: "/images/dashboard.png"
+    image: "/images/dashboard.PNG"
+    
   },
   {
     id: 2,
     title: "League & Tournaments ",
-    image: "/images/league.png"
+    image: "/images/league.PNG"
   },
   {
     id: 3,
     title: "Booking & Scheduling",
-    image: "/images/booking.png"
+    image: "/images/booking.PNG"
   },
   {
     id: 4,
     title: "Profiles & Social",
-    image: "/images/profile.png"
+    image: "/images/profile.PNG"
   },
   {
     id: 5,
     title: "Challenges",
-    image: "/images/challenges.png"
+    image: "/images/challenges.PNG"
   },
   {
     id: 6,
     title: "Sports",
-    image: "/images/sports.png"
+    image: "/images/sports.PNG"
   },
   {
     id: 7,
     title: "BookingSlot",
-    image: "/images/bookingslot.png"
+    image: "/images/bookingslot.PNG"
   },
   {
     id: 8,
     title: "Chat",
-    image: "/images/chat.png"
+    image: "/images/chat.PNG"
   }
 ];
 
