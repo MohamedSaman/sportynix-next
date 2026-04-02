@@ -178,6 +178,7 @@ export default function Hero() {
                             alt="Sportynix"
                             className="h-10 w-auto"
                           />
+                          <span className="text-white text-xl font-bold">Sportynix</span>
                         </div>
                         <div className="flex items-center gap-2">
                           <div className="w-8 h-8 bg-[#1a3d2e] rounded-full flex items-center justify-center">
