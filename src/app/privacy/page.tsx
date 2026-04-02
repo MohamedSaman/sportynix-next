@@ -251,8 +251,8 @@ export default function PrivacyPage() {
                   </p>
                   <div className="mt-4 p-6 rounded-xl glass">
                     <p className="text-white font-medium">Sportynix</p>
-                    <p className="text-gray-400 mt-2">Email: <a href="mailto:privacy@sportynix.app" className="text-[var(--brand-primary)] hover:underline">privacy@sportynix.app</a></p>
-                    <p className="text-gray-400">Support: <a href="mailto:support@sportynix.app" className="text-[var(--brand-primary)] hover:underline">support@sportynix.app</a></p>
+                    <p className="text-gray-400 mt-2">Email: <a href="mailto:privacy@sportynix.com" className="text-[var(--brand-primary)] hover:underline">privacy@sportynix.com</a></p>
+                    <p className="text-gray-400">Support: <a href="mailto:support@sportynix.com" className="text-[var(--brand-primary)] hover:underline">support@sportynix.com</a></p>
                   </div>
                 </section>
 

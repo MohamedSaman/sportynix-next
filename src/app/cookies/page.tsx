@@ -251,8 +251,8 @@ export default function CookiesPage() {
                   <h2 className="text-2xl font-bold mb-4">Contact Us</h2>
                   <p className="text-gray-400">
                     If you have questions about how we store and track data, please contact us at{" "}
-                    <a href="mailto:privacy@sportynix.app" className="text-[var(--brand-primary)] hover:underline">
-                      privacy@sportynix.app
+                    <a href="mailto:privacy@sportynix.com" className="text-[var(--brand-primary)] hover:underline">
+                      privacy@sportynix.com
                     </a>
                     {" "}or use the in-app support feature.
                   </p>
