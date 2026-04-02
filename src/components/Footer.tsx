@@ -36,7 +36,8 @@ const footerLinks = {
     { name: "Privacy Policy", href: "/privacy" },
     { name: "Terms of Service", href: "/terms" },
     { name: "Cookie Policy", href: "/cookies" },
-    { name: "GDPR", href: "/gdpr" }
+    { name: "GDPR", href: "/gdpr" },
+    { name: "Delete Account", href: "/delete-account" }
   ]
 };
 
@@ -105,7 +106,7 @@ export default function Footer() {
               </a>
               <p className="flex items-center gap-2 text-sm text-gray-400">
                 <MapPin className="w-4 h-4" />
-                Colombo, Sri Lanka
+                <a href="https://maps.app.goo.gl/Z1hWRrjYroZtTDMBA" className="text-[var(--brand-primary)] hover:underline" target="_blank" rel="noopener noreferrer">Kalagedihena, Sri Lanka</a>
               </p>
             </div>
 

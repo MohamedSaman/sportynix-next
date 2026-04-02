@@ -109,8 +109,7 @@ export default function PrivacyPage() {
                     <ul className="list-disc list-inside space-y-2 ml-4">
                       <li><strong>Google (OAuth):</strong> For social authentication. See <a href="https://policies.google.com/privacy" className="text-[var(--brand-primary)] hover:underline" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a></li>
                       <li><strong>OneSignal:</strong> For push notifications. See <a href="https://onesignal.com/privacy_policy" className="text-[var(--brand-primary)] hover:underline" target="_blank" rel="noopener noreferrer">OneSignal Privacy Policy</a></li>
-                      <li><strong>Cloud Hosting:</strong> For data storage and processing</li>
-                      <li><strong>Analytics Providers:</strong> For app performance monitoring</li>
+                      <li><strong>Cloud Hosting:</strong> For data storage and processing See <a href="https://learn.microsoft.com/en-us/azure/virtual-machines/security-policy" className="text-[var(--brand-primary)] hover:underline" target="_blank" rel="noopener noreferrer">Microsoft Azure Privacy Policy</a></li>
                     </ul>
                     
                     <p><strong className="text-white">3.3 Legal Requirements:</strong> We may disclose information if required by law, court order, or government request, or to protect our rights, property, or safety.</p>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 50">
+  <defs>
+    <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3EAA6D"/>
+      <stop offset="100%" stop-color="#2D8B57"/>
+    </linearGradient>
+  </defs>
+  <!-- S Icon -->
+  <path d="M5 35 L20 10 L30 10 L15 35 L35 35 L40 25 L30 25 L35 15 L45 15 L30 40 L5 40 Z" fill="#3EAA6D"/>
+  <!-- Text -->
+  <text x="55" y="33" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#3EAA6D">Sportynix</text>
+</svg>
