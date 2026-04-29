@@ -10,7 +10,7 @@ const reviews = [
     id: 1,
     name: "Mohamed Saman",
     role: "App Developer",
-    avatar: "/images/saman.jpg",
+    avatar: "/images/saman.png",
     content: "Sportynix made running our local indoor league effortless — scheduling, results, and communication all in one place.",
     rating: 5
   },
@@ -102,7 +102,6 @@ export default function Reviews() {
                   width={48}
                   height={48}
                   className="w-12 h-12 rounded-full object-cover ring-2 ring-white/10"
-                  unoptimized
                 />
                 <div>
                   <p className="font-semibold text-white">{review.name}</p>
@@ -131,7 +130,6 @@ export default function Reviews() {
                   width={32}
                   height={32}
                   className="w-8 h-8 rounded-full object-cover ring-2 ring-[#0F172A]"
-                  unoptimized
                 />
               ))}
             </div>

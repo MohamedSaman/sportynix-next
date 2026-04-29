@@ -1,11 +1,13 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
-import Features from "@/components/Features";
-import HowItWorks from "@/components/HowItWorks";
-import AppShowcase from "@/components/AppShowcase";
-import Reviews from "@/components/Reviews";
-import TrustSection from "@/components/TrustSection";
-import Footer from "@/components/Footer";
+import dynamic from "next/dynamic";
+
+const Features = dynamic(() => import("@/components/Features"));
+const HowItWorks = dynamic(() => import("@/components/HowItWorks"));
+const AppShowcase = dynamic(() => import("@/components/AppShowcase"));
+const Reviews = dynamic(() => import("@/components/Reviews"));
+const TrustSection = dynamic(() => import("@/components/TrustSection"));
+const Footer = dynamic(() => import("@/components/Footer"));
 
 export default function Home() {
   return (

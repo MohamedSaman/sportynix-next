@@ -9,42 +9,42 @@ const screenshots = [
   {
     id: 1,
     title: "Dashboard",
-    image: "/images/Dashboard.PNG" 
+    image: "/images/dashboard.PNG"
   },
   {
     id: 2,
     title: "League & Tournaments ",
-    image: "/images/League.PNG"
+    image: "/images/league.PNG"
   },
   {
     id: 3,
     title: "Booking & Scheduling",
-    image: "/images/Booking.PNG"
+    image: "/images/booking.PNG"
   },
   {
     id: 4,
     title: "Profiles & Social",
-    image: "/images/Profile.PNG"
+    image: "/images/profile.PNG"
   },
   {
     id: 5,
     title: "Challenges",
-    image: "/images/Challenges.PNG"
+    image: "/images/challenges.PNG"
   },
   {
     id: 6,
     title: "Sports",
-    image: "/images/Sports.PNG"
+    image: "/images/sports.PNG"
   },
   {
     id: 7,
     title: "BookingSlot",
-    image: "/images/BookingSlot.PNG"
+    image: "/images/bookingSlot.PNG"
   },
   {
     id: 8,
     title: "Chat",
-    image: "/images/Chat.PNG"
+    image: "/images/chat.PNG"
   }
 ];
 
@@ -119,11 +119,10 @@ export default function AppShowcase() {
           {/* Navigation Buttons */}
           <button
             onClick={() => scroll("left")}
-            className={`absolute left-4 lg:left-12 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full glass flex items-center justify-center transition-all ${
-              canScrollLeft 
-                ? "opacity-100 hover:bg-white/10 cursor-pointer" 
+            className={`absolute left-4 lg:left-12 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full glass flex items-center justify-center transition-all ${canScrollLeft
+                ? "opacity-100 hover:bg-white/10 cursor-pointer"
                 : "opacity-30 cursor-not-allowed"
-            }`}
+              }`}
             disabled={!canScrollLeft}
             aria-label="Scroll left"
           >
@@ -132,11 +131,10 @@ export default function AppShowcase() {
 
           <button
             onClick={() => scroll("right")}
-            className={`absolute right-4 lg:right-12 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full glass flex items-center justify-center transition-all ${
-              canScrollRight 
-                ? "opacity-100 hover:bg-white/10 cursor-pointer" 
+            className={`absolute right-4 lg:right-12 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full glass flex items-center justify-center transition-all ${canScrollRight
+                ? "opacity-100 hover:bg-white/10 cursor-pointer"
                 : "opacity-30 cursor-not-allowed"
-            }`}
+              }`}
             disabled={!canScrollRight}
             aria-label="Scroll right"
           >
@@ -163,7 +161,7 @@ export default function AppShowcase() {
                     <div className="w-full h-full rounded-[2rem] overflow-hidden relative bg-[#0F172A]">
                       {/* Notch */}
                       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-24 h-6 bg-black rounded-b-2xl z-10" />
-                      
+
                       {/* Screenshot Image */}
                       <Image
                         src={screenshot.image}

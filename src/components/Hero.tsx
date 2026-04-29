@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Image from "next/image";
 import DownloadSection from "./DownloadSection";
 import { 
   ChevronDown, 
@@ -22,6 +23,15 @@ import {
 export default function Hero() {
   return (
     <section className="relative min-h-[80vh] lg:min-h-screen flex items-center lg:items-start justify-center overflow-hidden bg-gradient-radial pt-12 sm:pt-16 lg:pt-20">
+      <style>{`
+        @keyframes float {
+          0%, 100% { transform: translateY(0); }
+          50% { transform: translateY(-20px); }
+        }
+        .animate-float {
+          animation: float 4s ease-in-out infinite;
+        }
+      `}</style>
       {/* Background Elements */}
       <div className="absolute inset-0 overflow-hidden">
         {/* Gradient Orbs */}
@@ -136,15 +146,7 @@ export default function Hero() {
               <div className="absolute inset-0 bg-gradient-to-b from-[var(--brand-primary)]/20 to-[var(--brand-secondary)]/20 rounded-[3rem] blur-3xl scale-90" />
               
               {/* Phone Mockup */}
-              <motion.div
-                animate={{ y: [0, -20, 0] }}
-                transition={{
-                  duration: 4,
-                  repeat: Infinity,
-                  ease: "easeInOut"
-                }}
-                className="relative phone-shadow"
-              >
+              <div className="relative phone-shadow animate-float">
                 <div className="relative w-[280px] sm:w-[320px] lg:w-[360px] aspect-[9/19] rounded-[3rem] bg-gradient-to-b from-gray-800 to-gray-900 p-2 border border-gray-700">
                   {/* Phone Screen */}
                   <div className="w-full h-full rounded-[2.5rem] overflow-hidden bg-[#0d1a12] relative">
@@ -173,10 +175,12 @@ export default function Hero() {
                       {/* App Header */}
                       <div className="flex items-center justify-between px-4 py-2">
                         <div className="flex items-center gap-2">
-                          <img 
+                          <Image 
                             src="/images/logo.png"
                             alt="Sportynix"
-                            className="h-10 w-auto"
+                            className="h-10 w-auto object-contain"
+                            width={40}
+                            height={40}
                           />
                           <span className="text-white text-xl font-bold">Sportynix</span>
                         </div>
@@ -239,10 +243,12 @@ export default function Hero() {
                         <div className="bg-[#1a3d2e] rounded-2xl overflow-hidden">
                           {/* Venue Image */}
                           <div className="h-24 relative overflow-hidden">
-                            <img 
+                            <Image 
                               src="https://media.licdn.com/dms/image/v2/D5612AQEp-Hy7380_Vw/article-cover_image-shrink_720_1280/article-cover_image-shrink_720_1280/0/1712347991191?e=2147483647&v=beta&t=IE8rktfnaO-BsF4wRQ87pqQZq2SrhD4z-JgZWx44PuU"
                               alt="Swimming Pool"
-                              className="w-full h-full object-cover"
+                              fill
+                              className="object-cover"
+                              sizes="(max-width: 640px) 230px, 230px"
                             />
                             <div className="absolute top-2 right-2 bg-black/60 rounded-full px-2 py-0.5 flex items-center gap-1">
                               <Star className="w-3 h-3 text-yellow-400 fill-yellow-400" />
@@ -463,7 +469,7 @@ export default function Hero() {
                     </div>
                   </div>
                 </div>
-              </motion.div>
+              </div>
             </div>
           </motion.div>
         </div>

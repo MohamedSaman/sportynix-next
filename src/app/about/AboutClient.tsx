@@ -153,7 +153,7 @@ export default function AboutClient() {
                     alt="Indoor sports venue"
                     fill
                     className="object-cover"
-                    unoptimized
+                    sizes="(max-width: 1024px) 100vw, 50vw"
                   />
                 </div>
               </motion.div>
@@ -355,7 +355,7 @@ export default function AboutClient() {
                       alt={member.name}
                       fill
                       className="object-cover transition-transform duration-700 group-hover:scale-110"
-                      unoptimized
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                     />
                     {/* Overlay */}
                     <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A] via-transparent to-transparent opacity-60" />
