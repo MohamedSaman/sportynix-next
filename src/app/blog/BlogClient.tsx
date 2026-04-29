@@ -2,58 +2,14 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
+import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Calendar, Clock, ArrowRight } from "lucide-react";
+import { blogPosts } from "@/data/blogPosts";
 
-const featuredPost = {
-  title: "How to Find and Book Indoor Sports Courts Instantly",
-  excerpt: "Tired of calling venues for availability? Learn how smart online booking systems help you reserve indoor football, cricket, and badminton courts in seconds.",
-  image: "https://images.unsplash.com/photo-1571008887538-b36bb32f4571?w=1200&h=600&fit=crop",
-  category: "Guides",
-  date: "Feb 1, 2026",
-  readTime: "5 min read",
-  slug: "how-to-book-indoor-courts"
-};
-
-const posts = [
-  {
-    title: "Running an Indoor Cricket League? Here's Your Game Plan",
-    excerpt: "From scheduling tournament brackets to real-time scorekeeping, optimize local indoor cricket tournaments with zero admin stress.",
-    image: "https://images.unsplash.com/photo-1541963463532-d68292c34b19?w=600&h=400&fit=crop",
-    category: "Leagues",
-    date: "Jan 20, 2026",
-    readTime: "6 min read",
-    slug: "run-indoor-cricket-league"
-  },
-  {
-    title: "The Best Indoor Football Complexes: What to Look For",
-    excerpt: "What makes a premier indoor football arena? Find local amenities like turf quality, locker availability, and easy reservation processes.",
-    image: "https://images.unsplash.com/photo-1541480606-277b4a4c6b2e?w=600&h=400&fit=crop",
-    category: "Venues",
-    date: "Jan 15, 2026",
-    readTime: "8 min read",
-    slug: "best-indoor-football-complexes"
-  },
-  {
-    title: "Maximizing Off-Peak Hours for Sports Venue Owners",
-    excerpt: "Increase recurring court bookings and generate reliable revenue during weekday slow periods using data-backed scheduling.",
-    image: "https://images.unsplash.com/photo-1520975913579-1c7e2d7b6a9d?w=600&h=400&fit=crop",
-    category: "Business",
-    date: "Jan 10, 2026",
-    readTime: "5 min read",
-    slug: "maximize-off-peak-court-bookings"
-  },
-  {
-    title: "Why Community Sports Apps are Changing Local Leagues",
-    excerpt: "Bridge players together, streamline communication, and eliminate tournament dropouts with intuitive venue tools.",
-    image: "https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=600&h=400&fit=crop",
-    category: "Stories",
-    date: "Jan 5, 2026",
-    readTime: "4 min read",
-    slug: "community-sports-apps-leagues"
-  }
-];
+const featuredPost = blogPosts[0];
+const posts = blogPosts.slice(1);
 
 const categories = ["All", "Product", "Guides", "Leagues", "Venues", "Stories"];
 
@@ -104,12 +60,13 @@ export default function BlogClient() {
         {/* Featured Post */}
         <section className="pb-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <motion.article
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="relative rounded-3xl overflow-hidden glass group cursor-pointer"
-            >
+            <Link href={`/blog/${featuredPost.slug}`}>
+              <motion.article
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                className="relative rounded-3xl overflow-hidden glass group cursor-pointer"
+              >
               <div className="grid lg:grid-cols-2">
                 <div className="relative aspect-video lg:aspect-auto">
                   <Image
@@ -141,7 +98,8 @@ export default function BlogClient() {
                   </div>
                 </div>
               </div>
-            </motion.article>
+              </motion.article>
+            </Link>
           </div>
         </section>
 
@@ -150,14 +108,14 @@ export default function BlogClient() {
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
               {posts.map((post, index) => (
-                <motion.article
-                  key={index}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.1 }}
-                  className="rounded-2xl overflow-hidden glass group cursor-pointer"
-                >
+                <Link href={`/blog/${post.slug}`} key={index}>
+                  <motion.article
+                    initial={{ opacity: 0, y: 30 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: index * 0.1 }}
+                    className="rounded-2xl overflow-hidden glass group cursor-pointer h-full"
+                  >
                   <div className="relative aspect-video overflow-hidden">
                     <Image
                       src={post.image}
@@ -186,7 +144,8 @@ export default function BlogClient() {
                       </span>
                     </div>
                   </div>
-                </motion.article>
+                  </motion.article>
+                </Link>
               ))}
             </div>
 
