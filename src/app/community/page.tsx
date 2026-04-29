@@ -7,10 +7,10 @@ import Footer from "@/components/Footer";
 import { Users, MessageSquare, Trophy, Calendar, ArrowRight, ExternalLink } from "lucide-react";
 
 const communityStats = [
-  { icon: Users, value: "1K+", label: "Community Members" },
-  { icon: MessageSquare, value: "100K+", label: "Forum Posts" },
-  { icon: Trophy, value: "500+", label: "Active Challenges" },
-  { icon: Calendar, value: "100+", label: "Monthly Events" }
+  { icon: Users, value: "0", label: "Community Members" },
+  { icon: MessageSquare, value: "0", label: "Forum Posts" },
+  { icon: Trophy, value: "0", label: "Active Challenges" },
+  { icon: Calendar, value: "0", label: "Monthly Events" }
 ];
 
 const featuredChallenges = [

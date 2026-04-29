@@ -110,9 +110,9 @@ export default function Hero() {
               className="flex flex-wrap justify-center lg:justify-start gap-6 lg:gap-8 mt-6 lg:mt-10"
             >
               {[
-                { value: "1K+", label: "Active Players" },
-                { value: "4.9", label: "App Rating" },
-                { value: "100+", label: "Venues Listed" },
+                { value: "0", label: "Active Players" },
+                { value: "0", label: "App Rating" },
+                { value: "0", label: "Venues Listed" },
               ].map((stat, index) => (
                 <div key={index} className="text-center lg:text-left">
                   <div className="text-2xl sm:text-3xl font-bold text-[var(--brand-primary)]">

@@ -136,8 +136,8 @@ export default function Reviews() {
               ))}
             </div>
             <div className="text-left">
-              <p className="text-sm font-medium text-white">4.9/5 Average Rating</p>
-              <p className="text-xs text-gray-500">Based on 12,000+ reviews</p>
+              <p className="text-sm font-medium text-white">0/5 Average Rating</p>
+              <p className="text-xs text-gray-500">Based on 0 reviews</p>
             </div>
           </div>
         </motion.div>

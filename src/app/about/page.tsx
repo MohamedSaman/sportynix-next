@@ -57,29 +57,30 @@ const features = [
 ];
 
 const team = [
+
   {
-    name: "Alex Rivera",
-    role: "CEO & Co-Founder",
-    image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=300&h=300&fit=crop&crop=face",
-    bio: "Former Olympic athlete turned tech entrepreneur"
+    name: "Mohamed Farhan",
+    role: "Founder",
+    image: "/images/farhan.jpeg",
+    bio: "Tech architect driving innovation and seamless user experiences."
+  },
+    {
+    name: "Mohamed Saman",
+    role: "Founder & CEO",
+    image: "/images/saman.png",
+    bio: "3Visionary lead behind Sportynix, Founder & CEO ,Part of development team and  focused on transforming the sports landscape."
   },
   {
-    name: "Sarah Kim",
-    role: "CTO & Co-Founder",
-    image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=300&h=300&fit=crop&crop=face",
-    bio: "Ex-Google ML engineer with passion for fitness"
+    name: "Sanjeevan Sathiyakumar",
+    role: "Lead Investor",
+    image: "/images/sanjeevan.jpg",
+    bio: "Strategic partner supporting the growth and expansion of Sportynix."
   },
   {
-    name: "Marcus Johnson",
-    role: "Head of Product",
-    image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=300&h=300&fit=crop&crop=face",
-    bio: "10+ years building consumer fitness products"
-  },
-  {
-    name: "Emily Chen",
-    role: "Head of Design",
-    image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=300&h=300&fit=crop&crop=face",
-    bio: "Award-winning UX designer from Apple"
+    name: "Mohamed Akmal",
+    role: "Lead Developer",
+    image: "/images/akmal.png",
+    bio: "Senior full-stack developer building the core Sportynix platform."
   }
 ];
 
@@ -244,10 +245,10 @@ export default function AboutPage() {
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
               {[
-                { value: "1K+", label: "Active Users" },
-                { value: "50+", label: "Partner Venues" },
-                { value: "10K+", label: "Bookings Made" },
-                { value: "4.8", label: "App Rating" }
+                { value: "0", label: "Active Users" },
+                { value: "0", label: "Partner Venues" },
+                { value: "0", label: "Bookings Made" },
+                { value: "0", label: "App Rating" }
               ].map((stat, index) => (
                 <motion.div
                   key={index}
@@ -318,6 +319,57 @@ export default function AboutPage() {
                 >
                   <h3 className="text-lg font-semibold mb-2">{feature.title}</h3>
                   <p className="text-gray-400 text-sm">{feature.description}</p>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Team Section */}
+        <section className="py-20 bg-[#0F172A]">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="text-center mb-16"
+            >
+              <h2 className="text-3xl sm:text-4xl font-bold mb-4">Meet the Team</h2>
+              <p className="text-gray-400 text-lg max-w-2xl mx-auto">
+                The passionate individuals behind the Sportynix revolution
+              </p>
+            </motion.div>
+
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+              {team.map((member, index) => (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: index * 0.1 }}
+                  className="group relative"
+                >
+                  <div className="relative aspect-[3/4] rounded-2xl overflow-hidden glass border-white/5 transition-transform duration-500 group-hover:scale-[1.02]">
+                    <Image
+                      src={member.image}
+                      alt={member.name}
+                      fill
+                      className="object-cover transition-transform duration-700 group-hover:scale-110"
+                      unoptimized
+                    />
+                    {/* Overlay */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A] via-transparent to-transparent opacity-60" />
+                    
+                    {/* Bottom Info */}
+                    <div className="absolute bottom-0 left-0 right-0 p-6">
+                      <h3 className="text-xl font-bold text-white mb-1">{member.name}</h3>
+                      <p className="text-[var(--brand-primary)] text-sm font-medium mb-3">{member.role}</p>
+                      <p className="text-gray-400 text-xs line-clamp-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        {member.bio}
+                      </p>
+                    </div>
+                  </div>
                 </motion.div>
               ))}
             </div>

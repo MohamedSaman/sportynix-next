@@ -7,21 +7,21 @@ import { Users, Download, Star, Trophy } from "lucide-react";
 const stats = [
   {
     icon: Users,
-    value: 1000,
+    value: 0,
     suffix: "+",
     label: "Active Players",
     color: "var(--brand-primary)"
   },
   {
     icon: Download,
-    value: 1000,
+    value: 0,
     suffix: "+",
     label: "App Downloads",
     color: "var(--brand-secondary)"
   },
   {
     icon: Star,
-    value: 4.9,
+    value: 0,
     suffix: "",
     label: "App Store Rating",
     color: "#FFD700",
@@ -29,7 +29,7 @@ const stats = [
   },
   {
     icon: Trophy,
-    value: 25000,
+    value: 0,
     suffix: "+",
     label: "Bookings Completed",
     color: "var(--brand-accent)"
