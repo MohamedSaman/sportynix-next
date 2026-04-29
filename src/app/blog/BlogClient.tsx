@@ -7,51 +7,51 @@ import Footer from "@/components/Footer";
 import { Calendar, Clock, ArrowRight } from "lucide-react";
 
 const featuredPost = {
-  title: "Sportynix: New Features for Faster Bookings",
-  excerpt: "A deep dive into our latest release focused on instant reservations, venue search improvements, and league tools.",
+  title: "How to Find and Book Indoor Sports Courts Instantly",
+  excerpt: "Tired of calling venues for availability? Learn how smart online booking systems help you reserve indoor football, cricket, and badminton courts in seconds.",
   image: "https://images.unsplash.com/photo-1571008887538-b36bb32f4571?w=1200&h=600&fit=crop",
-  category: "Product",
+  category: "Guides",
   date: "Feb 1, 2026",
   readTime: "5 min read",
-  slug: "sportynix-new-features"
+  slug: "how-to-book-indoor-courts"
 };
 
 const posts = [
   {
-    title: "Top Tips for Finding the Best Indoor Courts Near You",
-    excerpt: "How to evaluate venues, read reviews, and choose the best time slots to avoid crowds.",
+    title: "Running an Indoor Cricket League? Here's Your Game Plan",
+    excerpt: "From scheduling tournament brackets to real-time scorekeeping, optimize local indoor cricket tournaments with zero admin stress.",
     image: "https://images.unsplash.com/photo-1541963463532-d68292c34b19?w=600&h=400&fit=crop",
-    category: "Guides",
+    category: "Leagues",
     date: "Jan 20, 2026",
     readTime: "6 min read",
-    slug: "finding-best-courts"
+    slug: "run-indoor-cricket-league"
   },
   {
-    title: "How to Run a Smooth Local League",
-    excerpt: "Best practices for scheduling, scorekeeping, and communicating with teams.",
+    title: "The Best Indoor Football Complexes: What to Look For",
+    excerpt: "What makes a premier indoor football arena? Find local amenities like turf quality, locker availability, and easy reservation processes.",
     image: "https://images.unsplash.com/photo-1541480606-277b4a4c6b2e?w=600&h=400&fit=crop",
-    category: "Leagues",
+    category: "Venues",
     date: "Jan 15, 2026",
     readTime: "8 min read",
-    slug: "run-local-league"
+    slug: "best-indoor-football-complexes"
   },
   {
-    title: "Spotlight: Venue Partners Driving Community Sports",
-    excerpt: "Stories from venues that increased bookings and community engagement with Sportynix.",
+    title: "Maximizing Off-Peak Hours for Sports Venue Owners",
+    excerpt: "Increase recurring court bookings and generate reliable revenue during weekday slow periods using data-backed scheduling.",
     image: "https://images.unsplash.com/photo-1520975913579-1c7e2d7b6a9d?w=600&h=400&fit=crop",
-    category: "Stories",
+    category: "Business",
     date: "Jan 10, 2026",
     readTime: "5 min read",
-    slug: "venue-spotlight"
+    slug: "maximize-off-peak-court-bookings"
   },
   {
-    title: "Sportynix 2.0: What's New in Our Latest Update",
-    excerpt: "We've shipped useful booking and league-management features in our latest release.",
+    title: "Why Community Sports Apps are Changing Local Leagues",
+    excerpt: "Bridge players together, streamline communication, and eliminate tournament dropouts with intuitive venue tools.",
     image: "https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=600&h=400&fit=crop",
-    category: "Product",
+    category: "Stories",
     date: "Jan 5, 2026",
     readTime: "4 min read",
-    slug: "sportynix-2-update"
+    slug: "community-sports-apps-leagues"
   }
 ];
 
