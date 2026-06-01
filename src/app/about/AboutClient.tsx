@@ -78,7 +78,7 @@ const team = [
   {
     name: "Mohamed Akmal",
     role: "Lead Developer",
-    image: "/images/akmal.png",
+    image: "/images/akmal-1.png",
     bio: "Senior full-stack developer building the core Sportynix platform."
   }
 ];
