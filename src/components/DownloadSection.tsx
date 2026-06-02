@@ -28,7 +28,7 @@ export default function DownloadSection() {
 
         {/* Google Play Button */}
         <motion.a
-          href="https://play.google.com/store/apps/details?id=com.sportynix"
+          href="https://play.google.com/store/apps/details?id=com.sportynix.app&pcampaignid=web_share"
           target="_blank"
           rel="noopener noreferrer"
           whileHover={{ scale: 1.05, y: -2 }}
@@ -59,7 +59,7 @@ export default function DownloadSection() {
         <div className="flex items-center gap-3">
           <div className="p-2 rounded-xl bg-white">
             <QRCodeSVG
-              value="https://sportynix.app/download"
+              value="https://play.google.com/store/apps/details?id=com.sportynix.app&pcampaignid=web_share"
               size={72}
               bgColor="#ffffff"
               fgColor="#0F172A"
