@@ -203,6 +203,15 @@ export default function Footer() {
               © {currentYear} Sportynix. All rights reserved.
             </p>
             <div className="flex items-center gap-6">
+              <a
+                href="https://admin.sportynix.com/register"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm text-[var(--brand-primary)] hover:text-white transition-colors inline-flex items-center gap-1 font-medium"
+              >
+                Register Your Sports Complex
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
               <span className="text-sm text-gray-500">
                 Made with ❤️ for Sri Lankan
               </span>

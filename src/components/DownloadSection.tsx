@@ -10,7 +10,7 @@ export default function DownloadSection() {
       <div className="flex flex-col md:flex-row md:flex-nowrap items-center gap-3 md:gap-4">
         {/* App Store Button */}
         <motion.a
-          href="https://apps.apple.com/app/sportynix"
+          href="https://apps.apple.com/lk/app/sportynix/id6771711191"
           target="_blank"
           rel="noopener noreferrer"
           whileHover={{ scale: 1.05, y: -2 }}
