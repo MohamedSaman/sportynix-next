@@ -1,0 +1,55 @@
+"use client";
+
+import React, { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
+import { useAuth } from "@/contexts/AuthContext";
+import Header from "@/components/layout/Header";
+import Sidebar from "@/components/layout/Sidebar";
+import BottomNav from "@/components/layout/BottomNav";
+
+export default function MainLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  const { isAuthenticated, isLoading } = useAuth();
+  const router = useRouter();
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+
+  useEffect(() => {
+    if (!isLoading && !isAuthenticated) {
+      router.replace("/welcome");
+    }
+  }, [isAuthenticated, isLoading, router]);
+
+  if (isLoading) {
+    return (
+      <div className="layout-loading-screen">
+        <div className="spinner spinner-lg"></div>
+        <p className="loading-text animate-pulse">Loading Sportynix...</p>
+      </div>
+    );
+  }
+
+  if (!isAuthenticated) {
+    return null; // Prevents flashing content while redirecting
+  }
+
+  return (
+    <div className="main-layout-wrapper">
+      <Header onToggleSidebar={() => setSidebarOpen(!sidebarOpen)} />
+      
+      <div className="main-layout-body">
+        <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
+        
+        <main className="main-layout-content">
+          <div className="content-container">
+            {children}
+          </div>
+        </main>
+      </div>
+
+      <BottomNav />
+    </div>
+  );
+}

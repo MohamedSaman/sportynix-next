@@ -5,7 +5,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { usePathname } from "next/navigation";
-import { Menu, X, Download } from "lucide-react";
+import { Menu, X, LogIn, LayoutDashboard } from "lucide-react";
+import { useAuth } from "@/contexts/AuthContext";
 
 const navLinks = [
   { name: "Home", href: "/" },
@@ -20,6 +21,7 @@ export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const pathname = usePathname();
+  const { isAuthenticated } = useAuth();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -90,15 +92,29 @@ export default function Navbar() {
 
           {/* CTA Button */}
           <div className="hidden md:block">
-            <motion.a
-              href="#download"
-              whileHover={{ scale: 1.05, boxShadow: "0 0 30px #22a856" }}
-              whileTap={{ scale: 0.95 }}
-              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[var(--brand-primary)] text-[#0F172A] font-semibold text-sm transition-all hover:bg-[#00B8E6]"
-            >
-              <Download className="w-4 h-4" />
-              Download App
-            </motion.a>
+            {isAuthenticated ? (
+              <Link href="/dashboard" passHref legacyBehavior>
+                <motion.a
+                  whileHover={{ scale: 1.05, boxShadow: "0 0 30px #22a856" }}
+                  whileTap={{ scale: 0.95 }}
+                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[var(--brand-primary)] text-[#0F172A] font-semibold text-sm transition-all hover:bg-[#00B8E6] cursor-pointer"
+                >
+                  <LayoutDashboard className="w-4 h-4" />
+                  Dashboard
+                </motion.a>
+              </Link>
+            ) : (
+              <Link href="/signin" passHref legacyBehavior>
+                <motion.a
+                  whileHover={{ scale: 1.05, boxShadow: "0 0 30px #22a856" }}
+                  whileTap={{ scale: 0.95 }}
+                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[var(--brand-primary)] text-[#0F172A] font-semibold text-sm transition-all hover:bg-[#00B8E6] cursor-pointer"
+                >
+                  <LogIn className="w-4 h-4" />
+                  Login
+                </motion.a>
+              </Link>
+            )}
           </div>
 
           {/* Mobile Menu Button */}
@@ -155,17 +171,33 @@ export default function Navbar() {
                   );
                 })}
 
-                <motion.a
-                  href="#download"
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.2 }}
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[var(--brand-primary)] text-[#0F172A] font-semibold text-sm w-full justify-center mt-4"
-                >
-                  <Download className="w-4 h-4" />
-                  Download App
-                </motion.a>
+                {isAuthenticated ? (
+                  <Link href="/dashboard" passHref legacyBehavior>
+                    <motion.a
+                      initial={{ opacity: 0, x: -20 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: 0.2 }}
+                      onClick={() => setIsMobileMenuOpen(false)}
+                      className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[var(--brand-primary)] text-[#0F172A] font-semibold text-sm w-full justify-center mt-4 cursor-pointer"
+                    >
+                      <LayoutDashboard className="w-4 h-4" />
+                      Dashboard
+                    </motion.a>
+                  </Link>
+                ) : (
+                  <Link href="/signin" passHref legacyBehavior>
+                    <motion.a
+                      initial={{ opacity: 0, x: -20 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: 0.2 }}
+                      onClick={() => setIsMobileMenuOpen(false)}
+                      className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[var(--brand-primary)] text-[#0F172A] font-semibold text-sm w-full justify-center mt-4 cursor-pointer"
+                    >
+                      <LogIn className="w-4 h-4" />
+                      Login
+                    </motion.a>
+                  </Link>
+                )}
               </div>
             </div>
           </motion.div>
