@@ -29,12 +29,14 @@ const footerLinks = {
   support: [
     { name: "Help Center", href: "/help" },
     { name: "Contact Us", href: "/contact" },
+    { name: "Refund Request", href: "/refund-request" },
     { name: "Community", href: "/community" },
     { name: "Status", href: "/status" }
   ],
   legal: [
     { name: "Privacy Policy", href: "/privacy" },
     { name: "Terms of Service", href: "/terms" },
+    { name: "Refund Policy", href: "/refund-policy" },
     { name: "Cookie Policy", href: "/cookies" },
     { name: "GDPR", href: "/gdpr" },
     { name: "Delete Account", href: "/delete-account" }

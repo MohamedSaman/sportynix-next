@@ -15,6 +15,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/help",
     "/press",
     "/privacy",
+    "/refund-policy",
+    "/refund-request",
     "/status",
     "/terms",
   ];
