@@ -37,9 +37,10 @@ export default function Reviews() {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section id="reviews" className="relative py-24 lg:py-32 overflow-hidden bg-[#0F172A]">
-      {/* Background */}
-      <div className="absolute inset-0">
+    <section id="reviews" className="relative w-full overflow-hidden py-32 lg:py-40 bg-[#18181B]">
+      {/* Background Glow */}
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-[var(--brand-primary)] opacity-[0.02] blur-[100px] rounded-full" />
       </div>
 
@@ -50,17 +51,17 @@ export default function Reviews() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          className="text-center mb-16 flex flex-col items-center"
         >
           <motion.span
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
-            className="inline-block px-4 py-1.5 rounded-full text-sm font-medium bg-yellow-500/10 text-yellow-400 border border-yellow-500/20 mb-4"
+            className="inline-block px-4 py-1.5 rounded-full text-sm font-medium bg-yellow-500/10 text-yellow-400 border border-yellow-500/20 mb-6"
           >
             Testimonials
           </motion.span>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6">
             Loved by{" "}
             <span className="text-gradient">Players & Organizers</span>
           </h2>

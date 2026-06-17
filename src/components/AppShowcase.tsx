@@ -9,42 +9,42 @@ const screenshots = [
   {
     id: 1,
     title: "Dashboard",
-    image: "/images/Dashboard.PNG"
+    image: "/images/dashboard.PNG"
   },
   {
     id: 2,
     title: "League & Tournaments ",
-    image: "/images/League.PNG"
+    image: "/images/league.PNG"
   },
   {
     id: 3,
     title: "Booking & Scheduling",
-    image: "/images/Booking.PNG"
+    image: "/images/booking.PNG"
   },
   {
     id: 4,
     title: "Profiles & Social",
-    image: "/images/Profile.PNG"
+    image: "/images/profile.PNG"
   },
   {
     id: 5,
     title: "Challenges",
-    image: "/images/Challenges.PNG"
+    image: "/images/challenges.PNG"
   },
   {
     id: 6,
     title: "Sports",
-    image: "/images/Sports.PNG"
+    image: "/images/sports.PNG"
   },
   {
     id: 7,
     title: "BookingSlot",
-    image: "/images/BookingSlot.PNG"
+    image: "/images/bookingSlot.PNG"
   },
   {
     id: 8,
     title: "Chat",
-    image: "/images/Chat.PNG"
+    image: "/images/chat.PNG"
   }
 ];
 
@@ -80,9 +80,9 @@ export default function AppShowcase() {
   };
 
   return (
-    <section ref={sectionRef} className="relative py-24 lg:py-32 overflow-hidden bg-[#0A0F1C]">
-      {/* Background */}
-      <div className="absolute inset-0">
+    <section ref={sectionRef} className="relative w-full overflow-hidden py-32 lg:py-40 bg-[#18181B] z-10">
+      {/* Background Glows */}
+      <div className="absolute inset-0 pointer-events-none">
         <div className="absolute bottom-0 left-1/4 w-[600px] h-[300px] bg-[var(--brand-secondary)] opacity-[0.03] blur-[100px] rounded-full" />
         <div className="absolute top-0 right-1/4 w-[600px] h-[300px] bg-[var(--brand-primary)] opacity-[0.03] blur-[100px] rounded-full" />
       </div>
@@ -94,7 +94,7 @@ export default function AppShowcase() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-12 lg:mb-16 px-4"
+          className="text-center mb-16 lg:mb-20 px-4"
         >
           <motion.span
             initial={{ opacity: 0 }}
@@ -105,7 +105,7 @@ export default function AppShowcase() {
             App Preview
           </motion.span>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
-            Beautiful App
+            Beautiful App{" "}
             <span className="text-gradient">Interface</span>
           </h2>
           <p className="text-gray-400 text-lg max-w-2xl mx-auto">

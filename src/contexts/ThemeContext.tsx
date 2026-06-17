@@ -32,16 +32,22 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({
 }) => {
   const [themeMode, setThemeModeState] = useState<ThemeMode>("dark");
   const [isLoaded, setIsLoaded] = useState(false);
+  const [isDark, setIsDark] = useState(true); // Default to dark for stable hydration
 
   // Load saved theme on mount
   useEffect(() => {
     try {
       const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
-      if (
-        savedTheme &&
-        ["light", "dark", "system"].includes(savedTheme)
-      ) {
-        setThemeModeState(savedTheme as ThemeMode);
+      const mode = (savedTheme && ["light", "dark", "system"].includes(savedTheme))
+        ? (savedTheme as ThemeMode)
+        : "dark";
+      
+      setThemeModeState(mode);
+      
+      if (mode === "system") {
+        setIsDark(window.matchMedia("(prefers-color-scheme: dark)").matches);
+      } else {
+        setIsDark(mode === "dark");
       }
     } catch {
       console.error("Failed to load theme preference");
@@ -55,16 +61,12 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({
     if (themeMode !== "system") return;
 
     const mq = window.matchMedia("(prefers-color-scheme: dark)");
-    const handler = () => {
-      // Force re-render when system preference changes
-      setThemeModeState("system");
+    const handler = (e: MediaQueryListEvent) => {
+      setIsDark(e.matches);
     };
     mq.addEventListener("change", handler);
     return () => mq.removeEventListener("change", handler);
   }, [themeMode]);
-
-  const isDark =
-    themeMode === "system" ? getSystemPrefersDark() : themeMode === "dark";
 
   // Apply theme to HTML element
   useEffect(() => {
@@ -95,9 +97,9 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({
   }, []);
 
   // Don't render until theme loaded (prevents flash)
-  if (!isLoaded) {
-    return null;
-  }
+  // if (!isLoaded) {
+  //   return null;
+  // }
 
   return (
     <ThemeContext.Provider

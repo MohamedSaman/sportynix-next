@@ -22,7 +22,7 @@ import {
 
 export default function Hero() {
   return (
-    <section className="relative min-h-[80vh] lg:min-h-screen flex items-center lg:items-start justify-center overflow-hidden bg-gradient-radial pt-12 sm:pt-16 lg:pt-20">
+    <section className="relative w-full min-h-screen flex items-center justify-center overflow-hidden bg-[#18181B] pt-32 lg:pt-40">
       <style>{`
         @keyframes float {
           0%, 100% { transform: translateY(0); }
@@ -37,46 +37,46 @@ export default function Hero() {
         {/* Gradient Orbs */}
         <motion.div
           initial={{ opacity: 0 }}
-          animate={{ opacity: 0.5 }}
+          animate={{ opacity: 0.4 }}
           transition={{ duration: 2 }}
-          className="absolute top-1/4 -left-32 w-96 h-96 bg-[var(--brand-primary)] rounded-full blur-[128px]"
+          className="absolute top-1/4 -left-32 w-[500px] h-[500px] bg-[var(--brand-primary)] rounded-full blur-[128px]"
         />
         <motion.div
           initial={{ opacity: 0 }}
-          animate={{ opacity: 0.3 }}
+          animate={{ opacity: 0.2 }}
           transition={{ duration: 2, delay: 0.5 }}
-          className="absolute bottom-1/4 -right-32 w-96 h-96 bg-[var(--brand-secondary)] rounded-full blur-[128px]"
+          className="absolute bottom-1/4 -right-32 w-[500px] h-[500px] bg-[var(--brand-secondary)] rounded-full blur-[128px]"
         />
         
         {/* Grid Pattern */}
         <div 
-          className="absolute inset-0 opacity-[0.02]"
+          className="absolute inset-0 opacity-[0.03]"
           style={{
-            backgroundImage: `linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px),
-                             linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)`,
-            backgroundSize: '50px 50px'
+            backgroundImage: `linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+                             linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px)`,
+            backgroundSize: '40px 40px'
           }}
         />
       </div>
 
-      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6 sm:py-8 lg:py-20">
-        <div className="grid lg:grid-cols-2 gap-8 lg:gap-8 items-center lg:items-start">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-4 lg:py-4">
+        <div className="grid lg:grid-cols-2 gap-16 lg:gap-12 items-center">
           {/* Left Content */}
           <motion.div
-            initial={{ opacity: 0, x: -50 }}
+            initial={{ opacity: 0, x: -30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
-            className="text-center lg:text-left self-center lg:self-start"
+            className="text-center lg:text-left"
           >
             {/* Badge */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass border border-[var(--brand-primary)]/30 mb-6"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 mb-8 backdrop-blur-sm"
             >
-              <span className="w-2 h-2 rounded-full bg-[var(--brand-secondary)] animate-pulse" />
-              <span className="text-sm font-medium text-gray-300">
+              <span className="w-2 h-2 rounded-full bg-[var(--brand-primary)] animate-pulse" />
+              <span className="text-sm font-semibold text-gray-300">
                 Top Indoor Booking App
               </span>
             </motion.div>
@@ -86,10 +86,10 @@ export default function Hero() {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.3 }}
-              className="text-3xl sm:text-4xl lg:text-6xl xl:text-7xl font-bold tracking-tight leading-[1.1] mb-4 lg:mb-6"
+              className="text-4xl sm:text-5xl lg:text-7xl xl:text-8xl font-black tracking-tighter leading-[0.9] mb-8"
             >
-              Book Courts. Play.{" "}
-                <span className="text-gradient">Compete</span>
+              Book Courts.<br />
+              Play. <span className="text-gradient">Compete.</span>
             </motion.h1>
 
             {/* Subheadline */}
@@ -97,7 +97,7 @@ export default function Hero() {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.4 }}
-              className="text-base sm:text-lg lg:text-xl text-gray-400 max-w-xl lg:mx-0 mb-6 lg:mb-8"
+              className="text-lg sm:text-xl text-gray-400 max-w-xl lg:mx-0 mb-10 leading-relaxed font-medium"
             >
               Find and book indoor venues near you, create leagues and teams,
               and track live scores and bookings — all in one app.
@@ -108,27 +108,28 @@ export default function Hero() {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.5 }}
+              className="mb-12"
             >
               <DownloadSection />
             </motion.div>
 
-            {/* Stats */}
+            {/* Stats Cards */}
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.6 }}
-              className="flex flex-wrap justify-center lg:justify-start gap-6 lg:gap-8 mt-6 lg:mt-10"
+              className="flex flex-wrap justify-center lg:justify-start gap-4"
             >
               {[
                 { value: "0", label: "Active Players" },
                 { value: "0", label: "App Rating" },
                 { value: "0", label: "Venues Listed" },
               ].map((stat, index) => (
-                <div key={index} className="text-center lg:text-left">
-                  <div className="text-2xl sm:text-3xl font-bold text-[var(--brand-primary)]">
+                <div key={index} className="px-6 py-4 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm min-w-[140px]">
+                  <div className="text-3xl font-black text-white mb-1">
                     {stat.value}
                   </div>
-                  <div className="text-sm text-gray-500">{stat.label}</div>
+                  <div className="text-xs font-bold text-[var(--brand-primary)] uppercase tracking-wider">{stat.label}</div>
                 </div>
               ))}
             </motion.div>

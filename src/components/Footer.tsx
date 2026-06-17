@@ -1,5 +1,6 @@
 "use client";
 
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
@@ -50,10 +51,14 @@ const socialLinks = [
 ];
 
 export default function Footer() {
-  const currentYear = new Date().getFullYear();
+  const [currentYear, setCurrentYear] = useState(new Date().getFullYear());
+
+  useEffect(() => {
+    setCurrentYear(new Date().getFullYear());
+  }, []);
 
   return (
-    <footer className="relative bg-[#020617] pt-20 pb-8 overflow-hidden">
+    <footer className="relative bg-[#18181B] pt-20 pb-8 overflow-hidden">
       {/* Background Gradient */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-[var(--brand-primary)] opacity-[0.02] blur-[100px] rounded-full" />
 
@@ -64,16 +69,16 @@ export default function Footer() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-16 pb-16 border-b border-gray-800"
+          className="text-center mb-16 pb-16 border-b border-gray-800 flex flex-col items-center"
         >
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6">
             Ready to Book Your{" "}
             <span className="text-gradient">Court?</span>
           </h2>
-          <p className="text-gray-400 text-lg max-w-xl mx-auto mb-8">
+          <p className="text-gray-400 text-lg max-w-xl mx-auto mb-10">
             Download Sportynix to find nearby indoor venues, reserve slots instantly, and manage teams and leagues.
           </p>
-          <div className="flex justify-center">
+          <div className="flex justify-center w-full">
             <DownloadSection />
           </div>
         </motion.div>
@@ -86,9 +91,9 @@ export default function Footer() {
               <Image
                 src="/images/logo.png"
                 alt="Sportynix Logo"
-                width={300}
-                height={110}
-                className="h-12 w-auto"
+                width={100}
+                height={100}
+                className="h-10 w-auto"
               />
             </Link>
             <p className="text-gray-400 text-sm leading-relaxed mb-6 max-w-xs">

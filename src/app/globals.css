@@ -3,14 +3,14 @@
 
 /* Custom Theme Variables */
 :root {
-  --background: #0F172A;
-  --foreground: #F8FAFC;
-  --brand-primary: #22a856;
-  --brand-secondary: #20a458;
-  --brand-accent: #FF6B35;
-  --brand-glow: rgba(0, 212, 255, 0.5);
-  --glass-bg: rgba(255, 255, 255, 0.05);
-  --glass-border: rgba(255, 255, 255, 0.1);
+  --background: #18181B;
+  --foreground: #F4F4F5;
+  --brand-primary: #00E676;
+  --brand-secondary: #00C853;
+  --brand-accent: #1A8553;
+  --brand-glow: rgba(0, 230, 118, 0.4);
+  --glass-bg: rgba(255, 255, 255, 0.03);
+  --glass-border: rgba(0, 230, 118, 0.15);
 }
 
 @theme inline {
@@ -34,13 +34,6 @@ html {
   scroll-behavior: smooth;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
-  overflow-x: hidden;
-}
-
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
@@ -56,7 +49,7 @@ body {
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #00B8E6;
+  background: var(--brand-secondary);
 }
 
 /* Glassmorphism Utility */
@@ -69,8 +62,8 @@ body {
 
 /* Neon Glow Effect */
 .neon-glow {
-  box-shadow: 0 0 20px rgba(0, 212, 255, 0.3),
-              0 0 40px rgba(0, 212, 255, 0.1);
+  box-shadow: 0 0 20px rgba(0, 230, 118, 0.3),
+              0 0 40px rgba(0, 230, 118, 0.1);
 }
 
 .neon-glow-green {
@@ -88,7 +81,7 @@ body {
 
 /* Background Gradient */
 .bg-gradient-radial {
-  background: radial-gradient(ellipse at top, #1E293B 0%, #0F172A 50%, #020617 100%);
+  background: radial-gradient(ellipse at top, #27272A 0%, #18181B 50%, #09090B 100%);
 }
 
 /* Feature Card Hover */
@@ -228,9 +221,11 @@ body {
 
 /* Selection */
 ::selection {
-  background: rgba(0, 212, 255, 0.3);
+  background: rgba(0, 230, 118, 0.3);
   color: #fff;
 }
+
+/* Removed Landing Page Specific Layout Fixes */
 /* ========================================================
    Sportynix Web – Global Styles & Design System
    Matches the React Native app's ThemeContext.tsx colors
@@ -421,8 +416,6 @@ body {
 *::before,
 *::after {
   box-sizing: border-box;
-  margin: 0;
-  padding: 0;
 }
 
 html {
@@ -441,14 +434,16 @@ body {
   min-height: 100vh;
 }
 
-a {
-  color: var(--text-accent);
-  text-decoration: none;
-  transition: color var(--transition-fast);
-}
+@layer base {
+  a {
+    color: var(--text-accent);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+  }
 
-a:hover {
-  color: var(--accent-secondary);
+  a:hover {
+    color: var(--accent-secondary);
+  }
 }
 
 img {

@@ -32,7 +32,7 @@ export default function DownloadSection() {
           target="_blank"
           rel="noopener noreferrer"
           whileHover={{ scale: 1.05, y: -2 }}
-          whileTap={{ scale: 0.1 }}
+          whileTap={{ scale: 0.95 }}
           className="inline-flex flex-shrink-0 items-center gap-3 px-6 py-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 transition-all group"
         >
           <svg viewBox="0 0 24 24" className="w-6 h-6">
@@ -62,7 +62,7 @@ export default function DownloadSection() {
               value="https://play.google.com/store/apps/details?id=com.sportynix.app&pcampaignid=web_share"
               size={72}
               bgColor="#ffffff"
-              fgColor="#0F172A"
+              fgColor="#18181B"
               level="H"
               includeMargin={false}
             />

@@ -38,7 +38,7 @@ export default function Navbar() {
       transition={{ duration: 0.6, ease: "easeOut" }}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled
-          ? "bg-[#0F172A] shadow-lg shadow-black/20"
+          ? "bg-[#18181B]/90 backdrop-blur-lg border-b border-white/10 shadow-xl"
           : "bg-transparent"
       }`}
     >
@@ -51,40 +51,42 @@ export default function Navbar() {
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
-              <Image
+              <div className="w-10 h-10 rounded-xl flex items-center justify-center text-[#18181B] font-black text-xl shadow-lg shadow-[var(--brand-primary)]/20">
+               <Image
                 src="/images/logo.png"
                 alt="Sportynix Logo"
-                width={40}
+                width={150}
                 height={40}
                 className="h-10 w-auto"
                 priority
               />
-              <span className="text-white text-xl font-bold">Sportynix</span>
+              </div>
+              <span className="text-white text-xl font-bold tracking-tight">Sportynix</span>
             </motion.div>
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-8">
+          <div className="hidden md:flex items-center gap-10">
             {navLinks.map((link) => (
               link.href.startsWith('/') ? (
                 <Link key={link.name} href={link.href}>
                   <motion.span
-                    className="text-sm font-medium text-gray-300 hover:text-[var(--brand-primary)] transition-colors relative group cursor-pointer"
-                    whileHover={{ y: -2 }}
+                    className="text-sm font-semibold text-gray-300 hover:text-[var(--brand-primary)] transition-colors relative group cursor-pointer"
+                    whileHover={{ y: -1 }}
                   >
                     {link.name}
-                    <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[var(--brand-primary)] transition-all duration-300 group-hover:w-full" />
+                    <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-0 h-1 bg-[var(--brand-primary)] rounded-full transition-all duration-300 group-hover:w-full" />
                   </motion.span>
                 </Link>
               ) : (
                 <motion.a
                   key={link.name}
                   href={link.href}
-                  className="text-sm font-medium text-gray-300 hover:text-[var(--brand-primary)] transition-colors relative group"
-                  whileHover={{ y: -2 }}
+                  className="text-sm font-semibold text-gray-300 hover:text-[var(--brand-primary)] transition-colors relative group"
+                  whileHover={{ y: -1 }}
                 >
                   {link.name}
-                  <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[var(--brand-primary)] transition-all duration-300 group-hover:w-full" />
+                  <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-0 h-1 bg-[var(--brand-primary)] rounded-full transition-all duration-300 group-hover:w-full" />
                 </motion.a>
               )
             ))}
@@ -93,26 +95,18 @@ export default function Navbar() {
           {/* CTA Button */}
           <div className="hidden md:block">
             {isAuthenticated ? (
-              <Link href="/dashboard" passHref legacyBehavior>
-                <motion.a
-                  whileHover={{ scale: 1.05, boxShadow: "0 0 30px #22a856" }}
-                  whileTap={{ scale: 0.95 }}
-                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[var(--brand-primary)] text-[#0F172A] font-semibold text-sm transition-all hover:bg-[#00B8E6] cursor-pointer"
+              <Link href="/dashboard"
+                  className="inline-flex items-center gap-2 px-7 py-2.5 rounded-full bg-[var(--brand-primary)] text-[#18181B] font-bold text-sm transition-all hover:bg-white cursor-pointer"
                 >
                   <LayoutDashboard className="w-4 h-4" />
                   Dashboard
-                </motion.a>
               </Link>
             ) : (
-              <Link href="/signin" passHref legacyBehavior>
-                <motion.a
-                  whileHover={{ scale: 1.05, boxShadow: "0 0 30px #22a856" }}
-                  whileTap={{ scale: 0.95 }}
-                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[var(--brand-primary)] text-[#0F172A] font-semibold text-sm transition-all hover:bg-[#00B8E6] cursor-pointer"
+              <Link href="/signin"
+                  className="inline-flex items-center gap-2 px-7 py-2.5 rounded-full bg-[var(--brand-primary)] text-[#18181B] font-bold text-sm transition-all hover:bg-white cursor-pointer"
                 >
                   <LogIn className="w-4 h-4" />
                   Login
-                </motion.a>
               </Link>
             )}
           </div>
@@ -172,30 +166,22 @@ export default function Navbar() {
                 })}
 
                 {isAuthenticated ? (
-                  <Link href="/dashboard" passHref legacyBehavior>
-                    <motion.a
-                      initial={{ opacity: 0, x: -20 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: 0.2 }}
-                      onClick={() => setIsMobileMenuOpen(false)}
-                      className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[var(--brand-primary)] text-[#0F172A] font-semibold text-sm w-full justify-center mt-4 cursor-pointer"
-                    >
-                      <LayoutDashboard className="w-4 h-4" />
-                      Dashboard
-                    </motion.a>
+                  <Link
+                    href="/dashboard"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[var(--brand-primary)] text-[#0F172A] font-semibold text-sm w-full justify-center mt-4 cursor-pointer"
+                  >
+                    <LayoutDashboard className="w-4 h-4" />
+                    Dashboard
                   </Link>
                 ) : (
-                  <Link href="/signin" passHref legacyBehavior>
-                    <motion.a
-                      initial={{ opacity: 0, x: -20 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: 0.2 }}
-                      onClick={() => setIsMobileMenuOpen(false)}
-                      className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[var(--brand-primary)] text-[#0F172A] font-semibold text-sm w-full justify-center mt-4 cursor-pointer"
-                    >
-                      <LogIn className="w-4 h-4" />
-                      Login
-                    </motion.a>
+                  <Link
+                    href="/signin"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[var(--brand-primary)] text-[#0F172A] font-semibold text-sm w-full justify-center mt-4 cursor-pointer"
+                  >
+                    <LogIn className="w-4 h-4" />
+                    Login
                   </Link>
                 )}
               </div>

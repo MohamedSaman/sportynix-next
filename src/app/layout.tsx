@@ -75,7 +75,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
       <head>
         {/* Favicons and touch icons (serve from /public) */}
         <link rel="icon" href="/siteicon.svg" type="image/svg+xml" />
@@ -88,7 +88,7 @@ export default function RootLayout({
         <meta name="twitter:image" content="https://sportynix.com/og-image.png" />
         <meta name="theme-color" content="#0F172A" />
       </head>
-      <body className={`${inter.variable} font-sans antialiased`}>
+      <body className={`${inter.variable} font-sans antialiased`} suppressHydrationWarning>
         <ThemeProvider>
           <AuthProvider>
             {children}
