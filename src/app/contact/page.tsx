@@ -4,7 +4,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { Mail, MapPin, Phone, Clock, Send, MessageCircle, HelpCircle } from "lucide-react";
+import { Mail, Phone, Clock, Send, MessageCircle, HelpCircle } from "lucide-react";
 
 const contactMethods = [
   {

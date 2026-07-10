@@ -9,7 +9,6 @@ import {
   Bell, 
   Search, 
   Flame, 
-  Circle, 
   Trophy, 
   Clock, 
   Home, 
@@ -77,7 +76,7 @@ export default function Hero() {
             >
               <span className="w-2 h-2 rounded-full bg-[var(--brand-secondary)] animate-pulse" />
               <span className="text-sm font-medium text-gray-300">
-                Top Indoor Booking App
+                Sportynix On The Web
               </span>
             </motion.div>
 
@@ -88,8 +87,8 @@ export default function Hero() {
               transition={{ duration: 0.8, delay: 0.3 }}
               className="text-3xl sm:text-4xl lg:text-6xl xl:text-7xl font-bold tracking-tight leading-[1.1] mb-4 lg:mb-6"
             >
-              Book Courts. Play.{" "}
-                <span className="text-gradient">Compete</span>
+              Play. Track.{" "}
+              <span className="text-gradient">Connect</span>
             </motion.h1>
 
             {/* Subheadline */}
@@ -99,8 +98,7 @@ export default function Hero() {
               transition={{ duration: 0.8, delay: 0.4 }}
               className="text-base sm:text-lg lg:text-xl text-gray-400 max-w-xl lg:mx-0 mb-6 lg:mb-8"
             >
-              Find and book indoor venues near you, create leagues and teams,
-              and track live scores and bookings — all in one app.
+              Use the website as the public front door for Sportynix, then sign in to continue into your private dashboard for venues, bookings, leagues, and live workflows.
             </motion.p>
 
             {/* Download Section */}

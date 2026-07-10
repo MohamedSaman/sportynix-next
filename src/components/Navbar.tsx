@@ -5,10 +5,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { usePathname } from "next/navigation";
-import { Menu, X, Download } from "lucide-react";
+import { LogOut, Menu, Shield, UserCircle2, X, Download } from "lucide-react";
+import { useAuth } from "@/components/auth/AuthProvider";
 
 const navLinks = [
   { name: "Home", href: "/" },
+  { name: "Complexes", href: "/complexes" },
+  { name: "Live Events", href: "#live-events" },
   { name: "Features", href: "#features" },
   { name: "How it Works", href: "#how-it-works" },
   { name: "Reviews", href: "#reviews" },
@@ -20,6 +23,7 @@ export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const pathname = usePathname();
+  const { user, isAuthenticated, isReady, signOut } = useAuth();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -35,7 +39,7 @@ export default function Navbar() {
       animate={{ y: 0 }}
       transition={{ duration: 0.6, ease: "easeOut" }}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
+        isMobileMenuOpen || isScrolled
           ? "bg-[#0F172A] shadow-lg shadow-black/20"
           : "bg-transparent"
       }`}
@@ -89,16 +93,56 @@ export default function Navbar() {
           </div>
 
           {/* CTA Button */}
-          <div className="hidden md:block">
-            <motion.a
-              href="#download"
-              whileHover={{ scale: 1.05, boxShadow: "0 0 30px #22a856" }}
-              whileTap={{ scale: 0.95 }}
-              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[var(--brand-primary)] text-[#0F172A] font-semibold text-sm transition-all hover:bg-[#00B8E6]"
-            >
-              <Download className="w-4 h-4" />
-              Download App
-            </motion.a>
+          <div className="hidden md:flex items-center gap-3">
+            {isReady && isAuthenticated ? (
+              <>
+                <Link href="/dashboard">
+                  <motion.div
+                    whileHover={{ y: -1 }}
+                    whileTap={{ scale: 0.98 }}
+                    className="flex items-center gap-3 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-white"
+                  >
+                    <UserCircle2 className="w-4 h-4 text-[var(--brand-primary)]" />
+                    <span className="max-w-32 truncate font-medium">
+                      {user?.full_name || user?.first_name || user?.username || "Dashboard"}
+                    </span>
+                  </motion.div>
+                </Link>
+                <motion.button
+                  type="button"
+                  onClick={() => void signOut()}
+                  whileHover={{ y: -1 }}
+                  whileTap={{ scale: 0.98 }}
+                  className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-white/10"
+                >
+                  <LogOut className="w-4 h-4" />
+                  Sign out
+                </motion.button>
+              </>
+            ) : (
+              <>
+                <Link href="/auth/sign-in">
+                  <motion.div
+                    whileHover={{ y: -1 }}
+                    whileTap={{ scale: 0.98 }}
+                    className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-white/10"
+                  >
+                    <Shield className="w-4 h-4" />
+                    Sign in
+                  </motion.div>
+                </Link>
+                <Link href="/auth/register">
+                  <motion.div
+                    whileHover={{ scale: 1.04, boxShadow: "0 0 30px #22a856" }}
+                    whileTap={{ scale: 0.95 }}
+                    className="inline-flex items-center gap-2 rounded-full bg-[var(--brand-primary)] px-6 py-2.5 text-sm font-semibold text-[#0F172A] transition-all hover:bg-[#00B8E6]"
+                  >
+                    <Download className="w-4 h-4" />
+                    Join now
+                  </motion.div>
+                </Link>
+              </>
+            )}
           </div>
 
           {/* Mobile Menu Button */}
@@ -121,7 +165,7 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.25 }}
-            className="md:hidden glass fixed inset-x-0 top-16 bottom-0 z-40 border-t border-white/10"
+            className="md:hidden fixed inset-x-0 top-16 bottom-0 z-40 border-t border-white/10 bg-[#0B1220]/98 backdrop-blur-xl"
           >
             <div className="px-4 py-6 h-full overflow-auto">
               <div className="flex flex-col gap-6">
@@ -166,6 +210,59 @@ export default function Navbar() {
                   <Download className="w-4 h-4" />
                   Download App
                 </motion.a>
+
+                {isReady && isAuthenticated ? (
+                  <>
+                    <Link href="/dashboard" onClick={() => setIsMobileMenuOpen(false)}>
+                      <motion.span
+                        initial={{ opacity: 0, x: -20 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ delay: 0.26 }}
+                        className="block text-lg font-medium text-white"
+                      >
+                        Dashboard
+                      </motion.span>
+                    </Link>
+                    <motion.button
+                      type="button"
+                      initial={{ opacity: 0, x: -20 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: 0.3 }}
+                      onClick={() => {
+                        setIsMobileMenuOpen(false);
+                        void signOut();
+                      }}
+                      className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-5 py-3 text-sm font-semibold text-white"
+                    >
+                      <LogOut className="w-4 h-4" />
+                      Sign out
+                    </motion.button>
+                  </>
+                ) : (
+                  <>
+                    <Link href="/auth/sign-in" onClick={() => setIsMobileMenuOpen(false)}>
+                      <motion.span
+                        initial={{ opacity: 0, x: -20 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ delay: 0.26 }}
+                        className="block text-lg font-medium text-white"
+                      >
+                        Sign in
+                      </motion.span>
+                    </Link>
+                    <Link href="/auth/register" onClick={() => setIsMobileMenuOpen(false)}>
+                      <motion.span
+                        initial={{ opacity: 0, x: -20 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ delay: 0.3 }}
+                        className="inline-flex items-center gap-2 rounded-full bg-[var(--brand-primary)] px-5 py-3 text-sm font-semibold text-[#0F172A]"
+                      >
+                        <Download className="w-4 h-4" />
+                        Join now
+                      </motion.span>
+                    </Link>
+                  </>
+                )}
               </div>
             </div>
           </motion.div>

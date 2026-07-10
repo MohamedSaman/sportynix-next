@@ -8,7 +8,8 @@ import {
   Brain, 
   Trophy,
   Zap,
-  Target
+  Target,
+  Gavel
 } from "lucide-react";
 
 const features = [
@@ -53,6 +54,13 @@ const features = [
     description: "Earn points for bookings and participation; redeem rewards or free bookings.",
     color: "#EC4899",
     gradient: "from-pink-500/20 to-rose-500/20"
+  },
+  {
+    icon: Gavel,
+    title: "Live Auction Boards",
+    description: "Run league player auctions from the app and let web users follow every bid live on a public board.",
+    color: "#315EFB",
+    gradient: "from-blue-500/20 to-indigo-500/20"
   }
 ];
 
