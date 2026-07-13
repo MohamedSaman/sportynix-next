@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   const markdown = readFileSync(
-    join(process.cwd(), "Sportynix_Terms_of_Service_Final.md"),
+    join(process.cwd(), "docs", "Sportynix_Terms_of_Service_Final.md"),
     "utf8",
   );
 

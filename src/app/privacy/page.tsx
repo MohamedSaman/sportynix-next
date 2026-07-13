@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   const markdown = readFileSync(
-    join(process.cwd(), "Sportynix_Privacy_Policy_Final.md"),
+    join(process.cwd(), "docs", "Sportynix_Privacy_Policy_Final.md"),
     "utf8",
   );
 
