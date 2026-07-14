@@ -374,14 +374,14 @@ export default function BrowserBookingPanel({
   }
 
   return (
-    <div className="fixed inset-0 z-[80] flex items-end justify-center bg-[#020617]/80 p-0 backdrop-blur-sm lg:items-center lg:p-6">
-      <div className="flex max-h-[95vh] w-full max-w-5xl flex-col overflow-hidden rounded-t-[2rem] border border-white/10 bg-[#08101d] shadow-2xl shadow-black/40 lg:rounded-[2rem]">
-        <div className="flex items-start justify-between gap-6 border-b border-white/10 px-5 py-5 lg:px-8">
-          <div>
+    <div className="fixed inset-0 z-[80] flex items-end justify-center bg-[#020617]/80 p-0 backdrop-blur-sm md:items-center md:p-4 lg:p-6">
+      <div className="flex h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-t-[2rem] border border-white/10 bg-[#08101d] shadow-2xl shadow-black/40 md:h-auto md:max-h-[95vh] md:rounded-[2rem]">
+        <div className="flex items-start justify-between gap-4 border-b border-white/10 px-4 py-4 sm:px-5 lg:px-8 lg:py-5">
+          <div className="min-w-0">
             <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[var(--brand-primary)]">
               Browser Booking
             </p>
-            <h2 className="mt-3 text-2xl font-semibold text-white">{venue.name}</h2>
+            <h2 className="mt-3 text-xl font-semibold text-white sm:text-2xl">{venue.name}</h2>
             <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-400">
               Book directly from the website using the same live slot-availability WebSocket feed used by the app.
             </p>
@@ -396,8 +396,8 @@ export default function BrowserBookingPanel({
           </button>
         </div>
 
-        <div className="grid gap-0 overflow-y-auto lg:grid-cols-[0.92fr_1.08fr]">
-          <aside className="border-b border-white/10 p-5 lg:border-b-0 lg:border-r lg:p-8">
+        <div className="grid flex-1 gap-0 overflow-y-auto lg:grid-cols-[0.92fr_1.08fr]">
+          <aside className="border-b border-white/10 p-4 sm:p-5 lg:border-b-0 lg:border-r lg:p-8">
             <div className="rounded-[1.5rem] border border-white/10 bg-white/5 p-5">
               <p className="text-xs font-semibold uppercase tracking-[0.24em] text-slate-500">Realtime status</p>
               <div className="mt-4 flex items-center gap-3">
@@ -516,20 +516,22 @@ export default function BrowserBookingPanel({
                 </div>
               ) : null}
 
-              <button
-                type="button"
-                onClick={() => void handleCreateBooking()}
-                disabled={!selectedSlot || isBooking || isHolding}
-                className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[var(--brand-primary)] px-6 py-3.5 font-semibold text-[#0F172A] transition-colors hover:bg-[#00B8E6] disabled:cursor-not-allowed disabled:bg-slate-600 disabled:text-slate-300"
-              >
-                {isBooking ? <Loader2 className="h-4 w-4 animate-spin" /> : <Clock3 className="h-4 w-4" />}
-                {isBooking ? "Confirming booking..." : "Book selected slot"}
-              </button>
+              <div className="sticky bottom-0 mt-6 bg-[#0A0F1C]/90 pt-1">
+                <button
+                  type="button"
+                  onClick={() => void handleCreateBooking()}
+                  disabled={!selectedSlot || isBooking || isHolding}
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[var(--brand-primary)] px-6 py-3.5 font-semibold text-[#0F172A] transition-colors hover:bg-[#00B8E6] disabled:cursor-not-allowed disabled:bg-slate-600 disabled:text-slate-300"
+                >
+                  {isBooking ? <Loader2 className="h-4 w-4 animate-spin" /> : <Clock3 className="h-4 w-4" />}
+                  {isBooking ? "Confirming booking..." : "Book selected slot"}
+                </button>
+              </div>
             </div>
           </aside>
 
-          <section className="p-5 lg:p-8">
-            <div className="flex items-center justify-between gap-4">
+          <section className="p-4 sm:p-5 lg:p-8">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.24em] text-slate-500">Live availability</p>
                 <h3 className="mt-2 text-xl font-semibold text-white">
@@ -539,13 +541,13 @@ export default function BrowserBookingPanel({
               <button
                 type="button"
                 onClick={() => requestAvailability()}
-                className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+                className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-white/10 sm:self-auto"
               >
                 Refresh
               </button>
             </div>
 
-            <div className="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+            <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3">
               {slots.length === 0 ? (
                 <div className="col-span-full rounded-[1.5rem] border border-white/10 bg-[#0A0F1C]/70 px-6 py-12 text-center">
                   <p className="text-lg font-semibold text-white">

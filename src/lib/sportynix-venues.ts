@@ -6,6 +6,19 @@ export interface VenueSport {
   price?: number | string | null;
   image?: string | null;
   available?: boolean | null;
+  facilities?: Array<{
+    name: string;
+    icon?: string | null;
+    details?: Array<{ detail: string }> | string[];
+  }>;
+  discounts?: Array<{
+    type: string;
+    color: string;
+  }>;
+  average_rating?: number | null;
+  reviews_count?: number | null;
+  opening_hours?: Record<string, unknown> | null;
+  blocked_slots?: Record<string, unknown> | null;
 }
 
 export interface VenueGalleryImage {
@@ -28,6 +41,13 @@ export interface VenueSummary {
   distance_display?: string | null;
   gallery_images?: VenueGalleryImage[];
   sports?: VenueSport[];
+  description?: string | null;
+  contact_number?: string | null;
+  email_address?: string | null;
+  website?: string | null;
+  amenities?: unknown;
+  cover_image?: string | null;
+  gallery_images_json?: unknown;
 }
 
 export interface VenueDiscoveryResponse {
@@ -38,12 +58,33 @@ export interface VenueDiscoveryResponse {
   results: VenueSummary[];
 }
 
+export interface VenueDetail extends VenueSummary {
+  location?: string | null;
+  complex_type?: string | null;
+  county?: string | null;
+  postal_code?: string | null;
+  lat?: number | string | null;
+  lng?: number | string | null;
+  geohash?: string | null;
+  status?: string | null;
+  opening_hours?: Record<string, unknown> | null;
+  blocked_slots?: Record<string, unknown> | null;
+  social_links?: Record<string, unknown> | null;
+  terms?: string | null;
+  video_tour_url?: string | null;
+  created_at?: string | null;
+  updated_at?: string | null;
+}
+
 export interface DiscoverVenuesParams {
   accessToken?: string | null;
   featured?: boolean;
+  lat?: number | null;
   limit?: number;
+  lng?: number | null;
   page?: number;
   perPage?: number;
+  radiusKm?: number;
   search?: string;
   venueCategory?: "indoor" | "outdoor" | "";
 }
@@ -63,9 +104,12 @@ export function toAbsoluteSportynixUrl(path?: string | null) {
 export async function discoverVenues({
   accessToken,
   featured = false,
+  lat,
   limit = 6,
+  lng,
   page = 1,
   perPage = 6,
+  radiusKm = 25,
   search = "",
   venueCategory = "",
 }: DiscoverVenuesParams = {}) {
@@ -85,6 +129,12 @@ export async function discoverVenues({
 
   if (venueCategory) {
     url.searchParams.set("venue_category", venueCategory);
+  }
+
+  if (typeof lat === "number" && typeof lng === "number") {
+    url.searchParams.set("lat", String(lat));
+    url.searchParams.set("lng", String(lng));
+    url.searchParams.set("radius_km", String(radiusKm));
   }
 
   let response: Response;
@@ -111,4 +161,25 @@ export async function discoverVenues({
   }
 
   return payload as VenueDiscoveryResponse;
+}
+
+export async function getVenueDetail(venueId: number | string, accessToken?: string | null) {
+  const response = await fetch(`${getSportynixApiBaseUrl()}/api/venues/${venueId}/`, {
+    cache: "no-store",
+    headers: {
+      Accept: "application/json",
+      ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {}),
+    },
+  });
+
+  const payload = (await response.json()) as VenueDetail | { error?: string; detail?: string };
+  if (!response.ok) {
+    const errorMessage =
+      ("error" in payload && payload.error) ||
+      ("detail" in payload && payload.detail) ||
+      "Unable to load this venue right now.";
+    throw new Error(errorMessage);
+  }
+
+  return payload as VenueDetail;
 }

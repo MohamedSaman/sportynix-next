@@ -1,11 +1,12 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
 
-import { useDeferredValue, useMemo, useState } from "react";
+import { startTransition, useDeferredValue, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { Building2, MapPin, Search, Sparkles, Star } from "lucide-react";
-import type { VenueSummary } from "@/lib/sportynix-venues";
-import { toAbsoluteSportynixUrl } from "@/lib/sportynix-venues";
+import { ArrowRight, Building2, Loader2, MapPin, Navigation, Search, Sparkles, Star } from "lucide-react";
+import { useAuth } from "@/components/auth/AuthProvider";
+import { useVenueGeolocation } from "@/components/venues/useVenueGeolocation";
+import { discoverVenues, toAbsoluteSportynixUrl, type VenueSummary } from "@/lib/sportynix-venues";
 
 function getVenueImage(venue: VenueSummary) {
   return (
@@ -31,12 +32,65 @@ function formatSportPrice(price?: number | string | null) {
 }
 
 export default function ComplexesShowcaseClient({
-  venues,
+  venues: initialVenues,
 }: {
   venues: VenueSummary[];
 }) {
+  const { accessToken } = useAuth();
   const [query, setQuery] = useState("");
+  const [venues, setVenues] = useState(initialVenues);
+  const [isLoading, setIsLoading] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const deferredQuery = useDeferredValue(query);
+  const { coordinates, errorMessage: locationError, requestLocation, status } = useVenueGeolocation(true);
+
+  useEffect(() => {
+    let isMounted = true;
+
+    const loadVenues = async () => {
+      setIsLoading(true);
+      setErrorMessage(null);
+
+      try {
+        const response = await discoverVenues({
+          accessToken,
+          featured: status !== "granted",
+          lat: coordinates?.lat ?? null,
+          lng: coordinates?.lng ?? null,
+          limit: 24,
+          page: 1,
+          perPage: 24,
+          radiusKm: 30,
+          search: deferredQuery,
+          venueCategory: "indoor",
+        });
+
+        if (!isMounted) {
+          return;
+        }
+
+        startTransition(() => {
+          setVenues(response.results ?? []);
+        });
+      } catch (error) {
+        if (!isMounted) {
+          return;
+        }
+
+        setErrorMessage(error instanceof Error ? error.message : "Unable to load indoor complexes right now.");
+      } finally {
+        if (isMounted) {
+          setIsLoading(false);
+        }
+      }
+    };
+
+    void loadVenues();
+
+    return () => {
+      isMounted = false;
+    };
+  }, [accessToken, coordinates?.lat, coordinates?.lng, deferredQuery, status]);
 
   const filteredVenues = useMemo(() => {
     const normalized = deferredQuery.trim().toLowerCase();
@@ -77,8 +131,8 @@ export default function ComplexesShowcaseClient({
                 Explore Sportynix indoor complexes.
               </h1>
               <p className="mt-4 text-base leading-7 text-slate-300 sm:text-lg">
-                Browse read-only venue profiles with location, category, ratings, and full sport listings.
-                This page is for discovery only and does not include booking actions.
+                Browse nearby venue profiles with location, category, ratings, and full sport listings. On mobile,
+                guests can still tap into booking and will be redirected to sign in first.
               </p>
             </div>
 
@@ -105,9 +159,42 @@ export default function ComplexesShowcaseClient({
               <Sparkles className="h-4 w-4 text-[var(--brand-primary)]" />
               {filteredVenues.length} indoor complexes
             </span>
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-black/20 px-3 py-1.5">
+              <Navigation className="h-4 w-4 text-[var(--brand-primary)]" />
+              {status === "granted"
+                ? "Nearby venues"
+                : status === "requesting"
+                  ? "Checking location"
+                  : "Featured venues fallback"}
+            </span>
+            {(status === "denied" || status === "unsupported" || status === "error") ? (
+              <button
+                type="button"
+                onClick={requestLocation}
+                className="inline-flex items-center gap-2 rounded-full border border-[var(--brand-primary)]/25 bg-[var(--brand-primary)]/10 px-3 py-1.5 font-semibold text-[var(--brand-primary)] transition-colors hover:bg-[var(--brand-primary)]/20"
+              >
+                Enable location
+              </button>
+            ) : null}
           </div>
 
-          {filteredVenues.length === 0 ? (
+          {locationError ? (
+            <div className="mt-4 rounded-[1.2rem] border border-amber-400/20 bg-amber-500/10 px-4 py-3 text-sm text-amber-100">
+              {locationError}
+            </div>
+          ) : null}
+
+          {errorMessage ? (
+            <div className="mt-4 rounded-[1.2rem] border border-rose-400/20 bg-rose-500/10 px-4 py-3 text-sm text-rose-100">
+              {errorMessage}
+            </div>
+          ) : null}
+
+          {isLoading ? (
+            <div className="mt-10 flex min-h-52 items-center justify-center rounded-[1.8rem] border border-white/10 bg-[#0A0F1C]/75">
+              <Loader2 className="h-6 w-6 animate-spin text-[var(--brand-primary)]" />
+            </div>
+          ) : filteredVenues.length === 0 ? (
             <div className="mt-10 rounded-[1.8rem] border border-white/10 bg-[#0A0F1C]/75 px-6 py-14 text-center">
               <p className="text-xl font-semibold text-white">No indoor complexes matched this search.</p>
               <p className="mt-3 text-sm text-slate-400">Try a different venue name, location, or sport.</p>
@@ -123,7 +210,7 @@ export default function ComplexesShowcaseClient({
                     className="overflow-hidden rounded-[2rem] border border-white/10 bg-[#0A0F1C]/88 shadow-[0_28px_70px_rgba(0,0,0,0.24)]"
                   >
                     <div className="grid gap-0 lg:grid-cols-[360px_minmax(0,1fr)]">
-                      <div className="relative min-h-[280px] bg-[radial-gradient(circle_at_top,rgba(34,168,86,0.18),transparent_58%),#111827]">
+                      <div className="relative min-h-[240px] bg-[radial-gradient(circle_at_top,rgba(34,168,86,0.18),transparent_58%),#111827] sm:min-h-[280px]">
                         {venueImage ? (
                           <img
                             src={venueImage}
@@ -149,12 +236,15 @@ export default function ComplexesShowcaseClient({
                         </div>
                       </div>
 
-                      <div className="p-6 lg:p-8">
+                      <div className="p-5 sm:p-6 lg:p-8">
                         <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
                           <div className="max-w-3xl">
-                            <h2 className="text-3xl font-semibold tracking-tight text-white">
+                            <Link
+                              href={`/complexes/${venue.id}`}
+                              className="text-2xl font-semibold tracking-tight text-white transition-colors hover:text-[var(--brand-primary)] sm:text-3xl"
+                            >
                               {venue.name}
-                            </h2>
+                            </Link>
                             <p className="mt-3 flex items-center gap-2 text-sm text-slate-400">
                               <MapPin className="h-4 w-4 text-[var(--brand-primary)]" />
                               {getVenueLocation(venue)}
@@ -238,6 +328,37 @@ export default function ComplexesShowcaseClient({
                               <div className="rounded-[1.4rem] border border-dashed border-white/10 bg-white/4 px-4 py-5 text-sm text-slate-400">
                                 Sport information has not been published for this complex yet.
                               </div>
+                            )}
+                          </div>
+                        </div>
+
+                        <div className="mt-7 flex flex-col gap-3 border-t border-white/10 pt-5 sm:flex-row sm:items-center sm:justify-between">
+                          <p className="text-sm text-slate-400">
+                            {venue.distance_display || `${venue.reviews ?? 0} reviews`}
+                          </p>
+                          <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+                            <Link
+                              href={`/complexes/${venue.id}`}
+                              className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/10 bg-white/5 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10 sm:w-auto"
+                            >
+                              View details
+                            </Link>
+                            {accessToken ? (
+                              <Link
+                                href={`/complexes/${venue.id}/book`}
+                                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[var(--brand-primary)] px-5 py-3 text-sm font-semibold text-[#0F172A] transition-colors hover:bg-[#00B8E6] sm:w-auto"
+                              >
+                                Book now
+                                <ArrowRight className="h-4 w-4" />
+                              </Link>
+                            ) : (
+                              <Link
+                                href={`/auth/sign-in?next=${encodeURIComponent(`/complexes/${venue.id}/book`)}`}
+                                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[var(--brand-primary)] px-5 py-3 text-sm font-semibold text-[#0F172A] transition-colors hover:bg-[#00B8E6] sm:w-auto"
+                              >
+                                Book now
+                                <ArrowRight className="h-4 w-4" />
+                              </Link>
                             )}
                           </div>
                         </div>

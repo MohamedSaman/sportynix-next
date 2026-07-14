@@ -1,24 +1,30 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { ArrowRight, Loader2, Lock, Mail, ShieldCheck, Sparkles } from "lucide-react";
 import { useAuth } from "@/components/auth/AuthProvider";
 
-export default function SignInPage() {
+function SignInPageContent() {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const { signIn, isReady, isAuthenticated } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
+  const nextPath = (() => {
+    const requested = searchParams.get("next");
+    return requested && requested.startsWith("/") ? requested : "/dashboard";
+  })();
+
   useEffect(() => {
     if (isReady && isAuthenticated) {
-      router.replace("/dashboard");
+      router.replace(nextPath);
     }
-  }, [isReady, isAuthenticated, router]);
+  }, [isReady, isAuthenticated, nextPath, router]);
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -30,7 +36,7 @@ export default function SignInPage() {
         usernameOrEmail: email.trim(),
         password,
       });
-      router.replace("/dashboard");
+      router.replace(nextPath);
     } catch (error) {
       setErrorMessage(error instanceof Error ? error.message : "Unable to sign in right now.");
     } finally {
@@ -146,5 +152,13 @@ export default function SignInPage() {
         </section>
       </div>
     </main>
+  );
+}
+
+export default function SignInPage() {
+  return (
+    <Suspense fallback={null}>
+      <SignInPageContent />
+    </Suspense>
   );
 }

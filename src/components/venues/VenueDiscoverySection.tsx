@@ -1,11 +1,11 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
 
-import { useDeferredValue, useEffect, useState } from "react";
+import { startTransition, useDeferredValue, useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Loader2, MapPin, Search, Sparkles, Star } from "lucide-react";
+import { ArrowRight, Loader2, MapPin, Navigation, Search, Sparkles, Star } from "lucide-react";
 import { useAuth } from "@/components/auth/AuthProvider";
-import BrowserBookingPanel from "@/components/venues/BrowserBookingPanel";
+import { useVenueGeolocation } from "@/components/venues/useVenueGeolocation";
 import { discoverVenues, toAbsoluteSportynixUrl, type VenueSummary } from "@/lib/sportynix-venues";
 
 type DiscoveryMode = "featured" | "all" | "indoor" | "outdoor";
@@ -73,8 +73,8 @@ export default function VenueDiscoverySection({
   const [venues, setVenues] = useState<VenueSummary[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const [activeVenue, setActiveVenue] = useState<VenueSummary | null>(null);
   const deferredQuery = useDeferredValue(query);
+  const { coordinates, errorMessage: locationError, requestLocation, status } = useVenueGeolocation(true);
 
   useEffect(() => {
     let isMounted = true;
@@ -86,10 +86,13 @@ export default function VenueDiscoverySection({
       try {
         const response = await discoverVenues({
           accessToken,
-          featured: mode === "featured",
+          featured: mode === "featured" || status !== "granted",
+          lat: coordinates?.lat ?? null,
           limit: 6,
+          lng: coordinates?.lng ?? null,
           page: 1,
           perPage: 6,
+          radiusKm: 30,
           search: deferredQuery,
           venueCategory: mode === "indoor" || mode === "outdoor" ? mode : "",
         });
@@ -98,7 +101,9 @@ export default function VenueDiscoverySection({
           return;
         }
 
-        setVenues(response.results);
+        startTransition(() => {
+          setVenues(response.results);
+        });
       } catch (error) {
         if (!isMounted) {
           return;
@@ -117,7 +122,7 @@ export default function VenueDiscoverySection({
     return () => {
       isMounted = false;
     };
-  }, [accessToken, deferredQuery, mode]);
+  }, [accessToken, coordinates?.lat, coordinates?.lng, deferredQuery, mode, status]);
 
   return (
     <section className="bg-[#0F172A] py-20">
@@ -174,6 +179,32 @@ export default function VenueDiscoverySection({
             </div>
           </div>
 
+          <div className="flex flex-wrap items-center gap-3 text-sm text-slate-400">
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-black/20 px-3 py-1.5">
+              <Navigation className="h-4 w-4 text-[var(--brand-primary)]" />
+              {status === "granted"
+                ? "Showing nearby venues"
+                : status === "requesting"
+                  ? "Checking location permission"
+                  : "Showing featured venues"}
+            </span>
+            {(status === "denied" || status === "unsupported" || status === "error") ? (
+              <button
+                type="button"
+                onClick={requestLocation}
+                className="inline-flex items-center gap-2 rounded-full border border-[var(--brand-primary)]/25 bg-[var(--brand-primary)]/10 px-3 py-1.5 font-semibold text-[var(--brand-primary)] transition-colors hover:bg-[var(--brand-primary)]/20"
+              >
+                Enable location
+              </button>
+            ) : null}
+          </div>
+
+          {locationError ? (
+            <div className="rounded-[1.5rem] border border-amber-500/20 bg-amber-500/10 px-4 py-4 text-sm text-amber-200">
+              {locationError}
+            </div>
+          ) : null}
+
           {errorMessage ? (
             <div className="rounded-[1.5rem] border border-red-500/20 bg-red-500/10 px-4 py-4 text-sm text-red-200">
               {errorMessage}
@@ -190,7 +221,7 @@ export default function VenueDiscoverySection({
               <p className="mt-2 text-sm text-slate-400">Try a different venue name, city, district, or filter.</p>
             </div>
           ) : (
-            <div className="grid gap-5 lg:grid-cols-3">
+            <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
               {venues.map((venue) => {
                 const venueImage = getVenueImage(venue);
                 const location = getVenueLocation(venue);
@@ -229,7 +260,9 @@ export default function VenueDiscoverySection({
                     <div className="p-6">
                       <div className="flex items-start justify-between gap-4">
                         <div>
-                          <h3 className="text-xl font-semibold text-white">{venue.name}</h3>
+                          <Link href={`/complexes/${venue.id}`} className="text-xl font-semibold text-white transition-colors hover:text-[var(--brand-primary)]">
+                            {venue.name}
+                          </Link>
                           <p className="mt-2 flex items-center gap-2 text-sm text-slate-400">
                             <MapPin className="h-4 w-4 text-[var(--brand-primary)]" />
                             {location}
@@ -256,25 +289,24 @@ export default function VenueDiscoverySection({
                         ))}
                       </div>
 
-                      <div className="mt-6 flex items-center justify-between gap-4 border-t border-white/10 pt-5">
+                      <div className="mt-6 flex flex-col gap-4 border-t border-white/10 pt-5 sm:flex-row sm:items-center sm:justify-between">
                         <div className="text-sm text-slate-400">
                           {venue.distance_display || `${venue.reviews ?? 0} reviews`}
                         </div>
                         {accessToken ? (
-                          <button
-                            type="button"
-                            onClick={() => setActiveVenue(venue)}
-                            className="inline-flex items-center gap-2 rounded-full bg-[var(--brand-primary)] px-4 py-2 text-sm font-semibold text-[#0F172A] transition-colors hover:bg-[#00B8E6]"
+                          <Link
+                            href={`/complexes/${venue.id}/book`}
+                            className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[var(--brand-primary)] px-4 py-2 text-sm font-semibold text-[#0F172A] transition-colors hover:bg-[#00B8E6] sm:w-auto"
                           >
                             Book now
                             <ArrowRight className="h-4 w-4" />
-                          </button>
+                          </Link>
                         ) : (
                           <Link
-                            href="/auth/sign-in"
-                            className="inline-flex items-center gap-2 rounded-full bg-[var(--brand-primary)] px-4 py-2 text-sm font-semibold text-[#0F172A] transition-colors hover:bg-[#00B8E6]"
+                            href={`/auth/sign-in?next=${encodeURIComponent(`/complexes/${venue.id}/book`)}`}
+                            className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[var(--brand-primary)] px-4 py-2 text-sm font-semibold text-[#0F172A] transition-colors hover:bg-[#00B8E6] sm:w-auto"
                           >
-                            Sign in
+                            Book now
                             <ArrowRight className="h-4 w-4" />
                           </Link>
                         )}
@@ -287,12 +319,6 @@ export default function VenueDiscoverySection({
           )}
         </div>
       </div>
-      <BrowserBookingPanel
-        accessToken={accessToken}
-        isOpen={Boolean(activeVenue)}
-        onClose={() => setActiveVenue(null)}
-        venue={activeVenue}
-      />
     </section>
   );
 }

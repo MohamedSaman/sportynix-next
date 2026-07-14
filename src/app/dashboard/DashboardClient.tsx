@@ -11,8 +11,9 @@ import VenueDiscoverySection from "@/components/venues/VenueDiscoverySection";
 
 const shortcuts = [
   { title: "Discover indoor complexes", href: "#dashboard-discovery", icon: MapPinned },
+  { title: "Open booking history", href: "/bookings", icon: CalendarDays },
   { title: "Open live events", href: "/#live-events", icon: Radio },
-  { title: "Read platform updates", href: "/blog", icon: CalendarDays },
+  { title: "Read platform updates", href: "/blog", icon: ArrowRight },
 ];
 
 export default function DashboardClient() {
