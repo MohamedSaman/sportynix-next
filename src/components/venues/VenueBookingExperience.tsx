@@ -6,6 +6,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowLeft,
   CalendarDays,
+  CircleX,
   CheckCircle2,
   Clock3,
   Loader2,
@@ -20,6 +21,7 @@ import { getSportynixApiBaseUrl } from "@/lib/sportynix-auth";
 import {
   createBrowserBooking,
   getBookingQrCode,
+  getMyBookings,
   getPermanentAvailability,
   getPermanentBookings,
   holdVenueSlot,
@@ -29,6 +31,7 @@ import {
   type BookingHistoryItem,
   type SlotAvailabilityItem,
 } from "@/lib/sportynix-bookings";
+import { useLoadingOverlay } from "@/components/ui/LoadingOverlayProvider";
 import {
   toAbsoluteSportynixUrl,
   type VenueDetail,
@@ -150,7 +153,9 @@ export default function VenueBookingExperience({
   const [isLoadingSlots, setIsLoadingSlots] = useState(false);
   const [isLoadingConfirmationQr, setIsLoadingConfirmationQr] = useState(false);
   const [isLoadingPermanent, setIsLoadingPermanent] = useState(false);
+  const [isConfirmationModalOpen, setIsConfirmationModalOpen] = useState(false);
   const [releasingSlots, setReleasingSlots] = useState<Set<string>>(new Set());
+  const { hideLoading, showLoading } = useLoadingOverlay();
 
   const socketRef = useRef<WebSocket | null>(null);
   const pingRef = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -306,6 +311,7 @@ export default function VenueBookingExperience({
     void releaseAllHeldSlots();
     clearSelectionState();
     setConfirmedBookings([]);
+    setIsConfirmationModalOpen(false);
     setSlots([]);
   }, [bookingMode, clearSelectionState, releaseAllHeldSlots, selectedDate, selectedSportId, selectedDays]);
 
@@ -511,6 +517,25 @@ export default function VenueBookingExperience({
     }
   }, [accessToken]);
 
+  const fetchLatestConfirmedBookings = useCallback(async (expectedCount: number) => {
+    const payload = await getMyBookings(accessToken, {
+      bookingType: bookingMode === "Permanent" ? "permanent" : "normal",
+      page: 1,
+      pageSize: 20,
+    });
+
+    const results = (Array.isArray(payload) ? payload : (payload.results ?? [])) as BookingApiRecord[];
+    return results
+      .map(mapBookingHistoryItem)
+      .filter((booking) => {
+        const sameVenue = booking.venueId === venue.id;
+        const sameSport = booking.sportId === selectedSport?.id;
+        const sameDate = bookingMode === "Permanent" || booking.bookingDate === selectedDate || booking.date === selectedDate;
+        return sameVenue && sameSport && sameDate;
+      })
+      .slice(0, expectedCount);
+  }, [accessToken, bookingMode, selectedDate, selectedSport?.id, venue.id]);
+
   const toggleDay = useCallback((dayId: number) => {
     setSelectedDays((current) => (current.includes(dayId) ? [] : [dayId]));
   }, []);
@@ -643,6 +668,7 @@ export default function VenueBookingExperience({
     setFeedback(null);
     setErrorMessage(null);
     setConfirmedBookings([]);
+    showLoading("Confirming booking...");
 
     try {
       const response = await createBrowserBooking(accessToken, {
@@ -670,8 +696,12 @@ export default function VenueBookingExperience({
       }
 
       const createdCount = Array.isArray(response.bookings) ? response.bookings.length : selectedSlots.length;
-      const nextConfirmedBookings = toConfirmationBookings(response);
+      let nextConfirmedBookings = toConfirmationBookings(response);
+      if (nextConfirmedBookings.length === 0) {
+        nextConfirmedBookings = await fetchLatestConfirmedBookings(createdCount);
+      }
       await populateConfirmationBookings(nextConfirmedBookings);
+      setIsConfirmationModalOpen(nextConfirmedBookings.length > 0);
       setFeedback(
         bookingMode === "Permanent"
           ? `${createdCount} permanent booking slot(s) created for ${venue.name}.`
@@ -681,6 +711,7 @@ export default function VenueBookingExperience({
       setErrorMessage(error instanceof Error ? error.message : "Booking failed. Please try again.");
     } finally {
       setIsBooking(false);
+      hideLoading();
     }
   }, [
     accessToken,
@@ -695,7 +726,10 @@ export default function VenueBookingExperience({
     selectedSlots,
     selectedSport,
     venue,
+    fetchLatestConfirmedBookings,
+    hideLoading,
     populateConfirmationBookings,
+    showLoading,
   ]);
 
   return (
@@ -927,7 +961,7 @@ export default function VenueBookingExperience({
                   </div>
                 ) : null}
 
-                {(isLoadingConfirmationQr || confirmedBookings.length > 0) ? (
+                {false && (isLoadingConfirmationQr || confirmedBookings.length > 0) ? (
                   <div className="mt-5 rounded-[1.5rem] border border-white/10 bg-[#08111d] p-4">
                     <div className="flex items-start justify-between gap-3">
                       <div>
@@ -1024,7 +1058,10 @@ export default function VenueBookingExperience({
                   {bookingMode === "Normal" ? (
                     <button
                       type="button"
-                      onClick={() => requestAvailability()}
+                    onClick={() => {
+                      showLoading("Refreshing slots...");
+                      requestAvailability();
+                    }}
                       className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-white/10"
                     >
                       Refresh
@@ -1032,7 +1069,10 @@ export default function VenueBookingExperience({
                   ) : (
                     <button
                       type="button"
-                      onClick={() => void loadPermanentAvailability()}
+                    onClick={() => {
+                      showLoading("Refreshing slots...");
+                      void loadPermanentAvailability().finally(() => hideLoading());
+                    }}
                       className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-white/10"
                     >
                       Refresh
@@ -1127,6 +1167,93 @@ export default function VenueBookingExperience({
           </div>
         </div>
       </section>
+
+      {isConfirmationModalOpen ? (
+        <div className="fixed inset-0 z-[90] flex items-center justify-center bg-[#020617]/85 px-4 py-6 backdrop-blur-sm">
+          <div className="relative max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-[2rem] border border-white/10 bg-[#08101d] p-5 shadow-2xl shadow-black/40 sm:p-6">
+            <button
+              type="button"
+              onClick={() => setIsConfirmationModalOpen(false)}
+              className="absolute right-4 top-4 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-slate-200 transition-colors hover:bg-white/10"
+            >
+              <CircleX className="h-5 w-5" />
+            </button>
+
+            <div className="pr-12">
+              <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[var(--brand-primary)]">
+                Booking Confirmation
+              </p>
+              <h2 className="mt-3 text-2xl font-semibold text-white sm:text-3xl">
+                {confirmedBookings.length === 1 ? "Your booking is confirmed" : "Your bookings are confirmed"}
+              </h2>
+              <p className="mt-2 text-sm text-slate-400">
+                Present this QR code at the venue check-in desk and keep it available until staff verification is complete.
+              </p>
+            </div>
+
+            {isLoadingConfirmationQr ? (
+              <div className="mt-6 flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 px-4 py-4 text-sm text-slate-300">
+                <Loader2 className="h-4 w-4 animate-spin text-[var(--brand-primary)]" />
+                Preparing booking QR code{confirmedBookings.length === 1 ? "" : "s"}...
+              </div>
+            ) : (
+              <div className="mt-6 grid gap-4">
+                {confirmedBookings.map((booking, index) => (
+                  <div key={`confirmation-modal-${booking.id}`} className="rounded-[1.5rem] border border-white/10 bg-white/5 p-4 sm:p-5">
+                    <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-2">
+                          <span className="rounded-full bg-[var(--brand-primary)]/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--brand-primary)]">
+                            Slot {index + 1}
+                          </span>
+                          <span className="rounded-full bg-emerald-500/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-emerald-300">
+                            Confirmed
+                          </span>
+                        </div>
+                        <p className="mt-3 text-lg font-semibold text-white">{booking.venue}</p>
+                        <p className="mt-1 text-sm text-slate-400">{booking.sport}</p>
+                        <div className="mt-4 space-y-2 text-sm text-slate-300">
+                          <p className="inline-flex items-center gap-2">
+                            <Clock3 className="h-4 w-4 text-[var(--brand-primary)]" />
+                            {booking.time}
+                          </p>
+                          <p>{booking.date}</p>
+                        </div>
+                      </div>
+                      {booking.qrCodeValue ? (
+                        <div className="flex items-center justify-center rounded-[1.25rem] bg-white p-3">
+                          <QRCodeSVG value={booking.qrCodeValue} size={148} />
+                        </div>
+                      ) : (
+                        <div className="rounded-[1.25rem] border border-dashed border-white/10 px-5 py-8 text-center text-sm text-slate-400">
+                          QR code unavailable
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                ))}
+
+                <div className="flex flex-col gap-3 sm:flex-row">
+                  <button
+                    type="button"
+                    onClick={() => setIsConfirmationModalOpen(false)}
+                    className="inline-flex flex-1 items-center justify-center rounded-full border border-white/10 bg-white/5 px-5 py-3 font-semibold text-white transition-colors hover:bg-white/10"
+                  >
+                    Close
+                  </button>
+                  <Link
+                    href="/bookings"
+                    onClick={() => showLoading("Opening booking history...")}
+                    className="inline-flex flex-1 items-center justify-center rounded-full bg-[var(--brand-primary)] px-5 py-3 font-semibold text-[#0F172A] transition-colors hover:bg-[#00B8E6]"
+                  >
+                    Open booking history
+                  </Link>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      ) : null}
 
       <div className="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-[#07101d]/95 px-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3 backdrop-blur lg:hidden">
         <div className="mx-auto flex max-w-[1600px] items-center gap-3">

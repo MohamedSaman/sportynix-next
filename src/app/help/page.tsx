@@ -63,7 +63,7 @@ export default function HelpPage() {
   return (
     <>
       <Navbar />
-      <main className="bg-[#0F172A] pt-20">
+      <main className="theme-surface-3 theme-text-primary pt-20">
         {/* Hero Section */}
         <section className="relative py-20 lg:py-28">
           <div className="absolute inset-0">
@@ -80,7 +80,7 @@ export default function HelpPage() {
                 How can we{" "}
                 <span className="text-gradient">help?</span>
               </h1>
-              <p className="text-xl text-gray-400 mb-8">
+              <p className="theme-text-secondary mb-8 text-xl">
                 Search our knowledge base or browse categories below
               </p>
 
@@ -92,7 +92,8 @@ export default function HelpPage() {
                   placeholder="Search for help..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-12 pr-4 py-4 rounded-2xl bg-white/5 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-[var(--brand-primary)] transition-colors"
+                  className="theme-text-primary w-full rounded-2xl border py-4 pl-12 pr-4 placeholder-gray-500 transition-colors focus:outline-none focus:border-[var(--brand-primary)]"
+                  style={{ backgroundColor: "color-mix(in srgb, var(--surface-0) 92%, var(--surface-3))" }}
                 />
               </div>
             </motion.div>
@@ -100,7 +101,7 @@ export default function HelpPage() {
         </section>
 
         {/* Categories */}
-        <section className="py-16 bg-[#0A0F1C]">
+        <section className="theme-surface-2 py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {categories.map((category, index) => (
@@ -120,7 +121,7 @@ export default function HelpPage() {
                     <h3 className="font-semibold group-hover:text-[var(--brand-primary)] transition-colors">
                       {category.name}
                     </h3>
-                    <p className="text-sm text-gray-500">{category.count} articles</p>
+                    <p className="theme-text-muted text-sm">{category.count} articles</p>
                   </div>
                 </motion.a>
               ))}
@@ -138,7 +139,7 @@ export default function HelpPage() {
               className="text-center mb-12"
             >
               <h2 className="text-3xl font-bold mb-4">Frequently Asked Questions</h2>
-              <p className="text-gray-400">Quick answers to common questions</p>
+              <p className="theme-text-secondary">Quick answers to common questions</p>
             </motion.div>
 
             <div className="space-y-4">
@@ -157,7 +158,7 @@ export default function HelpPage() {
                   >
                     <span className="font-semibold pr-4">{faq.question}</span>
                     <ChevronDown
-                      className={`w-5 h-5 text-gray-500 transition-transform flex-shrink-0 ${
+                      className={`theme-text-muted h-5 w-5 flex-shrink-0 transition-transform ${
                         openFaq === index ? "rotate-180" : ""
                       }`}
                     />
@@ -170,7 +171,7 @@ export default function HelpPage() {
                         exit={{ height: 0, opacity: 0 }}
                         transition={{ duration: 0.3 }}
                       >
-                        <p className="px-6 pb-6 text-gray-400">{faq.answer}</p>
+                        <p className="theme-text-secondary px-6 pb-6">{faq.answer}</p>
                       </motion.div>
                     )}
                   </AnimatePresence>
@@ -180,14 +181,14 @@ export default function HelpPage() {
 
             {filteredFaqs.length === 0 && (
               <div className="text-center py-12">
-                <p className="text-gray-500">No results found for &quot;{searchQuery}&quot;</p>
+                <p className="theme-text-muted">No results found for &quot;{searchQuery}&quot;</p>
               </div>
             )}
           </div>
         </section>
 
         {/* Contact Support */}
-        <section className="py-20 bg-[#0A0F1C]">
+        <section className="theme-surface-2 py-20">
           <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 text-center">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -198,7 +199,7 @@ export default function HelpPage() {
                 <MessageCircle className="w-8 h-8 text-[var(--brand-primary)]" />
               </div>
               <h2 className="text-3xl font-bold mb-4">Still need help?</h2>
-              <p className="text-gray-400 mb-8">
+              <p className="theme-text-secondary mb-8">
                 Our support team is available 24/7 to assist you with any questions.
               </p>
               <a

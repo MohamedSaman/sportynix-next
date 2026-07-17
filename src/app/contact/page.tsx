@@ -72,7 +72,7 @@ export default function ContactPage() {
   return (
     <>
       <Navbar />
-      <main className="bg-[#0F172A] pt-20">
+      <main className="theme-surface-3 theme-text-primary pt-20">
         {/* Hero Section */}
         <section className="relative py-20 lg:py-28">
           <div className="absolute inset-0">
@@ -93,7 +93,7 @@ export default function ContactPage() {
                 Get in{" "}
                 <span className="text-gradient">Touch</span>
               </h1>
-              <p className="text-xl text-gray-400">
+              <p className="theme-text-secondary text-xl">
                 Have a question, feedback, or just want to say hi? We&apos;d love to hear from you.
               </p>
             </motion.div>
@@ -101,7 +101,7 @@ export default function ContactPage() {
         </section>
 
         {/* Contact Methods */}
-        <section className="py-16 bg-[#0A0F1C]">
+        <section className="theme-surface-2 py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="grid sm:grid-cols-3 gap-6">
               {contactMethods.map((method, index) => (
@@ -112,13 +112,13 @@ export default function ContactPage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
-                  className="p-6 rounded-2xl glass hover:bg-white/10 transition-colors group text-center"
+                  className="glass group rounded-2xl p-6 text-center transition-colors hover:bg-white/10"
                 >
                   <div className="w-14 h-14 rounded-xl bg-[var(--brand-primary)]/10 flex items-center justify-center mx-auto mb-4">
                     <method.icon className="w-7 h-7 text-[var(--brand-primary)]" />
                   </div>
                   <h3 className="text-lg font-semibold mb-1">{method.title}</h3>
-                  <p className="text-sm text-gray-500 mb-3">{method.description}</p>
+                  <p className="theme-text-muted mb-3 text-sm">{method.description}</p>
                   <span className="text-[var(--brand-primary)] font-medium group-hover:underline">
                     {method.value}
                   </span>
@@ -150,7 +150,7 @@ export default function ContactPage() {
                       <Send className="w-8 h-8 text-[var(--brand-secondary)]" />
                     </div>
                     <h3 className="text-xl font-semibold mb-2">Message Sent!</h3>
-                    <p className="text-gray-400">
+                    <p className="theme-text-secondary">
                       Thank you for reaching out. We&apos;ll get back to you within 24 hours.
                     </p>
                   </motion.div>
@@ -164,7 +164,8 @@ export default function ContactPage() {
                           required
                           value={formData.name}
                           onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                          className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-[var(--brand-primary)] transition-colors"
+                          className="theme-text-primary w-full rounded-xl border px-4 py-3 placeholder-gray-500 transition-colors focus:outline-none focus:border-[var(--brand-primary)]"
+                          style={{ backgroundColor: "color-mix(in srgb, var(--surface-0) 92%, var(--surface-3))" }}
                           placeholder="John Doe"
                         />
                       </div>
@@ -175,7 +176,8 @@ export default function ContactPage() {
                           required
                           value={formData.email}
                           onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                          className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-[var(--brand-primary)] transition-colors"
+                          className="theme-text-primary w-full rounded-xl border px-4 py-3 placeholder-gray-500 transition-colors focus:outline-none focus:border-[var(--brand-primary)]"
+                          style={{ backgroundColor: "color-mix(in srgb, var(--surface-0) 92%, var(--surface-3))" }}
                           placeholder="john@example.com"
                         />
                       </div>
@@ -187,7 +189,8 @@ export default function ContactPage() {
                         required
                         value={formData.subject}
                         onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                        className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-[var(--brand-primary)] transition-colors"
+                        className="theme-text-primary w-full rounded-xl border px-4 py-3 placeholder-gray-500 transition-colors focus:outline-none focus:border-[var(--brand-primary)]"
+                        style={{ backgroundColor: "color-mix(in srgb, var(--surface-0) 92%, var(--surface-3))" }}
                         placeholder="How can we help?"
                       />
                     </div>
@@ -198,7 +201,8 @@ export default function ContactPage() {
                         rows={5}
                         value={formData.message}
                         onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                        className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-[var(--brand-primary)] transition-colors resize-none"
+                        className="theme-text-primary w-full resize-none rounded-xl border px-4 py-3 placeholder-gray-500 transition-colors focus:outline-none focus:border-[var(--brand-primary)]"
+                        style={{ backgroundColor: "color-mix(in srgb, var(--surface-0) 92%, var(--surface-3))" }}
                         placeholder="Tell us more..."
                       />
                     </div>
@@ -241,7 +245,7 @@ export default function ContactPage() {
                         <div>
                           <h3 className="font-semibold">{office.city}</h3>
                           <p className="text-sm text-[var(--brand-primary)]">{office.address}</p>
-                          <p className="text-sm text-gray-500">{office.country}</p>
+                          <p className="theme-text-muted text-sm">{office.country}</p>
                         </div>
                       </div>
                     ))}
@@ -255,15 +259,15 @@ export default function ContactPage() {
                   </div>
                   <div className="space-y-2 text-sm">
                     <div className="flex justify-between">
-                      <span className="text-gray-400">Email Support</span>
+                      <span className="theme-text-secondary">Email Support</span>
                       <span>Within 24 hours</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-gray-400">In-App Support</span>
+                      <span className="theme-text-secondary">In-App Support</span>
                       <span>Within 12 hours</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-gray-400">Booking Issues</span>
+                      <span className="theme-text-secondary">Booking Issues</span>
                       <span>Priority Response</span>
                     </div>
                   </div>
@@ -274,7 +278,7 @@ export default function ContactPage() {
                     <HelpCircle className="w-5 h-5 text-[var(--brand-primary)]" />
                     <h3 className="font-semibold">Common Questions</h3>
                   </div>
-                  <ul className="space-y-2 text-sm text-gray-400">
+                  <ul className="theme-text-secondary space-y-2 text-sm">
                     <li>• How do I book a slot?</li>
                     <li>• How do I create or join a team?</li>
                     <li>• How do I participate in leagues?</li>

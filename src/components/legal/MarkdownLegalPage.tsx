@@ -16,7 +16,7 @@ export default function MarkdownLegalPage({
   return (
     <>
       <Navbar />
-      <main className="bg-[#0F172A] pt-20">
+      <main className="theme-surface-3 theme-text-primary pt-20">
         <article className="py-16 lg:py-24">
           <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
             <span className="text-sm font-medium text-[var(--brand-primary)]">
@@ -25,7 +25,7 @@ export default function MarkdownLegalPage({
             <h1 className="mt-4 text-4xl font-bold sm:text-5xl">{parsed.title}</h1>
 
             <div
-              className="prose prose-invert mt-10 max-w-none prose-p:mb-0 prose-li:marker:text-[var(--brand-primary)]"
+              className="prose mt-10 max-w-none prose-p:mb-0 prose-li:marker:text-[var(--brand-primary)] theme-text-secondary"
               dangerouslySetInnerHTML={{ __html: parsed.html }}
             />
 
@@ -37,7 +37,8 @@ export default function MarkdownLegalPage({
                     <a
                       key={link.href}
                       href={link.href}
-                      className="rounded-xl border border-white/10 bg-white/5 p-5 text-white transition-colors hover:border-[var(--brand-primary)]/40 hover:text-[var(--brand-primary)]"
+                      className="theme-border theme-text-primary rounded-xl border p-5 transition-colors hover:border-[var(--brand-primary)]/40 hover:text-[var(--brand-primary)]"
+                      style={{ backgroundColor: "color-mix(in srgb, var(--surface-0) 88%, transparent)" }}
                     >
                       {link.label}
                     </a>

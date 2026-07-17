@@ -118,19 +118,19 @@ export default function ComplexesShowcaseClient({
   }, [deferredQuery, venues]);
 
   return (
-    <main className="min-h-screen bg-[radial-gradient(circle_at_top,rgba(34,168,86,0.16),transparent_26%),linear-gradient(180deg,#07101d_0%,#0b1220_48%,#08101b_100%)] pt-24 text-white">
+    <main className="min-h-screen pt-24 theme-text-primary" style={{ background: "radial-gradient(circle at top, color-mix(in srgb, var(--brand-primary) 16%, transparent) 0%, transparent 26%), linear-gradient(180deg, var(--surface-1) 0%, var(--surface-2) 48%, var(--surface-1) 100%)" }}>
       <section className="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8">
-        <div className="rounded-[2.2rem] border border-white/10 bg-white/5 p-6 shadow-2xl shadow-black/25 backdrop-blur lg:p-10">
+        <div className="theme-border rounded-[2.2rem] border p-6 shadow-2xl backdrop-blur lg:p-10" style={{ backgroundColor: "color-mix(in srgb, var(--surface-0) 88%, transparent)" }}>
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-3xl">
               <span className="inline-flex items-center gap-2 rounded-full border border-[var(--brand-primary)]/25 bg-[var(--brand-primary)]/10 px-4 py-1.5 text-sm font-semibold text-[var(--brand-primary)]">
                 <Building2 className="h-4 w-4" />
                 Complex Discovery
               </span>
-              <h1 className="mt-5 text-4xl font-bold tracking-tight text-white sm:text-5xl">
+              <h1 className="theme-text-primary mt-5 text-4xl font-bold tracking-tight sm:text-5xl">
                 Explore Sportynix indoor complexes.
               </h1>
-              <p className="mt-4 text-base leading-7 text-slate-300 sm:text-lg">
+              <p className="theme-text-secondary mt-4 text-base leading-7 sm:text-lg">
                 Browse nearby venue profiles with location, category, ratings, and full sport listings. On mobile,
                 guests can still tap into booking and will be redirected to sign in first.
               </p>
@@ -138,28 +138,28 @@ export default function ComplexesShowcaseClient({
 
             <Link
               href="/auth/sign-in"
-              className="inline-flex items-center justify-center rounded-full border border-white/10 bg-black/20 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+              className="theme-border theme-text-primary inline-flex items-center justify-center rounded-full border bg-black/20 px-5 py-3 text-sm font-semibold transition-colors hover:bg-white/10"
             >
               Sign in for app features
             </Link>
           </div>
 
-          <div className="mt-8 flex items-center gap-3 rounded-[1.5rem] border border-white/10 bg-[#0A0F1C]/80 px-4 py-3">
-            <Search className="h-4 w-4 text-slate-400" />
+          <div className="theme-border mt-8 flex items-center gap-3 rounded-[1.5rem] border px-4 py-3" style={{ backgroundColor: "color-mix(in srgb, var(--surface-2) 80%, transparent)" }}>
+            <Search className="theme-text-muted h-4 w-4" />
             <input
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Search by complex name, city, district, sport, or address"
-              className="w-full bg-transparent text-sm text-white outline-none placeholder:text-slate-500"
+              className="theme-text-primary w-full bg-transparent text-sm outline-none placeholder:text-slate-500"
             />
           </div>
 
-          <div className="mt-4 flex flex-wrap items-center gap-3 text-sm text-slate-400">
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-black/20 px-3 py-1.5">
+          <div className="theme-text-secondary mt-4 flex flex-wrap items-center gap-3 text-sm">
+            <span className="theme-border inline-flex items-center gap-2 rounded-full border bg-black/20 px-3 py-1.5">
               <Sparkles className="h-4 w-4 text-[var(--brand-primary)]" />
               {filteredVenues.length} indoor complexes
             </span>
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-black/20 px-3 py-1.5">
+            <span className="theme-border inline-flex items-center gap-2 rounded-full border bg-black/20 px-3 py-1.5">
               <Navigation className="h-4 w-4 text-[var(--brand-primary)]" />
               {status === "granted"
                 ? "Nearby venues"
@@ -191,13 +191,13 @@ export default function ComplexesShowcaseClient({
           ) : null}
 
           {isLoading ? (
-            <div className="mt-10 flex min-h-52 items-center justify-center rounded-[1.8rem] border border-white/10 bg-[#0A0F1C]/75">
+            <div className="theme-border mt-10 flex min-h-52 items-center justify-center rounded-[1.8rem] border" style={{ backgroundColor: "color-mix(in srgb, var(--surface-2) 75%, transparent)" }}>
               <Loader2 className="h-6 w-6 animate-spin text-[var(--brand-primary)]" />
             </div>
           ) : filteredVenues.length === 0 ? (
-            <div className="mt-10 rounded-[1.8rem] border border-white/10 bg-[#0A0F1C]/75 px-6 py-14 text-center">
-              <p className="text-xl font-semibold text-white">No indoor complexes matched this search.</p>
-              <p className="mt-3 text-sm text-slate-400">Try a different venue name, location, or sport.</p>
+            <div className="theme-border mt-10 rounded-[1.8rem] border px-6 py-14 text-center" style={{ backgroundColor: "color-mix(in srgb, var(--surface-2) 75%, transparent)" }}>
+              <p className="theme-text-primary text-xl font-semibold">No indoor complexes matched this search.</p>
+              <p className="theme-text-secondary mt-3 text-sm">Try a different venue name, location, or sport.</p>
             </div>
           ) : (
             <div className="mt-10 space-y-6">

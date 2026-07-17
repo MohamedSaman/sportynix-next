@@ -37,7 +37,7 @@ export default function Reviews() {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section id="reviews" className="relative py-24 lg:py-32 overflow-hidden bg-[#0F172A]">
+    <section id="reviews" className="theme-surface-3 relative overflow-hidden py-24 lg:py-32">
       {/* Background */}
       <div className="absolute inset-0">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-[var(--brand-primary)] opacity-[0.02] blur-[100px] rounded-full" />
@@ -64,7 +64,7 @@ export default function Reviews() {
             Loved by{" "}
             <span className="text-gradient">Players & Organizers</span>
           </h2>
-          <p className="text-gray-400 text-lg max-w-2xl mx-auto">
+          <p className="theme-text-secondary mx-auto max-w-2xl text-lg">
             Join thousands of players, organizers, and venues using Sportynix to simplify bookings and events
           </p>
         </motion.div>
@@ -77,7 +77,7 @@ export default function Reviews() {
               initial={{ opacity: 0, y: 30 }}
               animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
               transition={{ duration: 0.6, delay: index * 0.15 }}
-              className="relative p-6 lg:p-8 rounded-2xl glass group hover:bg-white/[0.08] transition-all"
+              className="glass group relative rounded-2xl p-6 transition-all lg:p-8"
             >
               {/* Quote Icon */}
               <Quote className="absolute top-6 right-6 w-8 h-8 text-[var(--brand-primary)] opacity-20 group-hover:opacity-40 transition-opacity" />
@@ -90,7 +90,7 @@ export default function Reviews() {
               </div>
 
               {/* Content */}
-              <p className="text-gray-300 leading-relaxed mb-6">
+              <p className="mb-6 leading-relaxed theme-text-secondary">
                 &quot;{review.content}&quot;
               </p>
 
@@ -104,8 +104,8 @@ export default function Reviews() {
                   className="w-12 h-12 rounded-full object-cover ring-2 ring-white/10"
                 />
                 <div>
-                  <p className="font-semibold text-white">{review.name}</p>
-                  <p className="text-sm text-gray-500">{review.role}</p>
+                  <p className="font-semibold theme-text-primary">{review.name}</p>
+                  <p className="theme-text-muted text-sm">{review.role}</p>
                 </div>
               </div>
             </motion.div>
@@ -134,8 +134,8 @@ export default function Reviews() {
               ))}
             </div>
             <div className="text-left">
-              <p className="text-sm font-medium text-white">0/5 Average Rating</p>
-              <p className="text-xs text-gray-500">Based on 0 reviews</p>
+              <p className="text-sm font-medium theme-text-primary">0/5 Average Rating</p>
+              <p className="theme-text-muted text-xs">Based on 0 reviews</p>
             </div>
           </div>
         </motion.div>

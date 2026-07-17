@@ -54,13 +54,13 @@ export default async function VenueDetailsPage({
   return (
     <>
       <Navbar />
-      <main className="min-h-screen bg-[radial-gradient(circle_at_top,rgba(34,168,86,0.16),transparent_26%),linear-gradient(180deg,#07101d_0%,#0b1220_48%,#08101b_100%)] pt-24 text-white">
+      <main className="min-h-screen pt-24 theme-text-primary" style={{ background: "radial-gradient(circle at top, color-mix(in srgb, var(--brand-primary) 16%, transparent) 0%, transparent 26%), linear-gradient(180deg, var(--surface-1) 0%, var(--surface-2) 48%, var(--surface-1) 100%)" }}>
         <section className="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8">
-          <div className="rounded-[2rem] border border-white/10 bg-white/5 p-5 shadow-2xl shadow-black/30 backdrop-blur sm:p-6 lg:p-8">
+          <div className="theme-border rounded-[2rem] border p-5 shadow-2xl backdrop-blur sm:p-6 lg:p-8" style={{ backgroundColor: "color-mix(in srgb, var(--surface-0) 88%, transparent)" }}>
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <Link
                 href="/complexes"
-                className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-black/20 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+                className="theme-border theme-text-primary inline-flex items-center gap-2 rounded-full border bg-black/20 px-4 py-2 text-sm font-semibold transition-colors hover:bg-white/10"
               >
                 <ArrowLeft className="h-4 w-4" />
                 Back to complexes
@@ -75,38 +75,38 @@ export default async function VenueDetailsPage({
             </div>
 
             <div className="mt-6 grid gap-6 lg:grid-cols-[1.05fr_0.95fr]">
-              <div className="overflow-hidden rounded-[1.8rem] border border-white/10 bg-[#0A0F1C]">
+              <div className="theme-border overflow-hidden rounded-[1.8rem] border theme-surface-2">
                 {heroImage ? (
                   <img src={heroImage} alt={venue.name} className="h-full min-h-[280px] w-full object-cover sm:min-h-[420px]" />
                 ) : (
-                  <div className="flex min-h-[280px] items-center justify-center text-sm text-slate-500 sm:min-h-[420px]">
+                  <div className="theme-text-muted flex min-h-[280px] items-center justify-center text-sm sm:min-h-[420px]">
                     No venue image
                   </div>
                 )}
               </div>
 
-              <div className="rounded-[1.8rem] border border-white/10 bg-[#0A0F1C]/85 p-5 sm:p-6">
+              <div className="theme-border rounded-[1.8rem] border p-5 sm:p-6" style={{ backgroundColor: "color-mix(in srgb, var(--surface-2) 85%, transparent)" }}>
                 <div className="flex flex-wrap items-center gap-3">
                   <span className="rounded-full bg-[var(--brand-primary)]/12 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--brand-primary)]">
                     {venue.venue_category || "Venue"}
                   </span>
                   {venue.is_featured ? (
-                    <span className="rounded-full bg-white/8 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-white">
+                    <span className="theme-text-primary rounded-full bg-white/8 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em]">
                       Featured
                     </span>
                   ) : null}
                 </div>
 
-                <h1 className="mt-4 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+                <h1 className="theme-text-primary mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">
                   {venue.name}
                 </h1>
-                <p className="mt-3 flex items-center gap-2 text-sm text-slate-400">
+                <p className="theme-text-secondary mt-3 flex items-center gap-2 text-sm">
                   <MapPin className="h-4 w-4 text-[var(--brand-primary)]" />
                   {[venue.address, venue.city_name || venue.city, venue.district_name || venue.district].filter(Boolean).join(", ")}
                 </p>
 
                 {venue.description ? (
-                  <p className="mt-5 text-sm leading-7 text-slate-300 sm:text-base">
+                  <p className="theme-text-secondary mt-5 text-sm leading-7 sm:text-base">
                     {venue.description}
                   </p>
                 ) : null}

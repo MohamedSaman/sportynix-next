@@ -117,34 +117,37 @@ export default function RegisterPage() {
   };
 
   return (
-    <main className="min-h-screen bg-gradient-radial px-4 py-10 text-white sm:px-6 lg:px-8">
-      <div className="mx-auto grid min-h-[calc(100vh-5rem)] max-w-7xl gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
-        <section className="rounded-[2rem] border border-white/10 bg-[#0A0F1C]/90 p-8 shadow-2xl shadow-black/30 backdrop-blur lg:p-10">
+    <main className="min-h-screen bg-gradient-radial px-4 py-4 theme-text-primary sm:px-6 sm:py-8 lg:px-8 lg:py-10">
+      <div className="mx-auto grid min-h-[calc(100vh-2rem)] max-w-7xl gap-4 lg:min-h-[calc(100vh-5rem)] lg:grid-cols-[1.05fr_0.95fr] lg:items-start lg:gap-8">
+        <section className="order-2 rounded-[2rem] border p-6 shadow-2xl backdrop-blur sm:p-8 lg:order-1 lg:p-10 theme-border"
+          style={{ backgroundColor: "color-mix(in srgb, var(--surface-2) 90%, transparent)" }}>
           <span className="inline-flex items-center gap-2 rounded-full border border-[var(--brand-primary)]/25 bg-[var(--brand-primary)]/10 px-4 py-1.5 text-sm font-semibold text-[var(--brand-primary)]">
             <CheckCircle2 className="h-4 w-4" />
             Registration flow
           </span>
-          <h1 className="mt-6 text-4xl font-bold tracking-tight sm:text-5xl">
+          <h1 className="mt-4 text-3xl font-bold tracking-tight sm:mt-6 sm:text-5xl">
             Create your Sportynix account on the web.
           </h1>
-          <p className="mt-5 max-w-2xl text-base leading-7 text-slate-300">
-            The backend signup flow already uses phone OTP plus email verification. This page connects the website to that workflow so users can get onboarded without leaving the product.
+          <p className="theme-text-secondary mt-4 max-w-2xl text-sm leading-6 sm:mt-5 sm:text-base sm:leading-7">
+            Create your account to manage bookings, follow league activity, and stay ready for upcoming matches and reservations.
           </p>
 
-          <div className="mt-8 grid gap-4 sm:grid-cols-3">
+          <div className="mt-6 grid gap-3 sm:mt-8 sm:grid-cols-3 sm:gap-4">
             {[
-              "Step 1: submit account details",
-              "Step 2: verify the OTP",
-              "Step 3: continue into your dashboard",
+              "Set up your account in a few quick steps",
+              "Verify your details for a secure start",
+              "Start using your dashboard right away",
             ].map((item) => (
-              <div key={item} className="rounded-2xl border border-white/10 bg-black/20 p-4 text-sm leading-6 text-slate-300">
+              <div key={item} className="theme-text-secondary rounded-2xl border p-4 text-sm leading-6 theme-border"
+                style={{ backgroundColor: "color-mix(in srgb, var(--surface-0) 88%, var(--surface-3))" }}>
                 {item}
               </div>
             ))}
           </div>
         </section>
 
-        <section className="rounded-[2rem] border border-white/10 bg-white/5 p-6 shadow-2xl shadow-black/20 backdrop-blur sm:p-8 lg:p-10">
+        <section className="order-1 rounded-[2rem] border p-5 shadow-2xl backdrop-blur sm:p-8 lg:order-2 lg:p-10 theme-border"
+          style={{ backgroundColor: "color-mix(in srgb, var(--surface-0) 88%, transparent)" }}>
           {step === "details" ? (
             <form className="space-y-5" onSubmit={handleStartSignup}>
               <div className="grid gap-4 sm:grid-cols-2">

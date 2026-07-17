@@ -45,29 +45,31 @@ function SignInPageContent() {
   };
 
   return (
-    <main className="min-h-screen bg-gradient-radial px-4 py-10 text-white sm:px-6 lg:px-8">
-      <div className="mx-auto grid min-h-[calc(100vh-5rem)] max-w-7xl gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
-        <section className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-[#0A0F1C]/90 p-8 shadow-2xl shadow-black/30 backdrop-blur lg:p-12">
+    <main className="min-h-screen bg-gradient-radial px-4 py-4 theme-text-primary sm:px-6 sm:py-8 lg:px-8 lg:py-10">
+      <div className="mx-auto grid min-h-[calc(100vh-2rem)] max-w-7xl gap-4 lg:min-h-[calc(100vh-5rem)] lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:gap-8">
+        <section className="order-2 relative overflow-hidden rounded-[2rem] border p-6 shadow-2xl backdrop-blur sm:p-8 lg:order-1 lg:p-12 theme-border"
+          style={{ backgroundColor: "color-mix(in srgb, var(--surface-2) 90%, transparent)" }}>
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(34,168,86,0.18),transparent_30%),radial-gradient(circle_at_bottom_left,rgba(255,107,53,0.16),transparent_28%)]" />
           <div className="relative z-10">
             <span className="inline-flex items-center gap-2 rounded-full border border-[var(--brand-primary)]/25 bg-[var(--brand-primary)]/10 px-4 py-1.5 text-sm font-semibold text-[var(--brand-primary)]">
               <ShieldCheck className="h-4 w-4" />
               Secure login
             </span>
-            <h1 className="mt-6 max-w-xl text-4xl font-bold tracking-tight sm:text-5xl">
+            <h1 className="mt-4 max-w-xl text-3xl font-bold tracking-tight sm:mt-6 sm:text-5xl">
               Sign in and keep your sports activity in one place.
             </h1>
-            <p className="mt-5 max-w-lg text-base leading-7 text-slate-300">
-              Use the same Sportynix account across booking history, league tools, live match updates, and future permanent reservations.
+            <p className="theme-text-secondary mt-4 max-w-lg text-sm leading-6 sm:mt-5 sm:text-base sm:leading-7">
+              Pick up where you left off with your bookings, league activity, match updates, and upcoming reservations in one place.
             </p>
 
-            <div className="mt-10 grid gap-4 sm:grid-cols-3">
+            <div className="mt-6 grid gap-3 sm:mt-10 sm:grid-cols-3 sm:gap-4">
               {[
-                "JWT-backed sessions",
-                "Phone and email aware accounts",
-                "Dashboard access after sign-in",
+                "View your recent bookings and activity",
+                "Stay connected to leagues and live updates",
+                "Get back to your dashboard in seconds",
               ].map((item) => (
-                <div key={item} className="rounded-2xl border border-white/10 bg-black/20 p-4 text-sm leading-6 text-slate-300">
+                <div key={item} className="theme-text-secondary rounded-2xl border p-4 text-sm leading-6 theme-border"
+                  style={{ backgroundColor: "color-mix(in srgb, var(--surface-0) 88%, var(--surface-3))" }}>
                   {item}
                 </div>
               ))}
@@ -75,7 +77,8 @@ function SignInPageContent() {
           </div>
         </section>
 
-        <section className="rounded-[2rem] border border-white/10 bg-white/5 p-6 shadow-2xl shadow-black/20 backdrop-blur sm:p-8 lg:p-10">
+        <section className="order-1 rounded-[2rem] border p-5 shadow-2xl backdrop-blur sm:p-8 lg:order-2 lg:p-10 theme-border"
+          style={{ backgroundColor: "color-mix(in srgb, var(--surface-0) 88%, transparent)" }}>
           <div className="flex items-center gap-3">
             <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--brand-primary)]/10 text-[var(--brand-primary)]">
               <Sparkles className="h-5 w-5" />
@@ -84,38 +87,40 @@ function SignInPageContent() {
               <p className="text-sm font-semibold uppercase tracking-[0.25em] text-[var(--brand-primary)]">
                 Welcome back
               </p>
-              <h2 className="text-2xl font-bold text-white">Continue to your account</h2>
+              <h2 className="theme-text-primary text-2xl font-bold">Continue to your account</h2>
             </div>
           </div>
 
           <form className="mt-8 space-y-5" onSubmit={handleSubmit}>
             <label className="block space-y-2">
-              <span className="text-sm font-medium text-slate-300">Email or username</span>
-              <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-black/20 px-4 py-3 transition-colors focus-within:border-[var(--brand-primary)]/40">
-                <Mail className="h-4 w-4 text-slate-400" />
+              <span className="theme-text-secondary text-sm font-medium">Email or username</span>
+              <div className="flex items-center gap-3 rounded-2xl border px-4 py-3 transition-colors focus-within:border-[var(--brand-primary)]/40 theme-border"
+                style={{ backgroundColor: "color-mix(in srgb, var(--surface-1) 92%, var(--surface-3))" }}>
+                <Mail className="theme-text-muted h-4 w-4" />
                 <input
                   value={email}
                   onChange={(event) => setEmail(event.target.value)}
                   type="text"
                   autoComplete="username"
                   placeholder="name@example.com"
-                  className="w-full bg-transparent text-sm text-white outline-none placeholder:text-slate-500"
+                  className="theme-text-primary w-full bg-transparent text-sm outline-none placeholder:text-slate-500"
                   required
                 />
               </div>
             </label>
 
             <label className="block space-y-2">
-              <span className="text-sm font-medium text-slate-300">Password</span>
-              <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-black/20 px-4 py-3 transition-colors focus-within:border-[var(--brand-primary)]/40">
-                <Lock className="h-4 w-4 text-slate-400" />
+              <span className="theme-text-secondary text-sm font-medium">Password</span>
+              <div className="flex items-center gap-3 rounded-2xl border px-4 py-3 transition-colors focus-within:border-[var(--brand-primary)]/40 theme-border"
+                style={{ backgroundColor: "color-mix(in srgb, var(--surface-1) 92%, var(--surface-3))" }}>
+                <Lock className="theme-text-muted h-4 w-4" />
                 <input
                   value={password}
                   onChange={(event) => setPassword(event.target.value)}
                   type="password"
                   autoComplete="current-password"
                   placeholder="Enter your password"
-                  className="w-full bg-transparent text-sm text-white outline-none placeholder:text-slate-500"
+                  className="theme-text-primary w-full bg-transparent text-sm outline-none placeholder:text-slate-500"
                   required
                 />
               </div>
@@ -140,13 +145,14 @@ function SignInPageContent() {
           <div className="mt-6">
             <Link
               href="/auth/register"
-              className="block rounded-full border border-white/10 bg-black/20 px-5 py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-white/10"
+              className="theme-text-primary block rounded-full border px-5 py-3 text-center text-sm font-semibold transition-colors theme-border hover:bg-white/10"
+              style={{ backgroundColor: "color-mix(in srgb, var(--surface-1) 92%, var(--surface-3))" }}
             >
               Create an account
             </Link>
           </div>
 
-          <p className="mt-6 text-center text-sm text-slate-400">
+          <p className="theme-text-secondary mt-6 text-center text-sm">
             Forgot your password? This will be added in the next auth pass. For now, contact support or use the mobile app recovery flow.
           </p>
         </section>

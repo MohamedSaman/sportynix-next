@@ -2,6 +2,8 @@
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { AuthProvider } from "@/components/auth/AuthProvider";
+import { LoadingOverlayProvider } from "@/components/ui/LoadingOverlayProvider";
+import { ThemeProvider } from "@/components/theme/ThemeProvider";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
@@ -74,7 +76,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
       <head>
         {/* Favicons and touch icons (serve from /public) */}
         <link rel="icon" href="/siteicon.svg" type="image/svg+xml" />
@@ -88,7 +90,11 @@ export default function RootLayout({
         <meta name="theme-color" content="#0F172A" />
       </head>
       <body className={`${inter.variable} font-sans antialiased`}>
-        <AuthProvider>{children}</AuthProvider>
+        <ThemeProvider>
+          <LoadingOverlayProvider>
+            <AuthProvider>{children}</AuthProvider>
+          </LoadingOverlayProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

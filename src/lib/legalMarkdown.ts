@@ -34,7 +34,7 @@ function renderInline(text: string) {
 
   value = value.replace(
     /\*\*(.+?)\*\*/g,
-    "<strong class=\"text-white font-semibold\">$1</strong>",
+    "<strong class=\"theme-text-primary font-semibold\">$1</strong>",
   );
 
   return value;
@@ -67,7 +67,7 @@ function renderTable(lines: string[]) {
   const headHtml = header
     .map(
       (cell) =>
-        `<th class="border-b border-white/10 px-4 py-3 text-left font-semibold text-white">${renderInline(
+        `<th class="theme-border theme-text-primary border-b px-4 py-3 text-left font-semibold">${renderInline(
           cell,
         )}</th>`,
     )
@@ -79,7 +79,7 @@ function renderTable(lines: string[]) {
         `<tr>${row
           .map(
             (cell) =>
-              `<td class="border-b border-white/5 px-4 py-3 align-top text-gray-300">${renderInline(
+              `<td class="theme-border theme-text-secondary border-b px-4 py-3 align-top">${renderInline(
                 cell,
               )}</td>`,
           )
@@ -136,7 +136,7 @@ export function parseLegalMarkdown(markdown: string): ParsedLegalMarkdown {
 
     if (line.startsWith("## ")) {
       blocks.push(
-        `<section class="mb-12"><h2 class="mb-4 text-2xl font-bold text-white">${renderInline(
+        `<section class="mb-12"><h2 class="theme-text-primary mb-4 text-2xl font-bold">${renderInline(
           line.slice(3),
         )}</h2>`,
       );
@@ -146,7 +146,7 @@ export function parseLegalMarkdown(markdown: string): ParsedLegalMarkdown {
 
     if (line.startsWith("### ")) {
       blocks.push(
-        `<h3 class="mb-3 mt-6 text-xl font-semibold text-white">${renderInline(
+        `<h3 class="theme-text-primary mb-3 mt-6 text-xl font-semibold">${renderInline(
           line.slice(4),
         )}</h3>`,
       );
@@ -162,7 +162,7 @@ export function parseLegalMarkdown(markdown: string): ParsedLegalMarkdown {
       }
 
       blocks.push(
-        `<ul class="mb-5 ml-5 list-disc space-y-2 text-gray-300">${items
+        `<ul class="theme-text-secondary mb-5 ml-5 list-disc space-y-2">${items
           .map((item) => `<li>${renderInline(item)}</li>`)
           .join("")}</ul>`,
       );
@@ -201,7 +201,7 @@ export function parseLegalMarkdown(markdown: string): ParsedLegalMarkdown {
     }
 
     const paragraph = paragraphLines.join(" ");
-    blocks.push(`<p class="mb-5 leading-8 text-gray-300">${renderInline(paragraph)}</p>`);
+    blocks.push(`<p class="theme-text-secondary mb-5 leading-8">${renderInline(paragraph)}</p>`);
   }
 
   let html = blocks.join("");

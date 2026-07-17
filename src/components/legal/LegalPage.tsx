@@ -37,7 +37,7 @@ export default function LegalPage({
   return (
     <>
       <Navbar />
-      <main className="bg-[#0F172A] pt-20">
+      <main className="theme-surface-3 theme-text-primary pt-20">
         <article className="py-16 lg:py-24">
           <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
             <div>
@@ -47,7 +47,7 @@ export default function LegalPage({
               <h1 className="mt-4 text-4xl font-bold sm:text-5xl">{title}</h1>
 
               <div className="mt-8 rounded-2xl border border-[var(--brand-primary)]/20 bg-[var(--brand-primary)]/10 p-6">
-                <p className="text-lg leading-relaxed text-gray-300">{intro}</p>
+                <p className="theme-text-secondary text-lg leading-relaxed">{intro}</p>
               </div>
 
               <div className="prose prose-invert prose-lg mt-12 max-w-none">
@@ -56,11 +56,11 @@ export default function LegalPage({
                     <h2 className="mb-4 text-2xl font-bold">{section.title}</h2>
 
                     {section.intro ? (
-                      <p className="text-gray-400">{section.intro}</p>
+                      <p className="theme-text-secondary">{section.intro}</p>
                     ) : null}
 
                     {section.bullets ? (
-                      <ul className="ml-4 mt-4 list-disc space-y-2 text-gray-400">
+                      <ul className="theme-text-secondary ml-4 mt-4 list-disc space-y-2">
                         {section.bullets.map((bullet) => (
                           <li key={bullet}>{bullet}</li>
                         ))}
@@ -70,13 +70,13 @@ export default function LegalPage({
                     {section.items?.map((item) => (
                       <div key={`${section.title}-${item.title ?? item.body}`} className="mt-5">
                         {item.title ? (
-                          <p className="font-semibold text-white">{item.title}</p>
+                          <p className="theme-text-primary font-semibold">{item.title}</p>
                         ) : null}
 
-                        {item.body ? <p className="text-gray-400">{item.body}</p> : null}
+                        {item.body ? <p className="theme-text-secondary">{item.body}</p> : null}
 
                         {item.bullets ? (
-                          <ul className="ml-4 mt-3 list-disc space-y-2 text-gray-400">
+                          <ul className="theme-text-secondary ml-4 mt-3 list-disc space-y-2">
                             {item.bullets.map((bullet) => (
                               <li key={bullet}>{bullet}</li>
                             ))}
@@ -92,9 +92,9 @@ export default function LegalPage({
                     <h2 className="mb-4 text-2xl font-bold">
                       {contactTitle ?? "Contact Information"}
                     </h2>
-                    <div className="rounded-xl border border-white/10 bg-white/5 p-6">
+                    <div className="theme-border rounded-xl border p-6" style={{ backgroundColor: "color-mix(in srgb, var(--surface-0) 88%, transparent)" }}>
                       {contactLines.map((line) => (
-                        <p key={line} className="text-gray-300">
+                        <p key={line} className="theme-text-secondary">
                           {line.includes("support@sportynix.com") ? (
                             <>
                               {line.replace("support@sportynix.com", "")}
@@ -142,7 +142,8 @@ export default function LegalPage({
                         <Link
                           key={link.href}
                           href={link.href}
-                          className="rounded-xl border border-white/10 bg-white/5 p-5 text-white no-underline transition-colors hover:border-[var(--brand-primary)]/40 hover:text-[var(--brand-primary)]"
+                          className="theme-border theme-text-primary rounded-xl border p-5 no-underline transition-colors hover:border-[var(--brand-primary)]/40 hover:text-[var(--brand-primary)]"
+                          style={{ backgroundColor: "color-mix(in srgb, var(--surface-0) 88%, transparent)" }}
                         >
                           {link.label}
                         </Link>

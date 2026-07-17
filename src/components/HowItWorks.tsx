@@ -40,7 +40,7 @@ export default function HowItWorks() {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section id="how-it-works" className="relative py-24 lg:py-32 overflow-hidden bg-[#0F172A]">
+    <section id="how-it-works" className="theme-surface-3 relative overflow-hidden py-24 lg:py-32">
       {/* Background Decoration */}
       <div className="absolute inset-0">
         <div className="absolute top-1/2 left-0 w-full h-px bg-gradient-to-r from-transparent via-gray-800 to-transparent" />
@@ -67,7 +67,7 @@ export default function HowItWorks() {
             Start in{" "}
             <span className="text-gradient">4 Simple Steps</span>
           </h2>
-          <p className="text-gray-400 text-lg max-w-2xl mx-auto">
+          <p className="theme-text-secondary mx-auto max-w-2xl text-lg">
             From download to your first booking in under 2 minutes
           </p>
         </motion.div>
@@ -110,10 +110,10 @@ export default function HowItWorks() {
                 </div>
 
                 {/* Content */}
-                <h3 className="text-xl font-semibold mb-2 text-white">
+                <h3 className="mb-2 text-xl font-semibold theme-text-primary">
                   {step.title}
                 </h3>
-                <p className="text-gray-400 leading-relaxed">
+                <p className="theme-text-secondary leading-relaxed">
                   {step.description}
                 </p>
               </motion.div>

@@ -80,7 +80,7 @@ export default function AppShowcase() {
   };
 
   return (
-    <section ref={sectionRef} className="relative py-24 lg:py-32 overflow-hidden bg-[#0A0F1C]">
+    <section ref={sectionRef} className="theme-surface-2 relative overflow-hidden py-24 lg:py-32">
       {/* Background */}
       <div className="absolute inset-0">
         <div className="absolute bottom-0 left-1/4 w-[600px] h-[300px] bg-[var(--brand-secondary)] opacity-[0.03] blur-[100px] rounded-full" />
@@ -108,7 +108,7 @@ export default function AppShowcase() {
             Beautiful App
             <span className="text-gradient">Interface</span>
           </h2>
-          <p className="text-gray-400 text-lg max-w-2xl mx-auto">
+          <p className="theme-text-secondary mx-auto max-w-2xl text-lg">
             Designed for players and venue managers — find courts, book slots,
             and manage leagues with ease.
           </p>
@@ -119,6 +119,7 @@ export default function AppShowcase() {
           {/* Navigation Buttons */}
           <button
             onClick={() => scroll("left")}
+            data-disable-loader="true"
             className={`absolute left-4 lg:left-12 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full glass flex items-center justify-center transition-all ${canScrollLeft
                 ? "opacity-100 hover:bg-white/10 cursor-pointer"
                 : "opacity-30 cursor-not-allowed"
@@ -131,6 +132,7 @@ export default function AppShowcase() {
 
           <button
             onClick={() => scroll("right")}
+            data-disable-loader="true"
             className={`absolute right-4 lg:right-12 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full glass flex items-center justify-center transition-all ${canScrollRight
                 ? "opacity-100 hover:bg-white/10 cursor-pointer"
                 : "opacity-30 cursor-not-allowed"
@@ -174,7 +176,7 @@ export default function AppShowcase() {
                   </div>
 
                   {/* Label */}
-                  <p className="text-center mt-4 text-sm font-medium text-gray-400 group-hover:text-[var(--brand-primary)] transition-colors">
+                  <p className="theme-text-secondary mt-4 text-center text-sm font-medium transition-colors group-hover:text-[var(--brand-primary)]">
                     {screenshot.title}
                   </p>
                 </div>
@@ -183,8 +185,14 @@ export default function AppShowcase() {
           </div>
 
           {/* Gradient Overlays */}
-          <div className="absolute left-0 top-0 bottom-0 w-20 bg-gradient-to-r from-[#0A0F1C] to-transparent pointer-events-none z-10" />
-          <div className="absolute right-0 top-0 bottom-0 w-20 bg-gradient-to-l from-[#0A0F1C] to-transparent pointer-events-none z-10" />
+          <div
+            className="pointer-events-none absolute bottom-0 left-0 top-0 z-10 w-20"
+            style={{ background: "linear-gradient(90deg, var(--surface-2) 0%, transparent 100%)" }}
+          />
+          <div
+            className="pointer-events-none absolute bottom-0 right-0 top-0 z-10 w-20"
+            style={{ background: "linear-gradient(270deg, var(--surface-2) 0%, transparent 100%)" }}
+          />
         </div>
       </div>
     </section>

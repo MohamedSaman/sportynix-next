@@ -86,7 +86,7 @@ export default function RefundRequestPage() {
   return (
     <>
       <Navbar />
-      <main className="bg-[#0F172A] pt-20">
+      <main className="theme-surface-3 theme-text-primary pt-20">
         <section className="relative overflow-hidden py-20 lg:py-24">
           <div className="absolute inset-0">
             <div className="absolute left-1/2 top-16 h-72 w-72 -translate-x-1/2 rounded-full bg-[var(--brand-primary)]/15 blur-[120px]" />
@@ -106,30 +106,30 @@ export default function RefundRequestPage() {
                 <h1 className="mt-6 text-4xl font-bold sm:text-5xl">
                   Submit a refund request from a dedicated public URL
                 </h1>
-                <p className="mt-5 max-w-2xl text-lg leading-relaxed text-gray-400">
+                <p className="theme-text-secondary mt-5 max-w-2xl text-lg leading-relaxed">
                   Use this page to prepare the information Sportynix support needs
                   for a refund review. Once completed, the site opens a prefilled
                   refund email to <span className="text-white">support@sportynix.com</span>.
                 </p>
 
                 <div className="mt-8 grid gap-4 sm:grid-cols-2">
-                  <div className="rounded-2xl border border-white/10 bg-white/5 p-5">
+                  <div className="theme-border rounded-2xl border p-5" style={{ backgroundColor: "color-mix(in srgb, var(--surface-0) 88%, transparent)" }}>
                     <div className="flex items-center gap-3">
                       <CheckCircle2 className="h-5 w-5 text-[var(--brand-secondary)]" />
-                      <p className="font-semibold text-white">Required details</p>
+                      <p className="theme-text-primary font-semibold">Required details</p>
                     </div>
-                    <p className="mt-3 text-sm leading-6 text-gray-400">
+                    <p className="theme-text-secondary mt-3 text-sm leading-6">
                       Full name, account email or phone, booking reference, payment
                       amount, reason for the request, and relevant evidence.
                     </p>
                   </div>
 
-                  <div className="rounded-2xl border border-white/10 bg-white/5 p-5">
+                  <div className="theme-border rounded-2xl border p-5" style={{ backgroundColor: "color-mix(in srgb, var(--surface-0) 88%, transparent)" }}>
                     <div className="flex items-center gap-3">
                       <ShieldAlert className="h-5 w-5 text-[var(--brand-accent)]" />
-                      <p className="font-semibold text-white">Do not include</p>
+                      <p className="theme-text-primary font-semibold">Do not include</p>
                     </div>
-                    <p className="mt-3 text-sm leading-6 text-gray-400">
+                    <p className="theme-text-secondary mt-3 text-sm leading-6">
                       PINs, passwords, one-time passwords, full card numbers, or
                       card security codes.
                     </p>
@@ -141,38 +141,41 @@ export default function RefundRequestPage() {
                 initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.55 }}
-                className="rounded-[28px] border border-white/10 bg-[#0A0F1C]/90 p-6 shadow-2xl shadow-black/30"
+                className="theme-border rounded-[28px] border p-6 shadow-2xl"
+                style={{ backgroundColor: "color-mix(in srgb, var(--surface-2) 92%, transparent)" }}
               >
                 <form onSubmit={handlePrepare} className="space-y-5">
                   <div>
-                    <label className="mb-2 block text-sm font-medium text-white">
+                    <label className="theme-text-primary mb-2 block text-sm font-medium">
                       Full name
                     </label>
                     <input
                       type="text"
                       value={formData.fullName}
                       onChange={(e) => updateField("fullName", e.target.value)}
-                      className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white placeholder-gray-500 outline-none transition-colors focus:border-[var(--brand-primary)]"
+                      className="theme-text-primary w-full rounded-xl border px-4 py-3 placeholder-gray-500 outline-none transition-colors focus:border-[var(--brand-primary)] theme-border"
+                      style={{ backgroundColor: "color-mix(in srgb, var(--surface-0) 88%, transparent)" }}
                       placeholder="Your full name"
                     />
                   </div>
 
                   <div>
-                    <label className="mb-2 block text-sm font-medium text-white">
+                    <label className="theme-text-primary mb-2 block text-sm font-medium">
                       Account email or telephone number
                     </label>
                     <input
                       type="text"
                       value={formData.emailOrPhone}
                       onChange={(e) => updateField("emailOrPhone", e.target.value)}
-                      className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white placeholder-gray-500 outline-none transition-colors focus:border-[var(--brand-primary)]"
+                      className="theme-text-primary w-full rounded-xl border px-4 py-3 placeholder-gray-500 outline-none transition-colors focus:border-[var(--brand-primary)] theme-border"
+                      style={{ backgroundColor: "color-mix(in srgb, var(--surface-0) 88%, transparent)" }}
                       placeholder="name@example.com or +94..."
                     />
                   </div>
 
                   <div className="grid gap-5 sm:grid-cols-2">
                     <div>
-                      <label className="mb-2 block text-sm font-medium text-white">
+                      <label className="theme-text-primary mb-2 block text-sm font-medium">
                         Booking reference
                       </label>
                       <input
@@ -181,13 +184,14 @@ export default function RefundRequestPage() {
                         onChange={(e) =>
                           updateField("bookingReference", e.target.value)
                         }
-                        className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white placeholder-gray-500 outline-none transition-colors focus:border-[var(--brand-primary)]"
+                        className="theme-text-primary w-full rounded-xl border px-4 py-3 placeholder-gray-500 outline-none transition-colors focus:border-[var(--brand-primary)] theme-border"
+                        style={{ backgroundColor: "color-mix(in srgb, var(--surface-0) 88%, transparent)" }}
                         placeholder="SPX-BOOK-12345"
                       />
                     </div>
 
                     <div>
-                      <label className="mb-2 block text-sm font-medium text-white">
+                      <label className="theme-text-primary mb-2 block text-sm font-medium">
                         Payment or transaction reference
                       </label>
                       <input
@@ -196,14 +200,15 @@ export default function RefundRequestPage() {
                         onChange={(e) =>
                           updateField("transactionReference", e.target.value)
                         }
-                        className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white placeholder-gray-500 outline-none transition-colors focus:border-[var(--brand-primary)]"
+                        className="theme-text-primary w-full rounded-xl border px-4 py-3 placeholder-gray-500 outline-none transition-colors focus:border-[var(--brand-primary)] theme-border"
+                        style={{ backgroundColor: "color-mix(in srgb, var(--surface-0) 88%, transparent)" }}
                         placeholder="Optional if unavailable"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="mb-2 block text-sm font-medium text-white">
+                    <label className="theme-text-primary mb-2 block text-sm font-medium">
                       Payment amount
                     </label>
                     <input
@@ -212,33 +217,36 @@ export default function RefundRequestPage() {
                       onChange={(e) =>
                         updateField("paymentAmount", e.target.value)
                       }
-                      className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white placeholder-gray-500 outline-none transition-colors focus:border-[var(--brand-primary)]"
+                      className="theme-text-primary w-full rounded-xl border px-4 py-3 placeholder-gray-500 outline-none transition-colors focus:border-[var(--brand-primary)] theme-border"
+                      style={{ backgroundColor: "color-mix(in srgb, var(--surface-0) 88%, transparent)" }}
                       placeholder="LKR 5,000"
                     />
                   </div>
 
                   <div>
-                    <label className="mb-2 block text-sm font-medium text-white">
+                    <label className="theme-text-primary mb-2 block text-sm font-medium">
                       Reason for the request
                     </label>
                     <textarea
                       rows={4}
                       value={formData.reason}
                       onChange={(e) => updateField("reason", e.target.value)}
-                      className="w-full resize-none rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white placeholder-gray-500 outline-none transition-colors focus:border-[var(--brand-primary)]"
+                      className="theme-text-primary w-full resize-none rounded-xl border px-4 py-3 placeholder-gray-500 outline-none transition-colors focus:border-[var(--brand-primary)] theme-border"
+                      style={{ backgroundColor: "color-mix(in srgb, var(--surface-0) 88%, transparent)" }}
                       placeholder="Explain what happened and why you are requesting a refund."
                     />
                   </div>
 
                   <div>
-                    <label className="mb-2 block text-sm font-medium text-white">
+                    <label className="theme-text-primary mb-2 block text-sm font-medium">
                       Relevant evidence or venue communication
                     </label>
                     <textarea
                       rows={4}
                       value={formData.evidence}
                       onChange={(e) => updateField("evidence", e.target.value)}
-                      className="w-full resize-none rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white placeholder-gray-500 outline-none transition-colors focus:border-[var(--brand-primary)]"
+                      className="theme-text-primary w-full resize-none rounded-xl border px-4 py-3 placeholder-gray-500 outline-none transition-colors focus:border-[var(--brand-primary)] theme-border"
+                      style={{ backgroundColor: "color-mix(in srgb, var(--surface-0) 88%, transparent)" }}
                       placeholder="Add any important details, screenshots available, or venue communication summary."
                     />
                   </div>
@@ -274,10 +282,10 @@ export default function RefundRequestPage() {
                     <div className="flex items-start gap-3">
                       <Mail className="mt-0.5 h-5 w-5 text-[var(--brand-secondary)]" />
                       <div>
-                        <p className="font-semibold text-white">
+                        <p className="theme-text-primary font-semibold">
                           Refund request ready
                         </p>
-                        <p className="mt-2 text-sm leading-6 text-gray-300">
+                        <p className="theme-text-secondary mt-2 text-sm leading-6">
                           Open a prefilled email and send it to Sportynix support.
                         </p>
                         <a

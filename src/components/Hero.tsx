@@ -75,7 +75,7 @@ export default function Hero() {
               className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass border border-[var(--brand-primary)]/30 mb-6"
             >
               <span className="w-2 h-2 rounded-full bg-[var(--brand-secondary)] animate-pulse" />
-              <span className="text-sm font-medium text-gray-300">
+              <span className="text-sm font-medium theme-text-secondary">
                 Sportynix On The Web
               </span>
             </motion.div>
@@ -96,7 +96,7 @@ export default function Hero() {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.4 }}
-              className="text-base sm:text-lg lg:text-xl text-gray-400 max-w-xl lg:mx-0 mb-6 lg:mb-8"
+              className="text-base sm:text-lg lg:text-xl theme-text-secondary max-w-xl lg:mx-0 mb-6 lg:mb-8"
             >
               Use the website as the public front door for Sportynix, then sign in to continue into your private dashboard for venues, bookings, leagues, and live workflows.
             </motion.p>
@@ -126,7 +126,7 @@ export default function Hero() {
                   <div className="text-2xl sm:text-3xl font-bold text-[var(--brand-primary)]">
                     {stat.value}
                   </div>
-                  <div className="text-sm text-gray-500">{stat.label}</div>
+                  <div className="text-sm theme-text-muted">{stat.label}</div>
                 </div>
               ))}
             </motion.div>
