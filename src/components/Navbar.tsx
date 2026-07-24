@@ -1,4 +1,5 @@
 "use client";
+/* eslint-disable @next/next/no-img-element */
 
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
@@ -13,10 +14,12 @@ import {
   ChevronDown,
   CircleHelp,
   Download,
-  LogOut,
+  MessageSquare,
   Menu,
   Moon,
   Newspaper,
+  Bell,
+  Search,
   Radio,
   Shield,
   Sparkles,
@@ -28,6 +31,7 @@ import {
 import { useAuth } from "@/components/auth/AuthProvider";
 import { useLoadingOverlay } from "@/components/ui/LoadingOverlayProvider";
 import { useTheme } from "@/components/theme/ThemeProvider";
+import { toAbsoluteSportynixUrl } from "@/lib/sportynix-venues";
 
 interface MegaLink {
   description: string;
@@ -191,7 +195,6 @@ const topNavItems: NavItem[] = [
 
 const utilityLinks = [
   { title: "Help center", href: "/help" },
-  { title: "Contact", href: "/contact" },
 ];
 
 function isRouteMatch(pathname: string, href: string) {
@@ -246,9 +249,17 @@ function isSamePageAnchor(pathname: string, href: string) {
   return Boolean(hash) && (!baseHref || baseHref === pathname);
 }
 
+function getUserDisplayName(user: {
+  first_name?: string | null;
+  full_name?: string | null;
+  username?: string | null;
+}) {
+  return user.first_name || user.full_name || user.username || "Sportynix User";
+}
+
 export default function Navbar() {
   const pathname = usePathname();
-  const { user, isAuthenticated, isReady, signOut } = useAuth();
+  const { user, isAuthenticated, isReady } = useAuth();
   const { showLoading } = useLoadingOverlay();
   const { isDark, toggleTheme } = useTheme();
   const isThemeReady = useSyncExternalStore(
@@ -288,6 +299,11 @@ export default function Navbar() {
 
   const activeMegaGroup =
     activeMegaMenu?.groups[activeGroupIndex] ?? activeMegaMenu?.groups[0] ?? null;
+  const shouldShowOpenAppCta = pathname === "/";
+  const isDashboardShell = pathname.startsWith("/dashboard");
+  const userDisplayName = getUserDisplayName(user ?? {});
+  const userEmail = user?.email || "Authenticated account";
+  const userAvatar = toAbsoluteSportynixUrl(user?.profile_picture ?? null);
 
   return (
     <motion.header
@@ -295,16 +311,20 @@ export default function Navbar() {
       animate={{ y: 0 }}
       transition={{ duration: 0.5, ease: "easeOut" }}
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        isScrolled || isMobileMenuOpen
+        isDashboardShell || isScrolled || isMobileMenuOpen
           ? "theme-border border-b backdrop-blur-xl theme-shadow"
           : "backdrop-blur-md"
       }`}
-      style={{ backgroundColor: isScrolled || isMobileMenuOpen ? "color-mix(in srgb, var(--surface-0) 96%, transparent)" : "color-mix(in srgb, var(--surface-0) 88%, transparent)" }}
+      style={{ backgroundColor: isDashboardShell || isScrolled || isMobileMenuOpen ? "color-mix(in srgb, var(--surface-0) 96%, transparent)" : "color-mix(in srgb, var(--surface-0) 88%, transparent)" }}
     >
       <nav className="relative mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8" onMouseLeave={() => setOpenMenuKey(null)}>
         <div className="flex h-16 items-center justify-between gap-6 lg:h-18">
           <div className="flex items-center gap-8">
-            <Link href="/" onClick={() => showLoading("Loading page...")} className="flex items-center gap-3">
+            <Link
+              href="/"
+              onClick={() => showLoading("Loading page...")}
+              className={isDashboardShell ? "flex h-16 items-center gap-3 border-r pr-6 theme-border" : "flex items-center gap-3"}
+            >
               <Image
                 src="/images/logo.png"
                 alt="Sportynix Logo"
@@ -322,7 +342,7 @@ export default function Navbar() {
             </Link>
 
             <div className="hidden items-center gap-1 xl:flex">
-              {topNavItems.map((item) => {
+              {(isDashboardShell ? [] : topNavItems).map((item) => {
                 if (item.kind === "link") {
                   const isActive = activePrimaryNav === item.title;
                   return (
@@ -365,8 +385,45 @@ export default function Navbar() {
             </div>
           </div>
 
-            <div className="hidden items-center gap-4 xl:flex">
-            {utilityLinks.map((link) => (
+          <div className="hidden items-center gap-3 xl:flex">
+            {isDashboardShell ? (
+              <>
+                <label
+                  className="flex h-11 min-w-[15rem] items-center gap-3 rounded-full border px-4 theme-border theme-text-secondary"
+                  style={{ backgroundColor: "var(--surface-0)" }}
+                >
+                  <Search className="h-4 w-4" />
+                  <input
+                    type="search"
+                    value=""
+                    readOnly
+                    placeholder="Search"
+                    aria-label="Search"
+                    className="w-full bg-transparent text-sm outline-none"
+                  />
+                </label>
+
+                <button
+                  type="button"
+                  data-disable-loader="true"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-full transition-colors theme-text-secondary hover:text-[var(--text-primary)]"
+                  style={{ backgroundColor: "var(--surface-0)" }}
+                  aria-label="Chats"
+                >
+                  <MessageSquare className="h-4 w-4" />
+                </button>
+
+                <button
+                  type="button"
+                  data-disable-loader="true"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-full transition-colors theme-text-secondary hover:text-[var(--text-primary)]"
+                  style={{ backgroundColor: "var(--surface-0)" }}
+                  aria-label="Notifications"
+                >
+                  <Bell className="h-4 w-4" />
+                </button>
+              </>
+            ) : utilityLinks.map((link) => (
               <Link
                 key={link.title}
                 href={link.href}
@@ -381,7 +438,9 @@ export default function Navbar() {
               type="button"
               onClick={toggleTheme}
               data-disable-loader="true"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full border transition-colors theme-border theme-text-secondary hover:text-[var(--text-primary)]"
+              className={`inline-flex h-11 w-11 items-center justify-center rounded-full transition-colors theme-text-secondary hover:text-[var(--text-primary)] ${
+                isDashboardShell ? "" : "border theme-border"
+              }`}
               style={{ backgroundColor: "var(--surface-0)" }}
               aria-label={isThemeReady ? (isDark ? "Switch to light theme" : "Switch to dark theme") : "Toggle theme"}
             >
@@ -392,55 +451,48 @@ export default function Navbar() {
               )}
             </button>
 
-            {isReady && isAuthenticated ? (
-              <>
-                <Link href="/dashboard" onClick={() => showLoading("Opening dashboard...")}>
-                  <div
-                    className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition-colors ${
-                      isRouteMatch(pathname, "/dashboard")
-                        ? "border-[#155EEF]/20 bg-[#155EEF]/8 theme-text-primary"
-                        : "theme-border theme-text-secondary hover:text-[var(--text-primary)]"
-                    }`}
-                    style={isRouteMatch(pathname, "/dashboard") ? undefined : { backgroundColor: "var(--surface-0)" }}
-                  >
-                    <UserCircle2 className="h-4 w-4 text-[#155EEF]" />
-                    <span className="max-w-32 truncate">
-                      {user?.full_name || user?.first_name || user?.username || "Dashboard"}
+            {isReady && isAuthenticated && !shouldShowOpenAppCta ? (
+              <Link href="/dashboard" onClick={() => showLoading("Opening dashboard...")}>
+                <div
+                  className={`inline-flex items-center gap-3 rounded-full border px-3 py-2 text-sm font-medium transition-colors ${
+                    isRouteMatch(pathname, "/dashboard")
+                      ? "border-[#155EEF]/20 bg-[#155EEF]/8 theme-text-primary"
+                      : "theme-border theme-text-secondary hover:text-[var(--text-primary)]"
+                  }`}
+                  style={isRouteMatch(pathname, "/dashboard") ? undefined : { backgroundColor: "var(--surface-0)" }}
+                >
+                  <div className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-full bg-[#155EEF]/12 text-[#155EEF]">
+                    {userAvatar ? (
+                      <img
+                        src={userAvatar}
+                        alt={userDisplayName}
+                        className="h-full w-full object-cover"
+                      />
+                    ) : (
+                      <span className="text-sm font-semibold uppercase">
+                        {userDisplayName.slice(0, 1)}
+                      </span>
+                    )}
+                  </div>
+                  <div className="min-w-0">
+                    <span className="block max-w-28 truncate text-sm font-semibold theme-text-primary">
+                      {userDisplayName}
+                    </span>
+                    <span className="block max-w-36 truncate text-xs theme-text-muted">
+                      {userEmail}
                     </span>
                   </div>
-                </Link>
-                <button
-                  type="button"
-                  onClick={() => {
-                    showLoading("Signing out...");
-                    void signOut();
-                  }}
-                  className="inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition-colors theme-border theme-text-secondary hover:text-[var(--text-primary)]"
-                  style={{ backgroundColor: "var(--surface-0)" }}
-                >
-                  <LogOut className="h-4 w-4" />
-                  Sign out
-                </button>
-              </>
+                </div>
+              </Link>
             ) : (
-              <>
-                <Link
-                  href="/auth/sign-in"
-                  data-loader-message="Opening sign in..."
-                  className="inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition-colors theme-border theme-text-secondary hover:text-[var(--text-primary)]"
-                  style={{ backgroundColor: "var(--surface-0)" }}
-                >
-                  <Shield className="h-4 w-4" />
-                  Sign in
-                </Link>
-                <Link
-                  href="/auth/register"
-                  data-loader-message="Opening sign up..."
-                  className="inline-flex items-center gap-2 rounded-full bg-[#155EEF] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0047D4]"
-                >
-                  Start free
-                </Link>
-              </>
+              <Link
+                href={isReady && isAuthenticated ? "/dashboard" : "/auth/sign-in"}
+                data-loader-message="Opening app..."
+                className="inline-flex items-center gap-2 rounded-full bg-[#155EEF] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0047D4]"
+              >
+                <Shield className="h-4 w-4" />
+                Open App
+              </Link>
             )}
           </div>
 
@@ -569,7 +621,7 @@ export default function Navbar() {
           >
             <div className="h-full overflow-y-auto px-4 py-5">
               <div className="space-y-5">
-                {topNavItems.map((item) =>
+                {(isDashboardShell ? [] : topNavItems).map((item) =>
                   item.kind === "link" ? (
                     <Link
                       key={item.title}
@@ -627,21 +679,23 @@ export default function Navbar() {
                   ),
                 )}
 
-                <div className="space-y-3 border-t pt-4 theme-border">
-                  {utilityLinks.map((link) => (
-                    <Link
-                      key={link.title}
-                      href={link.href}
-                      onClick={() => {
-                        setIsMobileMenuOpen(false);
-                        showLoading("Loading page...", { navigation: true });
-                      }}
-                      className="block rounded-2xl border px-4 py-3 text-sm font-semibold theme-border theme-text-primary"
-                    >
-                      {link.title}
-                    </Link>
-                  ))}
-                </div>
+                {isDashboardShell ? null : (
+                  <div className="space-y-3 border-t pt-4 theme-border">
+                    {utilityLinks.map((link) => (
+                      <Link
+                        key={link.title}
+                        href={link.href}
+                        onClick={() => {
+                          setIsMobileMenuOpen(false);
+                          showLoading("Loading page...", { navigation: true });
+                        }}
+                        className="block rounded-2xl border px-4 py-3 text-sm font-semibold theme-border theme-text-primary"
+                      >
+                        {link.title}
+                      </Link>
+                    ))}
+                  </div>
+                )}
 
                     <button
                       type="button"
@@ -657,7 +711,7 @@ export default function Navbar() {
                       )}
                     </button>
 
-                {isReady && isAuthenticated ? (
+                {isReady && isAuthenticated && !shouldShowOpenAppCta ? (
                   <div className="space-y-3">
                     <Link
                       href="/dashboard"
@@ -665,47 +719,44 @@ export default function Navbar() {
                         setIsMobileMenuOpen(false);
                         showLoading("Opening dashboard...", { navigation: true });
                       }}
-                      className="block rounded-full border px-5 py-3 text-center text-sm font-semibold theme-border theme-text-primary"
+                      className="flex items-center gap-3 rounded-[1.5rem] border px-4 py-3 theme-border"
+                      style={{ backgroundColor: "var(--surface-0)" }}
                     >
-                      Dashboard
+                      <div className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-full bg-[#155EEF]/12 text-[#155EEF]">
+                        {userAvatar ? (
+                          <img
+                            src={userAvatar}
+                            alt={userDisplayName}
+                            className="h-full w-full object-cover"
+                          />
+                        ) : (
+                          <span className="text-sm font-semibold uppercase">
+                            {userDisplayName.slice(0, 1)}
+                          </span>
+                        )}
+                      </div>
+                      <div className="min-w-0 text-left">
+                        <span className="block truncate text-sm font-semibold theme-text-primary">
+                          {userDisplayName}
+                        </span>
+                        <span className="block truncate text-xs theme-text-muted">
+                          {userEmail}
+                        </span>
+                      </div>
                     </Link>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setIsMobileMenuOpen(false);
-                        showLoading("Signing out...", { autoHideMs: 1400 });
-                        void signOut();
-                      }}
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-full border px-5 py-3 text-sm font-semibold theme-border theme-text-primary"
-                    >
-                      <LogOut className="h-4 w-4" />
-                      Sign out
-                    </button>
                   </div>
                 ) : (
-                  <div className="space-y-3">
-                    <Link
-                      href="/auth/sign-in"
-                      onClick={() => {
-                        setIsMobileMenuOpen(false);
-                        showLoading("Opening sign in...", { navigation: true });
-                      }}
-                      className="block rounded-full border px-5 py-3 text-center text-sm font-semibold theme-border theme-text-primary"
-                    >
-                      Sign in
-                    </Link>
-                    <Link
-                      href="/auth/register"
-                      onClick={() => {
-                        setIsMobileMenuOpen(false);
-                        showLoading("Opening sign up...", { navigation: true });
-                      }}
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#155EEF] px-5 py-3 text-sm font-semibold text-white"
-                    >
-                      <Download className="h-4 w-4" />
-                      Start free
-                    </Link>
-                  </div>
+                  <Link
+                    href={isReady && isAuthenticated ? "/dashboard" : "/auth/sign-in"}
+                    onClick={() => {
+                      setIsMobileMenuOpen(false);
+                      showLoading("Opening app...", { navigation: true });
+                    }}
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#155EEF] px-5 py-3 text-sm font-semibold text-white"
+                  >
+                    <Shield className="h-4 w-4" />
+                    Open App
+                  </Link>
                 )}
               </div>
             </div>
