@@ -15,20 +15,26 @@ import {
   Compass,
   Dumbbell,
   Flag,
+  Flame,
   Heart,
   LayoutDashboard,
+  Medal,
+  MapPin,
   MapPinned,
   Megaphone,
   Menu,
   Package,
+  Swords,
   ShoppingBag,
   Search,
   Settings,
   Sparkles,
+  Star,
   Target,
   Trophy,
   UserRound,
   Users,
+  Waves,
   X,
 } from "lucide-react";
 import { useAuth } from "@/components/auth/AuthProvider";
@@ -55,6 +61,79 @@ type NavItem = {
   tone: string;
 };
 
+type SportTab = {
+  href: string;
+  icon: React.ComponentType<{ className?: string }>;
+  id: string;
+  isPopular?: boolean;
+  label: string;
+};
+
+type DashboardVenueCard = {
+  href: string;
+  id: string;
+  imageUrl: string | null;
+  location: string;
+  name: string;
+  rating: string | null;
+  sports: Array<{
+    name: string;
+    price: string | null;
+  }>;
+};
+
+function FootballIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      aria-hidden="true"
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+    >
+      <circle cx="12" cy="12" r="9" />
+      <path d="M3 12h18" />
+      <path d="M12 3c3 3 4.5 6 4.5 9s-1.5 6-4.5 9" />
+      <path d="M12 3c-3 3-4.5 6-4.5 9s1.5 6 4.5 9" />
+    </svg>
+  );
+}
+
+function CricketIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      aria-hidden="true"
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+    >
+      <path d="M4 20l3-3" strokeLinecap="round" />
+      <path d="M7 17 17 7l3 3-10 10Z" strokeLinejoin="round" />
+      <path d="m17 7 1-1c1-1 2.5-.5 3 .5s.5 2-.5 3l-1 1" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function BadmintonIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      aria-hidden="true"
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+    >
+      <ellipse cx="12" cy="6" rx="4" ry="3" />
+      <path d="M8 7l4 14 4-14" strokeLinejoin="round" />
+      <path d="M9 11h6M10 15h4" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 const primaryNavItems: NavItem[] = [
   {
     id: "home",
@@ -65,44 +144,44 @@ const primaryNavItems: NavItem[] = [
     tone: "from-[var(--brand-primary)]/22 via-[var(--brand-primary)]/8 to-transparent",
   },
   {
-    id: "search",
-    label: "Search",
-    href: "#shell-search",
-    description: "Quickly jump across venues, history, leagues, and profile areas.",
-    icon: Search,
+    id: "free-slots",
+    label: "Book a court",
+    href: "#shell-venues",
+    description: "Browse nearby venue availability and booking-ready discovery.",
+    icon: BookCheck,
     tone: "from-sky-500/18 via-sky-500/6 to-transparent",
   },
   {
     id: "compete",
-    label: "Compete",
+    label: "Challenge",
     href: "#shell-compete",
     description: "League, tournament, and challenge entrypoints adapted for web.",
-    icon: Trophy,
+    icon: Swords,
     tone: "from-amber-400/16 via-amber-400/4 to-transparent",
   },
   {
-    id: "venues",
-    label: "Nearby Venues",
-    href: "#shell-venues",
-    description: "Featured indoor venues and booking-ready discovery.",
-    icon: MapPinned,
-    tone: "from-emerald-400/18 via-emerald-400/4 to-transparent",
-  },
-  {
-    id: "history",
-    label: "Booking History",
-    href: "#shell-history",
-    description: "Upcoming sessions, QR-ready passes, and recent booking activity.",
-    icon: BookCheck,
+    id: "shop",
+    label: "Shop",
+    href: "#shell-shop",
+    description: "Open the featured offers lane for gear and equipment.",
+    icon: ShoppingBag,
     tone: "from-cyan-400/18 via-cyan-400/4 to-transparent",
   },
   {
-    id: "alerts",
-    label: "Notifications",
-    href: "#shell-alerts",
-    description: "System notices, announcements, and account reminders.",
-    icon: Bell,
-    tone: "from-fuchsia-400/16 via-fuchsia-400/4 to-transparent",
+    id: "recent-matches",
+    label: "Recent Matches",
+    href: "#shell-history",
+    description: "Open recent bookings, match history, and completed play surfaces.",
+    icon: Users,
+    tone: "from-slate-400/16 via-slate-400/4 to-transparent",
+  },
+  {
+    id: "join-leagues",
+    label: "Join Leagues",
+    href: "#shell-compete",
+    description: "Jump into competition, match, and recent play surfaces.",
+    icon: Medal,
+    tone: "from-teal-400/18 via-teal-400/4 to-transparent",
   },
 ];
 
@@ -130,6 +209,40 @@ const profileNavItems: NavItem[] = [
     description: "Blocked users, reported users, and visibility controls.",
     icon: Flag,
     tone: "from-orange-400/16 via-orange-400/4 to-transparent",
+  },
+];
+
+const sportTabs: SportTab[] = [
+  {
+    id: "popular",
+    label: "Popular",
+    href: "#shell-home",
+    icon: Flame,
+    isPopular: true,
+  },
+  {
+    id: "football",
+    label: "Football",
+    href: "#shell-venues",
+    icon: FootballIcon,
+  },
+  {
+    id: "cricket",
+    label: "Cricket",
+    href: "#shell-shop",
+    icon: CricketIcon,
+  },
+  {
+    id: "badminton",
+    label: "Badminton",
+    href: "#shell-compete",
+    icon: BadmintonIcon,
+  },
+  {
+    id: "swimming",
+    label: "Swimming Pool",
+    href: "#shell-venues",
+    icon: Waves,
   },
 ];
 
@@ -207,6 +320,61 @@ const offerCards = [
   },
 ] as const;
 
+const fallbackVenueCards: DashboardVenueCard[] = [
+  {
+    id: "fallback-1",
+    href: "/complexes",
+    imageUrl: "/images/Sports.PNG",
+    name: "Sportynix sport's complex",
+    location: "Warana Rd, Kalagedihena, Gampaha",
+    rating: "5",
+    sports: [
+      { name: "Cricket", price: "Rs. 400.00" },
+      { name: "Badminton", price: "Rs. 2500.00" },
+      { name: "Football", price: "Rs. 2000.00" },
+    ],
+  },
+  {
+    id: "fallback-2",
+    href: "/complexes",
+    imageUrl: "/images/Booking.PNG",
+    name: "Sportynix indoor arena",
+    location: "Negombo Rd, Ja-Ela",
+    rating: "4.8",
+    sports: [
+      { name: "Football", price: "Rs. 1800.00" },
+      { name: "Swimming", price: "Rs. 1500.00" },
+      { name: "Cricket", price: "Rs. 2200.00" },
+    ],
+  },
+  {
+    id: "fallback-3",
+    href: "/complexes",
+    imageUrl: "/images/BookingSlot.PNG",
+    name: "Elite play complex",
+    location: "Kandy Rd, Kadawatha",
+    rating: "4.9",
+    sports: [
+      { name: "Badminton", price: "Rs. 900.00" },
+      { name: "Tennis", price: "Rs. 1900.00" },
+      { name: "Football", price: "Rs. 2300.00" },
+    ],
+  },
+  {
+    id: "fallback-4",
+    href: "/complexes",
+    imageUrl: "/images/Dashboard.PNG",
+    name: "Green turf sports hub",
+    location: "Colombo Rd, Nittambuwa",
+    rating: "4.7",
+    sports: [
+      { name: "Cricket", price: "Rs. 1200.00" },
+      { name: "Swimming", price: "Rs. 1700.00" },
+      { name: "Badminton", price: "Rs. 800.00" },
+    ],
+  },
+];
+
 function getVenueImage(venue: VenueSummary) {
   return (
     toAbsoluteSportynixUrl(venue.image_url) ||
@@ -230,6 +398,31 @@ function formatVenuePrice(venue: VenueSummary) {
   }
 
   return `LKR ${numericPrice.toLocaleString("en-LK")}`;
+}
+
+function formatVenueTagPrice(price?: number | string | null) {
+  if (price === null || price === undefined || price === "") {
+    return null;
+  }
+
+  const numericPrice = typeof price === "string" ? Number(price) : price;
+  if (typeof numericPrice === "number" && !Number.isNaN(numericPrice)) {
+    return `Rs. ${numericPrice.toFixed(2)}`;
+  }
+
+  return String(price);
+}
+
+function getSportPillClass(index: number) {
+  if (index === 0) {
+    return "border-[#726b79] bg-[#2f2a34] text-white/92";
+  }
+
+  if (index === 1) {
+    return "border-[var(--brand-primary)]/35 bg-[var(--brand-primary)]/12 text-white/92";
+  }
+
+  return "border-[#5a5f71] bg-[#23283a] text-white/92";
 }
 
 function formatBookingTime(booking: BookingHistoryItem) {
@@ -289,7 +482,6 @@ export default function DashboardClient() {
     const syncOfferLayout = () => {
       const width = window.innerWidth >= 1280 ? 3 : window.innerWidth >= 768 ? 2 : 1;
       setOffersPerView(width);
-      setOfferViewportWidth(offerViewportRef.current?.offsetWidth ?? 0);
     };
 
     syncOfferLayout();
@@ -299,10 +491,26 @@ export default function DashboardClient() {
   }, []);
 
   useEffect(() => {
+    const viewport = offerViewportRef.current;
+    if (!viewport) {
+      return;
+    }
+
+    const updateWidth = () => setOfferViewportWidth(viewport.getBoundingClientRect().width);
+    updateWidth();
+
+    const observer = new ResizeObserver(() => {
+      updateWidth();
+    });
+    observer.observe(viewport);
+
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
     setIsOfferTrackTransitionEnabled(false);
     setOfferIndex(offerCards.length);
     const frame = window.requestAnimationFrame(() => {
-      setOfferViewportWidth(offerViewportRef.current?.offsetWidth ?? 0);
       window.requestAnimationFrame(() => setIsOfferTrackTransitionEnabled(true));
     });
 
@@ -329,9 +537,9 @@ export default function DashboardClient() {
             featured: true,
             lat: coordinates?.lat ?? null,
             lng: coordinates?.lng ?? null,
-            limit: 4,
+            limit: 8,
             page: 1,
-            perPage: 4,
+            perPage: 8,
             radiusKm: 30,
             venueCategory: "indoor",
           }),
@@ -422,11 +630,42 @@ export default function DashboardClient() {
     [],
   );
 
+  const dashboardVenueCards = useMemo<DashboardVenueCard[]>(() => {
+    const mappedVenues = featuredVenues.slice(0, 4).map((venue) => ({
+      id: String(venue.id),
+      href: `/complexes/${venue.id}`,
+      imageUrl: getVenueImage(venue),
+      location: getVenueLocation(venue),
+      name: venue.name,
+      rating: venue.rating ? String(venue.rating) : null,
+      sports:
+        venue.sports?.slice(0, 3).map((sport) => ({
+          name: sport.name,
+          price: formatVenueTagPrice(sport.price),
+        })) ?? [],
+    }));
+
+    if (mappedVenues.length >= 4) {
+      return mappedVenues;
+    }
+
+    return [
+      ...mappedVenues,
+      ...fallbackVenueCards.slice(0, 4 - mappedVenues.length),
+    ];
+  }, [featuredVenues]);
+
   const offerGap = offersPerView >= 3 ? 24 : 20;
   const offerPeek = offersPerView >= 3 ? 48 : offersPerView === 2 ? 28 : 0;
   const offerCardWidth = useMemo(() => {
     if (!offerViewportWidth) {
-      return 0;
+      if (offersPerView >= 3) {
+        return 360;
+      }
+      if (offersPerView === 2) {
+        return 320;
+      }
+      return 280;
     }
     return Math.max(
       220,
@@ -471,7 +710,7 @@ export default function DashboardClient() {
       ) : null}
 
       <aside
-        className={`fixed bottom-0 left-0 top-16 z-40 flex w-[18rem] flex-col border-r theme-border bg-[color-mix(in_srgb,var(--surface-0)_92%,transparent)] px-4 py-5 backdrop-blur-xl transition-transform duration-300 lg:top-[4.5rem] lg:translate-x-0 ${
+        className={`fixed bottom-0 left-0 top-16 z-40 flex w-[18rem] flex-col bg-[color-mix(in_srgb,var(--surface-0)_92%,transparent)] px-4 py-5 backdrop-blur-xl transition-transform duration-300 lg:top-[4.5rem] lg:translate-x-0 ${
           isMobileMenuOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
@@ -486,7 +725,7 @@ export default function DashboardClient() {
           </button>
         </div>
 
-        <div className="mt-4 flex flex-1 flex-col justify-between gap-4 lg:mt-2">
+        <div className="mt-3 flex flex-1 flex-col justify-between gap-3 lg:mt-1">
           <a
             href="#shell-profile"
             onClick={() => setIsMobileMenuOpen(false)}
@@ -514,14 +753,14 @@ export default function DashboardClient() {
             </div>
           </a>
 
-          <nav className="space-y-1">
+          <nav className="space-y-0.5">
             {primaryNavItems.map((item) => (
               <a
                 key={item.id}
                 href={item.href}
                 onClick={() => setIsMobileMenuOpen(false)}
                 data-active={item.id === "home"}
-                className="app-nav-item app-focus-ring group flex items-center gap-3 rounded-[1rem] border border-transparent px-3 py-2.5"
+                className="app-nav-item app-focus-ring group flex items-center gap-3 rounded-[1rem] border border-transparent px-3 py-2"
               >
                 <div className="flex h-9 w-9 items-center justify-center text-[var(--brand-primary)]">
                   <item.icon className="h-5 w-5" />
@@ -562,8 +801,39 @@ export default function DashboardClient() {
               <Menu className="h-5 w-5" />
             </button>
           </div>
-          <section className="mb-6">
-            <div className="flex items-center justify-between gap-4">
+          <section id="shell-home" className="mb-6">
+            <div className="mb-6">
+              <div className="mb-5 flex justify-end">
+                <div className="relative inline-flex items-center gap-2 rounded-full border border-[#ff0909]/35 bg-[#ff0909]/12 px-4 py-1.5 text-sm font-semibold uppercase tracking-[0.16em] text-[#ff8b8b]">
+                  <span className="relative flex h-2.5 w-2.5">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#ff0909] opacity-75" />
+                    <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#ff0909]" />
+                  </span>
+                  Live
+                </div>
+              </div>
+
+              <div className="min-w-0 overflow-x-auto pb-2">
+                <div className="inline-flex min-w-max gap-3">
+                  {sportTabs.map((tab) => (
+                    <a
+                      key={tab.id}
+                      href={tab.href}
+                      className={`app-focus-ring inline-flex shrink-0 items-center gap-2.5 rounded-full border px-4 py-3 text-sm font-semibold transition-all ${
+                        tab.isPopular
+                          ? "border-[var(--brand-primary)] bg-[var(--brand-primary)] text-[#04130a] shadow-[0_12px_30px_rgba(20,165,99,0.24)]"
+                          : "border-white/10 bg-white/[0.06] text-white/88 hover:border-white/20 hover:bg-white/[0.1]"
+                      }`}
+                    >
+                      <tab.icon className="h-4 w-4 shrink-0" />
+                      <span>{tab.label}</span>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div id="shell-shop" className="flex items-center justify-between gap-4">
               <div>
                 <h2 className="text-3xl font-semibold tracking-tight theme-text-primary">
                   Featured offers
@@ -573,13 +843,6 @@ export default function DashboardClient() {
                 </p>
               </div>
               <div className="flex flex-col items-end gap-3">
-                <div className="relative inline-flex items-center gap-2 rounded-full border border-[#ff0909]/35 bg-[#ff0909]/12 px-4 py-1.5 text-sm font-semibold uppercase tracking-[0.16em] text-[#ff8b8b]">
-                  <span className="relative flex h-2.5 w-2.5">
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#ff0909] opacity-75" />
-                    <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#ff0909]" />
-                  </span>
-                  Live
-                </div>
                 <Link
                   href="#shell-profile"
                   className="inline-flex items-center gap-2 text-lg font-semibold text-violet-400 transition-colors hover:text-violet-300"
@@ -670,6 +933,108 @@ export default function DashboardClient() {
               </div>
             </div>
           </section>
+
+          <section
+            id="shell-venues"
+            className="mb-6 rounded-[1.05rem] border theme-border bg-[color-mix(in_srgb,var(--surface-0)_90%,transparent)] p-6 shadow-[0_24px_72px_var(--card-shadow)]"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <p className="text-sm font-semibold uppercase tracking-[0.24em] text-[var(--brand-primary)]">
+                  Nearby Venues
+                </p>
+                <h2 className="mt-2 text-2xl font-semibold">
+                  Explore nearby indoor venues and jump straight into booking.
+                </h2>
+              </div>
+              <Link
+                href="/complexes"
+                className="inline-flex items-center gap-2 text-lg font-semibold text-violet-400 transition-colors hover:text-violet-300"
+              >
+                Open complexes
+                <ArrowRight className="h-5 w-5" />
+              </Link>
+            </div>
+
+            {venueError ? (
+              <div className="mt-6 rounded-[1rem] border border-rose-500/20 bg-rose-500/10 px-4 py-4 text-sm text-rose-200">
+                {venueError}
+              </div>
+            ) : isLoadingVenues ? (
+              <div className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+                {[0, 1, 2, 3].map((item) => (
+                  <div
+                    key={item}
+                    className="h-64 animate-pulse rounded-[1rem] border theme-border bg-white/5"
+                  />
+                ))}
+              </div>
+            ) : (
+              <div className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+                {dashboardVenueCards.map((venueCard) => {
+                  return (
+                    <Link
+                      key={venueCard.id}
+                      href={venueCard.href}
+                      className="app-card-interactive app-focus-ring overflow-hidden rounded-[1.4rem] border border-white/10 bg-[#232126] p-2 shadow-[0_20px_48px_rgba(2,6,23,0.42)]"
+                    >
+                      <div className="relative h-36 overflow-hidden rounded-[1rem] bg-[radial-gradient(circle_at_top,rgba(34,168,86,0.2),transparent_55%),#111827]">
+                        {venueCard.imageUrl ? (
+                          <img
+                            src={venueCard.imageUrl}
+                            alt={venueCard.name}
+                            className="h-full w-full object-cover"
+                          />
+                        ) : (
+                          <div className="flex h-full items-center justify-center text-sm theme-text-muted">
+                            No venue image
+                          </div>
+                        )}
+
+                        <div className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-full bg-black/55 px-2.5 py-1 text-xs font-semibold text-white">
+                          <Star className="h-3.5 w-3.5 fill-white text-white" />
+                          <span>{venueCard.rating || "5"}</span>
+                        </div>
+                      </div>
+
+                      <div className="p-3">
+                        <h3 className="line-clamp-2 text-[1.05rem] font-semibold text-white">
+                          {venueCard.name}
+                        </h3>
+
+                        <p className="mt-1.5 flex items-start gap-1.5 text-sm text-white/72">
+                          <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-white/68" />
+                          <span className="line-clamp-2">{venueCard.location}</span>
+                        </p>
+
+                        <div className="mt-4 flex flex-wrap gap-2">
+                          {venueCard.sports.slice(0, 3).map((sport, index) => (
+                            <span
+                              key={`${venueCard.id}-${sport.name}-${index}`}
+                              className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium ${getSportPillClass(index)}`}
+                            >
+                              <span className="h-1.5 w-1.5 rounded-full bg-current opacity-80" />
+                              <span className="whitespace-nowrap">
+                                {sport.price ?? sport.name}
+                              </span>
+                            </span>
+                          ))}
+                        </div>
+
+                        <div className="mt-4">
+                          <span className="inline-flex w-full items-center justify-center gap-2 rounded-[0.8rem] bg-[var(--brand-primary)] px-4 py-2.5 text-sm font-semibold text-[#04130a]">
+                            Book Now
+                            <ArrowRight className="h-4 w-4" />
+                          </span>
+                        </div>
+                      </div>
+                    </Link>
+                  );
+                })}
+              </div>
+            )}
+          </section>
+
           <section
             id="shell-home"
             className="grid gap-6 xl:grid-cols-[minmax(0,1.45fr)_minmax(20rem,0.95fr)]"
@@ -690,10 +1055,7 @@ export default function DashboardClient() {
                 {" "}Your Sportynix workspace now starts here.
               </h1>
               <p className="mt-5 max-w-3xl text-base leading-7 theme-text-secondary sm:text-lg">
-                This redesign turns the web dashboard into a proper application
-                shell: desktop-first navigation, persistent account controls,
-                and quick access to the same venue, booking, and competition
-                flows that already exist across Sportynix.
+                Your Sportynix workspace brings bookings, nearby venues, competitions, and account activity together in one place. So you can quickly find, book, and play.
               </p>
 
               <div className="mt-8 grid gap-4 md:grid-cols-3">
@@ -1055,107 +1417,6 @@ export default function DashboardClient() {
                 </a>
               ))}
             </div>
-          </section>
-
-          <section
-            id="shell-venues"
-            className="mt-6 rounded-[1.05rem] border theme-border bg-[color-mix(in_srgb,var(--surface-0)_90%,transparent)] p-6 shadow-[0_24px_72px_var(--card-shadow)]"
-          >
-            <div className="flex flex-wrap items-center justify-between gap-4">
-              <div>
-                <p className="text-sm font-semibold uppercase tracking-[0.24em] text-[var(--brand-primary)]">
-                  Nearby Venues
-                </p>
-                <h2 className="mt-2 text-2xl font-semibold">
-                  Featured discovery stays connected to real complexes and
-                  browser booking.
-                </h2>
-              </div>
-              <Link
-                href="/complexes"
-                className="app-hover-secondary app-focus-ring inline-flex items-center gap-2 rounded-full border theme-border bg-white/5 px-4 py-2 text-sm font-semibold theme-text-primary"
-              >
-                Open complexes
-                <ChevronRight className="h-4 w-4" />
-              </Link>
-            </div>
-
-            {venueError ? (
-              <div className="mt-6 rounded-[1.5rem] border border-rose-500/20 bg-rose-500/10 px-4 py-4 text-sm text-rose-200">
-                {venueError}
-              </div>
-            ) : isLoadingVenues ? (
-              <div className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-                {[0, 1, 2, 3].map((item) => (
-                  <div
-                    key={item}
-                    className="h-72 animate-pulse rounded-[1.5rem] border theme-border bg-white/5"
-                  />
-                ))}
-              </div>
-            ) : featuredVenues.length === 0 ? (
-              <div className="mt-6 rounded-[1.25rem] border border-[color-mix(in_srgb,var(--brand-primary)_55%,transparent)] bg-[linear-gradient(135deg,color-mix(in_srgb,var(--surface-2)_94%,transparent),transparent)] p-8">
-                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--brand-primary)]/12 text-[var(--brand-primary)]">
-                  <MapPinned className="h-6 w-6" />
-                </div>
-                <h3 className="mt-5 text-xl font-semibold">
-                  No venue results available right now.
-                </h3>
-                <p className="mt-3 max-w-xl text-sm leading-6 theme-text-secondary">
-                  Once venue discovery responds, the shell will surface your
-                  nearest complexes here for quick booking entry.
-                </p>
-              </div>
-            ) : (
-              <div className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-                {featuredVenues.map((venue) => {
-                  const imageUrl = getVenueImage(venue);
-
-                  return (
-                    <Link
-                      key={venue.id}
-                      href={`/complexes/${venue.id}`}
-                      className="app-card-interactive app-focus-ring overflow-hidden rounded-[1rem] border theme-border bg-[linear-gradient(180deg,color-mix(in_srgb,var(--surface-2)_92%,transparent),color-mix(in_srgb,var(--surface-0)_94%,transparent))]"
-                    >
-                      <div className="relative h-44 overflow-hidden bg-[color-mix(in_srgb,var(--surface-2)_92%,transparent)]">
-                        {imageUrl ? (
-                          <img
-                            src={imageUrl}
-                            alt={venue.name}
-                            className="h-full w-full object-cover"
-                          />
-                        ) : (
-                          <div className="flex h-full items-center justify-center text-sm theme-text-muted">
-                            No venue image
-                          </div>
-                        )}
-                        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent p-4">
-                          <p className="inline-flex rounded-full border accent-info px-2.5 py-1 text-xs font-semibold uppercase tracking-[0.18em]">
-                            {venue.venue_category || "Indoor"}
-                          </p>
-                        </div>
-                      </div>
-                      <div className="p-4">
-                        <h3 className="text-lg font-semibold theme-text-primary">
-                          {venue.name}
-                        </h3>
-                        <p className="mt-2 text-sm theme-text-secondary">
-                          {getVenueLocation(venue)}
-                        </p>
-                        <div className="mt-4 flex items-center justify-between text-sm">
-                          <span className="font-semibold text-[var(--brand-primary)]">
-                            {formatVenuePrice(venue)}
-                          </span>
-                          <span className="app-card-cta theme-text-muted">
-                            {venue.rating || "New"} rating
-                          </span>
-                        </div>
-                      </div>
-                    </Link>
-                  );
-                })}
-              </div>
-            )}
           </section>
 
           <section id="shell-profile" className="mt-6 pb-8">

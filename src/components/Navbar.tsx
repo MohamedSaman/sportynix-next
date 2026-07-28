@@ -323,7 +323,7 @@ export default function Navbar() {
             <Link
               href="/"
               onClick={() => showLoading("Loading page...")}
-              className={isDashboardShell ? "flex h-16 items-center gap-3 border-r pr-6 theme-border" : "flex items-center gap-3"}
+              className={isDashboardShell ? "flex h-16 items-center gap-3 pr-6" : "flex items-center gap-3"}
             >
               <Image
                 src="/images/logo.png"
