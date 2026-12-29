@@ -192,6 +192,18 @@ body {
 }
 
 /* Phone Mockup Shadow */
+/* The app preview follows the website theme */
+.phone-ui {
+  --phone-bg: #0d1a12;
+  --phone-card: #1a3d2e;
+  --phone-dot: rgba(255, 255, 255, 0.3);
+}
+[data-theme="light"] .phone-ui {
+  --phone-bg: #ffffff;
+  --phone-card: #e8f3ec;
+  --phone-dot: rgba(15, 23, 42, 0.2);
+}
+
 .phone-shadow {
   filter: drop-shadow(0 25px 50px rgba(0, 212, 255, 0.25))
           drop-shadow(0 10px 20px rgba(0, 0, 0, 0.5));

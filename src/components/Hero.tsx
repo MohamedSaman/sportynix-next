@@ -19,7 +19,9 @@ import {
   Droplets
 } from "lucide-react";
 
-export default function Hero() {
+export type HeroStat = { value: string; label: string };
+
+export default function Hero({ stats }: { stats: HeroStat[] }) {
   return (
     <section className="relative min-h-[80vh] lg:min-h-screen flex items-center lg:items-start justify-center overflow-hidden bg-gradient-radial pt-12 sm:pt-16 lg:pt-20">
       <style>{`
@@ -98,7 +100,7 @@ export default function Hero() {
               transition={{ duration: 0.8, delay: 0.4 }}
               className="text-base sm:text-lg lg:text-xl theme-text-secondary max-w-xl lg:mx-0 mb-6 lg:mb-8"
             >
-              Use the website as the public front door for Sportynix, then sign in to continue into your private dashboard for venues, bookings, leagues, and live workflows.
+              Book courts, watch live scores and manage your team.
             </motion.p>
 
             {/* Download Section */}
@@ -117,11 +119,7 @@ export default function Hero() {
               transition={{ duration: 0.8, delay: 0.6 }}
               className="flex flex-wrap justify-center lg:justify-start gap-6 lg:gap-8 mt-6 lg:mt-10"
             >
-              {[
-                { value: "0", label: "Active Players" },
-                { value: "0", label: "App Rating" },
-                { value: "0", label: "Venues Listed" },
-              ].map((stat, index) => (
+              {stats.map((stat, index) => (
                 <div key={index} className="text-center lg:text-left">
                   <div className="text-2xl sm:text-3xl font-bold text-[var(--brand-primary)]">
                     {stat.value}
@@ -147,7 +145,7 @@ export default function Hero() {
               <div className="relative phone-shadow animate-float">
                 <div className="relative w-[280px] sm:w-[320px] lg:w-[360px] aspect-[9/19] rounded-[3rem] bg-gradient-to-b from-gray-800 to-gray-900 p-2 border border-gray-700">
                   {/* Phone Screen */}
-                  <div className="w-full h-full rounded-[2.5rem] overflow-hidden bg-[#0d1a12] relative">
+                  <div className="w-full h-full rounded-[2.5rem] overflow-hidden phone-ui bg-[var(--phone-bg)] relative">
                     {/* Notch */}
                     <div className="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-7 bg-black rounded-b-3xl z-10" />
                     
@@ -183,13 +181,13 @@ export default function Hero() {
                           <span className="text-white text-xl font-bold">Sportynix</span>
                         </div>
                         <div className="flex items-center gap-2">
-                          <div className="w-8 h-8 bg-[#1a3d2e] rounded-full flex items-center justify-center">
+                          <div className="w-8 h-8 bg-[var(--phone-card)] rounded-full flex items-center justify-center">
                             <MessageCircle className="w-4 h-4 text-[var(--brand-secondary)]" />
                           </div>
-                          <div className="relative w-8 h-8 bg-[#1a3d2e] rounded-full flex items-center justify-center">
+                          <div className="relative w-8 h-8 bg-[var(--phone-card)] rounded-full flex items-center justify-center">
                             <Bell className="w-4 h-4 text-[var(--brand-secondary)]" />
                             <div className="absolute -top-1 -right-1 w-4 h-4 bg-red-500 rounded-full flex items-center justify-center">
-                              <span className="text-[8px] text-white font-bold">12</span>
+                              <span className="text-[8px] text-[#fff] font-bold">12</span>
                             </div>
                           </div>
                         </div>
@@ -197,7 +195,7 @@ export default function Hero() {
 
                       {/* Search Bar */}
                       <div className="px-4 py-2">
-                        <div className="flex items-center gap-2 bg-[#1a3d2e] rounded-full px-4 py-2">
+                        <div className="flex items-center gap-2 bg-[var(--phone-card)] rounded-full px-4 py-2">
                           <Search className="w-4 h-4 text-[var(--brand-secondary)]" />
                           <span className="text-gray-400 text-xs">Search venues, sports...</span>
                         </div>
@@ -209,7 +207,7 @@ export default function Hero() {
                           <Flame className="w-3 h-3 text-black" />
                           <span className="text-black text-xs font-medium">Popular</span>
                         </div>
-                        <div className="px-3 py-1.5 bg-[#1a3d2e] rounded-full flex items-center gap-1">
+                        <div className="px-3 py-1.5 bg-[var(--phone-card)] rounded-full flex items-center gap-1">
                           {/* Football Globe Icon */}
                           <svg className="w-3 h-3 text-[var(--brand-secondary)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                             <circle cx="12" cy="12" r="9"/>
@@ -217,7 +215,7 @@ export default function Hero() {
                           </svg>
                           <span className="text-white text-xs">Football</span>
                         </div>
-                        <div className="px-3 py-1.5 bg-[#1a3d2e] rounded-full flex items-center gap-1">
+                        <div className="px-3 py-1.5 bg-[var(--phone-card)] rounded-full flex items-center gap-1">
                           {/* Cricket Bat Icon */}
                           <svg className="w-3 h-3 text-yellow-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                             <path d="M4 20l3-3M7 17l10-10 3 3-10 10z" strokeLinejoin="round"/>
@@ -238,7 +236,7 @@ export default function Hero() {
 
                       {/* Venue Card */}
                       <div className="px-4">
-                        <div className="bg-[#1a3d2e] rounded-2xl overflow-hidden">
+                        <div className="bg-[var(--phone-card)] rounded-2xl overflow-hidden">
                           {/* Venue Image */}
                           <div className="h-24 relative overflow-hidden">
                             <Image 
@@ -260,7 +258,7 @@ export default function Hero() {
                               <MapPin className="w-2 h-2" /> Pannala, Kurunegala
                             </p>
                             <div className="flex gap-1.5 mt-1.5 flex-wrap">
-                              <span className="text-[8px] bg-[#0d1a12] border border-[#20a458] px-1.5 py-0.5 rounded-full text-[#20a458] flex items-center gap-0.5">
+                              <span className="text-[8px] bg-[var(--phone-bg)] border border-[#20a458] px-1.5 py-0.5 rounded-full text-[#20a458] flex items-center gap-0.5">
                                 {/* Cricket Bat Icon */}
                                 <svg className="w-2 h-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                                   <path d="M4 20l3-3M7 17l10-10 3 3-10 10z" strokeLinejoin="round"/>
@@ -268,7 +266,7 @@ export default function Hero() {
                                 </svg>
                                 Rs. 1000.00
                               </span>
-                              <span className="text-[8px] bg-[#0d1a12] border border-gray-600 px-1.5 py-0.5 rounded-full text-gray-300 flex items-center gap-0.5">
+                              <span className="text-[8px] bg-[var(--phone-bg)] border border-gray-600 px-1.5 py-0.5 rounded-full text-gray-300 flex items-center gap-0.5">
                                 {/* Badminton Shuttlecock Icon */}
                                 <svg className="w-2 h-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                                   <ellipse cx="12" cy="6" rx="4" ry="3"/>
@@ -277,7 +275,7 @@ export default function Hero() {
                                 </svg>
                                 Rs. 500.00
                               </span>
-                              <span className="text-[8px] bg-[#0d1a12] border border-gray-600 px-1.5 py-0.5 rounded-full text-gray-300 flex items-center gap-0.5">
+                              <span className="text-[8px] bg-[var(--phone-bg)] border border-gray-600 px-1.5 py-0.5 rounded-full text-gray-300 flex items-center gap-0.5">
                                 {/* Football Globe Icon */}
                                 <svg className="w-2 h-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                                   <circle cx="12" cy="12" r="9"/>
@@ -285,7 +283,7 @@ export default function Hero() {
                                 </svg>
                                 Rs. 2500.00
                               </span>
-                              <span className="text-[8px] bg-[#0d1a12] border border-gray-600 px-1.5 py-0.5 rounded-full text-gray-300 flex items-center gap-0.5">
+                              <span className="text-[8px] bg-[var(--phone-bg)] border border-gray-600 px-1.5 py-0.5 rounded-full text-gray-300 flex items-center gap-0.5">
                                 {/* Swimming Icon */}
                                 <svg className="w-2 h-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                                   <path d="M2 20c2-2 4-2 6 0s4 2 6 0 4-2 6 0" strokeLinecap="round"/>
@@ -318,17 +316,17 @@ export default function Hero() {
                             <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent" />
                             <div className="relative p-4 flex items-center justify-between">
                               <div className="flex-1 pr-3">
-                                <p className="text-white font-bold text-sm">Challenge Teams</p>
+                                <p className="text-[#fff] font-bold text-sm">Challenge Teams</p>
                                 <p className="text-blue-100 text-[10px] mt-2 leading-tight">Compete with other teams!</p>
                                 <div className="flex items-center gap-2 mt-2">
-                                  <span className="text-white text-[10px]">Learn More</span>
-                                  <ArrowRight className="w-4 h-4 text-white" />
+                                  <span className="text-[#fff] text-[10px]">Learn More</span>
+                                  <ArrowRight className="w-4 h-4 text-[#fff]" />
                                 </div>
                               </div>
                               <div className="flex flex-col items-end gap-2">
                                 <span className="bg-[#20a458] text-black text-[8px] font-bold px-2.5 py-1 rounded-full">NEW</span>
                                 <div className="w-12 h-12 rounded-xl flex items-center justify-center bg-white/20">
-                                  <Trophy className="w-7 h-7 text-white" />
+                                  <Trophy className="w-7 h-7 text-[#fff]" />
                                 </div>
                               </div>
                             </div>
@@ -341,17 +339,17 @@ export default function Hero() {
                             <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent" />
                             <div className="relative p-4 flex items-center justify-between">
                               <div className="flex-1 pr-3">
-                                <p className="text-white font-bold text-sm">Feed & Updates</p>
+                                <p className="text-[#fff] font-bold text-sm">Feed & Updates</p>
                                 <p className="text-purple-100 text-[10px] mt-2 leading-tight">Stay updated with latest news!</p>
                                 <div className="flex items-center gap-2 mt-2">
-                                  <span className="text-white text-[10px]">Learn More</span>
-                                  <ArrowRight className="w-4 h-4 text-white" />
+                                  <span className="text-[#fff] text-[10px]">Learn More</span>
+                                  <ArrowRight className="w-4 h-4 text-[#fff]" />
                                 </div>
                               </div>
                               <div className="flex flex-col items-end gap-2">
                                 <span className="bg-yellow-400 text-black text-[8px] font-bold px-2.5 py-1 rounded-full">HOT</span>
                                 <div className="w-12 h-12 rounded-xl flex items-center justify-center bg-white/20">
-                                  <Bell className="w-7 h-7 text-white" />
+                                  <Bell className="w-7 h-7 text-[#fff]" />
                                 </div>
                               </div>
                             </div>
@@ -364,17 +362,17 @@ export default function Hero() {
                             <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent" />
                             <div className="relative p-4 flex items-center justify-between">
                               <div className="flex-1 pr-3">
-                                <p className="text-white font-bold text-sm">Booking & Live Score</p>
+                                <p className="text-[#fff] font-bold text-sm">Booking & Live Score</p>
                                 <p className="text-orange-100 text-[10px] mt-2 leading-tight">Book venues & track scores!</p>
                                 <div className="flex items-center gap-2 mt-2">
-                                  <span className="text-white text-[10px]">Learn More</span>
-                                  <ArrowRight className="w-4 h-4 text-white" />
+                                  <span className="text-[#fff] text-[10px]">Learn More</span>
+                                  <ArrowRight className="w-4 h-4 text-[#fff]" />
                                 </div>
                               </div>
                               <div className="flex flex-col items-end gap-2">
                                 <span className="bg-[#20a458] text-black text-[8px] font-bold px-2.5 py-1 rounded-full">LIVE</span>
                                 <div className="w-12 h-12 rounded-xl flex items-center justify-center bg-white/20">
-                                  <Star className="w-7 h-7 text-white" />
+                                  <Star className="w-7 h-7 text-[#fff]" />
                                 </div>
                               </div>
                             </div>
@@ -387,17 +385,17 @@ export default function Hero() {
                             <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent" />
                             <div className="relative p-4 flex items-center justify-between">
                               <div className="flex-1 pr-3">
-                                <p className="text-white font-bold text-sm">League Create</p>
+                                <p className="text-[#fff] font-bold text-sm">League Create</p>
                                 <p className="text-emerald-100 text-[10px] mt-2 leading-tight">Create your own league!</p>
                                 <div className="flex items-center gap-2 mt-2">
-                                  <span className="text-white text-[10px]">Learn More</span>
-                                  <ArrowRight className="w-4 h-4 text-white" />
+                                  <span className="text-[#fff] text-[10px]">Learn More</span>
+                                  <ArrowRight className="w-4 h-4 text-[#fff]" />
                                 </div>
                               </div>
                               <div className="flex flex-col items-end gap-2">
                                 <span className="bg-yellow-400 text-black text-[8px] font-bold px-2.5 py-1 rounded-full">PRO</span>
                                 <div className="w-12 h-12 rounded-xl flex items-center justify-center bg-white/20">
-                                  <Trophy className="w-7 h-7 text-white" />
+                                  <Trophy className="w-7 h-7 text-[#fff]" />
                                 </div>
                               </div>
                             </div>
@@ -410,17 +408,17 @@ export default function Hero() {
                             <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent" />
                             <div className="relative p-4 flex items-center justify-between">
                               <div className="flex-1 pr-3">
-                                <p className="text-white font-bold text-sm">Free Booking with Points</p>
+                                <p className="text-[#fff] font-bold text-sm">Free Booking with Points</p>
                                 <p className="text-cyan-100 text-[10px] mt-2 leading-tight">Earn points & book free!</p>
                                 <div className="flex items-center gap-2 mt-2">
-                                  <span className="text-white text-[10px]">Learn More</span>
-                                  <ArrowRight className="w-4 h-4 text-white" />
+                                  <span className="text-[#fff] text-[10px]">Learn More</span>
+                                  <ArrowRight className="w-4 h-4 text-[#fff]" />
                                 </div>
                               </div>
                               <div className="flex flex-col items-end gap-2">
                                 <span className="bg-[#20a458] text-black text-[8px] font-bold px-2.5 py-1 rounded-full">FREE</span>
                                 <div className="w-12 h-12 rounded-xl flex items-center justify-center bg-white/20">
-                                  <Droplets className="w-7 h-7 text-white" />
+                                  <Droplets className="w-7 h-7 text-[#fff]" />
                                 </div>
                               </div>
                             </div>
@@ -429,11 +427,11 @@ export default function Hero() {
                         
                         {/* Pagination Dots */}
                         <div className="flex justify-center gap-1 mt-1.5">
-                          <div className="w-3 h-1 bg-white rounded-full" />
-                          <div className="w-1 h-1 bg-white/30 rounded-full" />
-                          <div className="w-1 h-1 bg-white/30 rounded-full" />
-                          <div className="w-1 h-1 bg-white/30 rounded-full" />
-                          <div className="w-1 h-1 bg-white/30 rounded-full" />
+                          <div className="w-3 h-1 bg-[var(--brand-secondary)] rounded-full" />
+                          <div className="w-1 h-1 bg-[var(--phone-dot)] rounded-full" />
+                          <div className="w-1 h-1 bg-[var(--phone-dot)] rounded-full" />
+                          <div className="w-1 h-1 bg-[var(--phone-dot)] rounded-full" />
+                          <div className="w-1 h-1 bg-[var(--phone-dot)] rounded-full" />
                         </div>
                       </div>
 
@@ -441,7 +439,7 @@ export default function Hero() {
                       <div className="flex-1" />
 
                       {/* Bottom Navigation */}
-                      <div className="flex items-center justify-around py-3 bg-[#0d1a12] border-t border-[#1a3d2e] mt-auto">
+                      <div className="flex items-center justify-around py-3 bg-[var(--phone-bg)] border-t border-[var(--phone-card)] mt-auto">
                         <div className="flex flex-col items-center">
                           <Trophy className="w-4 h-4 text-gray-400" />
                           <span className="text-[8px] text-gray-400">League</span>

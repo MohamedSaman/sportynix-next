@@ -488,7 +488,7 @@ export default function Navbar() {
               <Link
                 href={isReady && isAuthenticated ? "/dashboard" : "/auth/sign-in"}
                 data-loader-message="Opening app..."
-                className="inline-flex items-center gap-2 rounded-full bg-[#155EEF] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0047D4]"
+                className="inline-flex items-center gap-2 rounded-full bg-[#155EEF] px-5 py-2.5 text-sm font-semibold text-[#fff] transition-colors hover:bg-[#0047D4]"
               >
                 <Shield className="h-4 w-4" />
                 Open App
@@ -752,7 +752,7 @@ export default function Navbar() {
                       setIsMobileMenuOpen(false);
                       showLoading("Opening app...", { navigation: true });
                     }}
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#155EEF] px-5 py-3 text-sm font-semibold text-white"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#155EEF] px-5 py-3 text-sm font-semibold text-[#fff]"
                   >
                     <Shield className="h-4 w-4" />
                     Open App
