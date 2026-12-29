@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Bell, MessageSquare, Sun, Moon, LogOut, User as UserIcon, Settings, Menu } from "lucide-react";
+import { Bell, Sun, Moon, LogOut, User as UserIcon, IdCard, Menu } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { useTheme } from "@/contexts/ThemeContext";
 
@@ -12,7 +12,7 @@ interface HeaderProps {
 }
 
 export const Header: React.FC<HeaderProps> = ({ onToggleSidebar }) => {
-  const { user, isAuthenticated, logout, unreadNotificationsCount, unreadMessagesCount } = useAuth();
+  const { user, isAuthenticated, logout, unreadNotificationsCount } = useAuth();
   const { isDark, toggleTheme } = useTheme();
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -69,14 +69,6 @@ export const Header: React.FC<HeaderProps> = ({ onToggleSidebar }) => {
 
           {isAuthenticated && (
             <>
-              {/* Messages Icon */}
-              <Link href="/messages" className="header-action-btn relative-badge-container" title="Messages">
-                <MessageSquare size={20} />
-                {unreadMessagesCount > 0 && (
-                  <span className="header-badge">{unreadMessagesCount}</span>
-                )}
-              </Link>
-
               {/* Notifications Icon */}
               <Link href="/notifications" className="header-action-btn relative-badge-container" title="Notifications">
                 <Bell size={20} />
@@ -114,9 +106,9 @@ export const Header: React.FC<HeaderProps> = ({ onToggleSidebar }) => {
                       <span>My Profile</span>
                     </Link>
                     
-                    <Link href="/profile/settings" className="dropdown-item" onClick={() => setDropdownOpen(false)}>
-                      <Settings size={16} />
-                      <span>Settings</span>
+                    <Link href="/player-id" className="dropdown-item" onClick={() => setDropdownOpen(false)}>
+                      <IdCard size={16} />
+                      <span>Cricket Board ID</span>
                     </Link>
                     
                     <hr className="dropdown-divider" />

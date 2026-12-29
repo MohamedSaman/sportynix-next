@@ -3,10 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { 
-  Home, Trophy, Calendar, Search, MessageSquare, 
-  Bell, User, Users, Shield, Zap, LogOut, Award
-} from "lucide-react";
+import { Home, Trophy, Calendar, Bell, User, Users, LogOut, Play, IdCard } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 
 interface SidebarProps {
@@ -16,18 +13,16 @@ interface SidebarProps {
 
 export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
   const pathname = usePathname();
-  const { user, logout, unreadNotificationsCount, unreadMessagesCount } = useAuth();
+  const { user, logout, unreadNotificationsCount } = useAuth();
 
   const navItems = [
     { name: "Dashboard", href: "/dashboard", icon: Home },
-    { name: "Leagues", href: "/leagues", icon: Trophy },
-    { name: "Tournaments", href: "/tournaments", icon: Award },
+    { name: "Matches", href: "/matches", icon: Play },
+    { name: "Tournaments", href: "/tournaments", icon: Trophy },
     { name: "Teams", href: "/teams", icon: Users },
-    { name: "Challenges", href: "/challenges", icon: Zap },
+    { name: "Cricket Board ID", href: "/player-id", icon: IdCard },
     { name: "Bookings", href: "/booking/history", icon: Calendar },
-    { name: "Messages", href: "/messages", icon: MessageSquare, badge: unreadMessagesCount },
     { name: "Notifications", href: "/notifications", icon: Bell, badge: unreadNotificationsCount },
-    { name: "Search", href: "/search", icon: Search },
     { name: "Profile", href: "/profile", icon: User },
   ];
 

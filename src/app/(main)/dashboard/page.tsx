@@ -9,6 +9,8 @@ import {
 import { useAuth } from "@/contexts/AuthContext";
 import { fetchWithAuth } from "@/lib/api";
 import { baseUrl } from "@/lib/config";
+import { rows } from "@/lib/client";
+import { mapMatch } from "@/lib/scoring";
 
 interface Venue {
   id: number;
@@ -22,7 +24,7 @@ interface Venue {
 }
 
 interface LiveMatch {
-  id: number;
+  id: string;
   sport: string;
   competitionName: string;
   team1: { name: string; logo: string; score: string; overs?: string };
@@ -85,7 +87,7 @@ export default function DashboardPage() {
             address: venue.address || "",
             rating: venue.rating || 4.5,
             reviews: venue.reviews || 12,
-            imageUrl: venue.image_url || "/venue-placeholder.jpg",
+            imageUrl: venue.image_url || "/images/Booking.PNG",
             prices: venue.sports?.map((s: any) => `Rs. ${s.price}`) || [],
             sports: venue.sports?.map((s: any) => s.name) || [],
           }));
@@ -104,29 +106,20 @@ export default function DashboardPage() {
   useEffect(() => {
     async function loadLiveMatches() {
       try {
-        const response = await fetchWithAuth(`${baseUrl}/api/matches/?status=live&per_page=5`);
+        const response = await fetchWithAuth(`${baseUrl}/api/cricket-scoring/v2/matches/?status=live,innings_break`);
         if (response.ok) {
-          const data = await response.json();
-          const results = data.results || data || [];
-          const formatted = results.map((match: any) => ({
-            id: match.id || match.match_id,
-            sport: match.sport_type || "cricket",
-            competitionName: match.league_name || match.tournament_name || "Sportynix Match",
-            team1: {
-              name: match.team1?.name || "Team A",
-              logo: match.team1?.logo || "",
-              score: match.team1?.score || "0",
-              overs: match.team1?.overs,
-            },
-            team2: {
-              name: match.team2?.name || "Team B",
-              logo: match.team2?.logo || "",
-              score: match.team2?.score || "0",
-              overs: match.team2?.overs,
-            },
-            status: match.status || "live",
-            message: match.display_message || match.status_text || "",
-          }));
+          const formatted = rows(await response.json()).slice(0, 5).map((raw) => {
+            const match = mapMatch(raw);
+            const team = (index: number) => {
+              const side = match.sides[index];
+              const innings = match.innings.find((i) => i.battingId === side?.id);
+              return { name: side?.name || "Team", logo: "", score: innings ? `${innings.runs}/${innings.wickets}` : "-", overs: innings?.overs };
+            };
+            return {
+              id: match.id, sport: "cricket", competitionName: match.venue || "Cricket match",
+              team1: team(0), team2: team(1), status: "live", message: match.toss,
+            };
+          });
           setLiveMatches(formatted);
         }
       } catch (err) {
@@ -166,11 +159,11 @@ export default function DashboardPage() {
       <section className="quick-actions-section">
         <h2>Quick Actions</h2>
         <div className="actions-grid">
-          <Link href="/leagues/create" className="action-card bg-gradient-green">
+          <Link href="/matches/new" className="action-card bg-gradient-green">
             <Trophy size={28} />
             <div className="action-details">
-              <h3>Create League</h3>
-              <p>Host custom tournaments & leagues</p>
+              <h3>Score a Match</h3>
+              <p>Start a match and score ball by ball</p>
             </div>
             <ChevronRight size={18} className="chevron" />
           </Link>
@@ -193,11 +186,11 @@ export default function DashboardPage() {
             <ChevronRight size={18} className="chevron" />
           </Link>
 
-          <Link href="/challenges" className="action-card bg-gradient-yellow">
+          <Link href="/player-id" className="action-card bg-gradient-yellow">
             <Zap size={28} />
             <div className="action-details">
-              <h3>Challenges</h3>
-              <p>Challenge rivals to competitive matches</p>
+              <h3>Cricket Board ID</h3>
+              <p>Get verified by your cricket board</p>
             </div>
             <ChevronRight size={18} className="chevron" />
           </Link>
@@ -280,7 +273,7 @@ export default function DashboardPage() {
           <div className="empty-matches-card card">
             <Play size={32} />
             <p>No matches are currently live.</p>
-            <Link href="/search" className="btn btn-secondary btn-sm">Explore Upcoming Matches</Link>
+            <Link href="/matches" className="btn btn-secondary btn-sm">See all matches</Link>
           </div>
         )}
       </section>

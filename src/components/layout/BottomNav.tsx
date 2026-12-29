@@ -3,17 +3,17 @@
 import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home, Trophy, Calendar, Search, User } from "lucide-react";
+import { Home, Trophy, Play, Users, IdCard } from "lucide-react";
 
 export const BottomNav: React.FC = () => {
   const pathname = usePathname();
 
   const tabItems = [
-    { name: "Compete", href: "/leagues", icon: Trophy },
-    { name: "History", href: "/booking/history", icon: Calendar },
+    { name: "Matches", href: "/matches", icon: Play },
+    { name: "Tournaments", href: "/tournaments", icon: Trophy },
     { name: "Home", href: "/dashboard", icon: Home, isCenter: true },
-    { name: "Search", href: "/search", icon: Search },
-    { name: "Profile", href: "/profile", icon: User },
+    { name: "Teams", href: "/teams", icon: Users },
+    { name: "Board ID", href: "/player-id", icon: IdCard },
   ];
 
   return (

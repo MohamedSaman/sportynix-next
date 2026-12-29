@@ -8,6 +8,7 @@ import {
   ArrowRight, ArrowLeft, Check, AlertCircle, Sparkles 
 } from "lucide-react";
 import { baseUrl } from "@/lib/config";
+import { INVALID_ID, isPlayerId } from "@/lib/client";
 
 interface ValidationErrors {
   username?: string;
@@ -19,6 +20,7 @@ interface ValidationErrors {
   password?: string;
   confirmPassword?: string;
   referralCode?: string;
+  boardId?: string;
   general?: string;
 }
 
@@ -35,6 +37,8 @@ export default function SignUpPage() {
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [referralCode, setReferralCode] = useState("");
+  const [playsForBoard, setPlaysForBoard] = useState<"" | "yes" | "no">("");
+  const [boardId, setBoardId] = useState("");
   const [agreeToTerms, setAgreeToTerms] = useState(false);
 
   // States
@@ -168,6 +172,9 @@ export default function SignUpPage() {
     if (!confirmPassword) newErrors.confirmPassword = "Confirm password is required";
     else if (password !== confirmPassword) newErrors.confirmPassword = "Passwords do not match";
 
+    if (!playsForBoard) newErrors.boardId = "Choose an answer to continue";
+    else if (playsForBoard === "yes" && !isPlayerId(boardId.trim())) newErrors.boardId = INVALID_ID;
+
     if (!agreeToTerms) newErrors.general = "You must agree to the Terms & Conditions";
 
     setErrors(prev => ({ ...prev, ...newErrors }));
@@ -212,6 +219,10 @@ export default function SignUpPage() {
         payload.referral_code = referralCode.trim().toUpperCase();
       }
 
+      if (playsForBoard === "yes") {
+        payload.nic_or_board_id = boardId.trim();
+      }
+
       const response = await fetch(`${baseUrl}/api/auth/signup/`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -227,6 +238,7 @@ export default function SignUpPage() {
         if (data?.phone_number?.[0]) errorMessages.push(`Phone: ${data.phone_number[0]}`);
         if (data?.password?.[0]) errorMessages.push(`Password: ${data.password[0]}`);
         if (data?.date_of_birth?.[0]) errorMessages.push(`DOB: ${data.date_of_birth[0]}`);
+        if (data?.nic_or_board_id?.[0]) errorMessages.push(`NIC or Board ID: ${data.nic_or_board_id[0]}`);
         if (data?.referral_code?.[0]) errorMessages.push(`Referral Code: ${data.referral_code[0]}`);
         if (data?.non_field_errors?.[0]) errorMessages.push(data.non_field_errors[0]);
         if (data?.detail) errorMessages.push(data.detail);
@@ -448,6 +460,33 @@ export default function SignUpPage() {
                   />
                 </div>
                 {errors.referralCode && <span className="form-error">{errors.referralCode}</span>}
+              </div>
+
+              <div className="form-group">
+                <label className="form-label" htmlFor="playsForBoard">Do you play for a cricket board club?</label>
+                <select
+                  id="playsForBoard"
+                  style={{ width: "100%" }}
+                  value={playsForBoard}
+                  onChange={(e) => { setPlaysForBoard(e.target.value as "" | "yes" | "no"); setErrors(prev => ({ ...prev, boardId: undefined })); }}
+                >
+                  <option value="">Choose</option>
+                  <option value="yes">Yes</option>
+                  <option value="no">No</option>
+                </select>
+                {playsForBoard === "yes" && (
+                  <input
+                    aria-label="NIC or Board ID"
+                    style={{ width: "100%", marginTop: 10 }}
+                    placeholder="NIC, or Board ID such as VAV-1001"
+                    autoCapitalize="characters"
+                    autoComplete="off"
+                    maxLength={40}
+                    value={boardId}
+                    onChange={(e) => { setBoardId(e.target.value); setErrors(prev => ({ ...prev, boardId: undefined })); }}
+                  />
+                )}
+                {errors.boardId && <span className="form-error">{errors.boardId}</span>}
               </div>
 
               {/* T&C Checkbox */}

@@ -182,6 +182,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({
             if (refreshResponse.ok) {
               const refreshData = await refreshResponse.json();
               localStorage.setItem("accessToken", refreshData.access);
+              if (refreshData.refresh) localStorage.setItem("refreshToken", refreshData.refresh);
               setToken(refreshData.access);
               setUser(JSON.parse(storedUser));
               setIsAuthenticated(true);

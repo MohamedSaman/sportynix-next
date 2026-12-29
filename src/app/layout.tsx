@@ -77,6 +77,14 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth" suppressHydrationWarning>
       <head>
+        {/* Next.js uses these two built-ins, which phones on iOS 15.3 or older do not have */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "Object.hasOwn||(Object.hasOwn=function(o,k){return Object.prototype.hasOwnProperty.call(o,k)});" +
+              "[Array,String].forEach(function(C){C.prototype.at||Object.defineProperty(C.prototype,'at',{configurable:true,writable:true,value:function(i){i=Math.trunc(i)||0;return this[i<0?this.length+i:i]}})});",
+          }}
+        />
         {/* Favicons and touch icons (serve from /public) */}
         <link rel="icon" href="/siteicon.svg" type="image/svg+xml" />
         <link rel="icon" href="/siteicon.png" type="image/png" />

@@ -89,7 +89,18 @@ const getAuthToken = (): string | null => {
   }
 };
 
-const refreshAccessToken = async (): Promise<string | null> => {
+// Requests that fail together must share one refresh: the refresh token works once
+let refreshing: Promise<string | null> | null = null;
+const refreshAccessToken = (): Promise<string | null> => {
+  if (!refreshing) {
+    refreshing = requestNewToken().finally(() => {
+      refreshing = null;
+    });
+  }
+  return refreshing;
+};
+
+const requestNewToken = async (): Promise<string | null> => {
   try {
     const refreshToken = localStorage.getItem("refreshToken");
 
@@ -120,6 +131,8 @@ const refreshAccessToken = async (): Promise<string | null> => {
 
     if (newAccessToken) {
       localStorage.setItem("accessToken", newAccessToken);
+      // The server replaces the refresh token each time and rejects the old one
+      if (data.refresh) localStorage.setItem("refreshToken", data.refresh);
       return newAccessToken;
     }
 

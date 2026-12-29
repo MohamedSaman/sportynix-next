@@ -49,10 +49,10 @@ export default function ProfilePage() {
     );
   }
 
-  const isEmailVerified = true; // Default standard true for oauth users
-  const isPhoneVerified = !!user?.phone_number;
+  const isPhoneVerified = !!user?.phone_verified_at;
 
   const menuItems = [
+    { icon: ShieldCheck, title: "Cricket Board ID", subtitle: "Your NIC or Board ID, phone check and ID card", href: "/player-id" },
     { icon: Calendar, title: "Booking History", subtitle: "View and manage your venue slots", href: "/booking/history" },
     { icon: Heart, title: "Favourites", subtitle: "Your favorite venues and complexes", href: "/dashboard" },
     { icon: Users, title: "My Teams", subtitle: "Manage your squads and invites", href: "/teams" },
@@ -97,8 +97,8 @@ export default function ProfilePage() {
           {/* Email & Phone status tags */}
           <div className="flex flex-wrap items-center justify-center md:justify-start gap-3 pt-1">
             <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-green-500/10 border border-green-500/20 text-green-400 text-xs font-semibold">
-              <ShieldCheck className="w-3.5 h-3.5" />
-              <span>Verified Player</span>
+              {isPhoneVerified ? <ShieldCheck className="w-3.5 h-3.5" /> : <ShieldAlert className="w-3.5 h-3.5" />}
+              <span>{isPhoneVerified ? "Phone verified" : "Phone not verified"}</span>
             </div>
             
             <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-400 text-xs font-semibold">
