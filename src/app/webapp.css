@@ -43,6 +43,40 @@
 .sx-app .wa-kv dt { color: var(--text-secondary); font-size: 13px; }
 .sx-app .wa-kv dd { margin: 0; font-weight: 600; color: var(--text-primary); word-break: break-word; }
 
+/* Home and profile */
+.sx-app .wa-tiles { display: grid; grid-template-columns: 1fr 1fr; grid-gap: 12px; margin-bottom: 20px; }
+.sx-app .wa-tiles a { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 92px; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 14px; font-weight: 600; color: var(--text-primary); }
+.sx-app .wa-tiles a:hover, .sx-app .wa-tiles a:focus-visible { border-color: var(--accent-primary); }
+.sx-app .wa-tiles svg { color: var(--text-accent); margin-bottom: 8px; }
+.sx-app a.wa-card.wa-row { display: flex; }
+.sx-app .wa-links > a { color: var(--text-primary); min-height: 48px; }
+.sx-app .wa-links svg { color: var(--text-accent); }
+.sx-app .wa-profile { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 18px; }
+.sx-app .wa-profile .wa-logo { width: 88px; height: 88px; border-radius: 50%; font-size: 34px; margin-bottom: 12px; }
+.sx-app .wa-profile .badge { margin-top: 8px; }
+.sx-app .header-avatar .wa-logo { width: 34px; height: 34px; border-radius: 50%; font-size: 14px; }
+
+/* Team profile */
+.sx-app .tp-head { padding-top: 0; overflow: hidden; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.sx-app .tp-cover { align-self: stretch; height: 150px; margin: 0 -16px; background: linear-gradient(135deg, #0b5a35, #22a856); }
+.sx-app .tp-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (min-width: 700px) { .sx-app .tp-cover { height: 220px; } }
+.sx-app .tp-head .wa-logo { width: 92px; height: 92px; border-radius: 50%; font-size: 34px; margin: -46px 0 10px; border: 4px solid var(--bg-secondary); position: relative; }
+.sx-app .tp-place { display: flex; align-items: center; margin: 4px 0 !important; }
+.sx-app .tp-place svg { margin-right: 4px; }
+.sx-app .tp-head .badge { margin-top: 6px; }
+.sx-app .tp-about { margin-top: 10px !important; font-size: 14px; color: var(--text-secondary); overflow-wrap: anywhere; }
+.sx-app .tp-facts { align-self: stretch; display: flex; justify-content: space-around; margin: 16px 0 0; padding-top: 14px; border-top: 1px solid var(--ui-divider); }
+.sx-app .tp-facts dt { font-size: 13px; color: var(--text-secondary); }
+.sx-app .tp-facts dd { margin: 0; font-weight: 700; color: var(--text-primary); overflow-wrap: anywhere; }
+.sx-app .tp-head .btn { margin-top: 16px; }
+.sx-app .tp-players { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); grid-gap: 10px; margin-bottom: 14px; }
+.sx-app .tp-players .wa-card { margin: 0; padding: 14px 10px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.sx-app .tp-players .wa-logo { width: 60px; height: 60px; border-radius: 50%; font-size: 22px; margin-bottom: 8px; }
+.sx-app .tp-players .btn { margin-top: 10px; }
+.sx-app .tp-role { display: flex; align-items: center; font-size: 13px; font-weight: 600; color: var(--text-accent); }
+.sx-app .tp-role svg { margin-right: 4px; }
+
 /* Board ID card: ID-1 card shape */
 .sx-app .wa-id { display: block; width: 100%; max-width: 400px; margin: 0 auto 10px; text-align: left; position: relative; padding: 0; }
 .sx-app .wa-id-face { background: #0b5a35; color: #fff; border-radius: 14px; padding: 16px; min-height: 240px; display: flex; flex-direction: column; }

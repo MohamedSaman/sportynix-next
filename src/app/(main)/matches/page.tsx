@@ -1,37 +1,9 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/link";
-import { api, niceDate, rows } from "@/lib/client";
-import { Game, mapMatch, Status } from "@/lib/scoring";
-import { Loading, Message, Segments, useLoad } from "@/components/app/ui";
-
-const STATUS: Record<Status, [string, string]> = {
-  setup: ["Not started", "badge-muted"], live: ["Live", "badge-error"], break: ["Innings break", "badge-warning"],
-  finished: ["Finishing", "badge-warning"], done: ["Finished", "badge-success"], abandoned: ["Abandoned", "badge-muted"],
-};
-
-function MatchCard({ game, date }: { game: Game; date: string }) {
-  const [text, badge] = STATUS[game.status];
-  return (
-    <Link href={`/matches/${game.id}`} className="wa-card">
-      <div className="wa-row" style={{ marginBottom: 8 }}>
-        <span className={`badge ${badge}`}>{text}</span>
-        <span className="muted">{niceDate(date)}</span>
-      </div>
-      {game.sides.map((s) => {
-        const i = game.innings.find((x) => x.battingId === s.id);
-        return (
-          <div className="wa-row" key={s.id}>
-            <span className="wa-name grow">{s.name}</span>
-            <span className="wa-name">{i ? `${i.runs}/${i.wickets} (${i.overs})` : ""}</span>
-          </div>
-        );
-      })}
-      <p className="muted" style={{ marginTop: 6 }}>{game.result || `${game.overs} overs${game.venue ? ` · ${game.venue}` : ""}`}</p>
-    </Link>
-  );
-}
+import { api, rows } from "@/lib/client";
+import { mapMatch } from "@/lib/scoring";
+import { Loading, MatchCard, Message, Segments, useLoad } from "@/components/app/ui";
 
 export default function MatchesPage() {
   const [tab, setTab] = useState<"mine" | "all">("all");
@@ -52,8 +24,7 @@ export default function MatchesPage() {
           {fresh.list.map(({ game, date }) => <MatchCard key={game.id} game={game} date={date} />)}
           {!fresh.list.length && (
             <div className="wa-empty">
-              {tab === "mine" ? "You have no matches yet." : "No matches to show yet."}<br />
-              Start and score matches in the Sportynix mobile app.
+              No matches yet.
             </div>
           )}
           {(page > 1 || fresh.more) && (

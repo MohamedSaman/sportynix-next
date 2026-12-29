@@ -2,7 +2,9 @@
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { niceDate } from "@/lib/client";
 import { baseUrl } from "@/lib/config";
+import type { Game, Status } from "@/lib/scoring";
 
 export type Note = { kind: "error" | "ok" | "warn"; text: string } | null;
 
@@ -41,6 +43,33 @@ export const Logo = ({ src, name }: { src?: string | null; name: string }) => {
     <span className="wa-logo" aria-hidden="true">{(name || "?").charAt(0).toUpperCase()}</span>
   );
 };
+
+const STATUS: Record<Status, [string, string]> = {
+  setup: ["Not started", "badge-muted"], live: ["Live", "badge-error"], break: ["Innings break", "badge-warning"],
+  finished: ["Finishing", "badge-warning"], done: ["Finished", "badge-success"], abandoned: ["Abandoned", "badge-muted"],
+};
+
+export function MatchCard({ game, date }: { game: Game; date: string }) {
+  const [text, badge] = STATUS[game.status];
+  return (
+    <Link href={`/matches/${game.id}`} className="wa-card">
+      <div className="wa-row" style={{ marginBottom: 8 }}>
+        <span className={`badge ${badge}`}>{text}</span>
+        <span className="muted">{niceDate(date)}</span>
+      </div>
+      {game.sides.map((s) => {
+        const i = game.innings.find((x) => x.battingId === s.id);
+        return (
+          <div className="wa-row" key={s.id}>
+            <span className="wa-name grow">{s.name}</span>
+            <span className="wa-name">{i ? `${i.runs}/${i.wickets} (${i.overs})` : ""}</span>
+          </div>
+        );
+      })}
+      <p className="muted" style={{ marginTop: 6 }}>{game.result || `${game.overs} overs${game.venue ? ` · ${game.venue}` : ""}`}</p>
+    </Link>
+  );
+}
 
 export function Sheet({ title, onClose, children }: { title: string; onClose?: () => void; children: React.ReactNode }) {
   const box = useRef<HTMLDivElement>(null);

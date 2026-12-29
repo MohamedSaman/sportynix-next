@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { useAuth } from "@/contexts/AuthContext";
 import Header from "@/components/layout/Header";
@@ -17,7 +17,6 @@ export default function MainLayout({
   const { isAuthenticated, isLoading } = useAuth();
   const router = useRouter();
   const pathname = usePathname();
-  const [sidebarOpen, setSidebarOpen] = useState(false);
 
   useEffect(() => {
     if (!isLoading && !isAuthenticated) {
@@ -40,11 +39,11 @@ export default function MainLayout({
 
   return (
     <div className="sx-app main-layout-wrapper">
-      <Header onToggleSidebar={() => setSidebarOpen(!sidebarOpen)} />
-      
+      <Header />
+
       <div className="main-layout-body">
-        <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
-        
+        <Sidebar />
+
         <main className="main-layout-content">
           <div className="content-container">
             {children}

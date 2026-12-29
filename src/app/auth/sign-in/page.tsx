@@ -49,7 +49,7 @@ function SignInPageContent() {
   return (
     <main className="min-h-screen bg-gradient-radial px-4 py-4 theme-text-primary sm:px-6 sm:py-8 lg:px-8 lg:py-10">
       <div className="mx-auto grid min-h-[calc(100vh-2rem)] max-w-7xl gap-4 lg:min-h-[calc(100vh-5rem)] lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:gap-8">
-        <section className="order-2 relative overflow-hidden rounded-[2rem] border p-6 shadow-2xl backdrop-blur sm:p-8 lg:order-1 lg:p-12 theme-border"
+        <section className="hidden lg:block order-2 relative overflow-hidden rounded-[2rem] border p-6 shadow-2xl backdrop-blur sm:p-8 lg:order-1 lg:p-12 theme-border"
           style={{ backgroundColor: "color-mix(in srgb, var(--surface-2) 90%, transparent)" }}>
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(34,168,86,0.18),transparent_30%),radial-gradient(circle_at_bottom_left,rgba(255,107,53,0.16),transparent_28%)]" />
           <div className="relative z-10">

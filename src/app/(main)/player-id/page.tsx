@@ -56,12 +56,11 @@ function PhoneCheck({ onDone }: { onDone: () => Promise<void> }) {
   });
   return (
     <section className="wa-card">
-      <h2>Verify your phone number</h2>
-      <p className="muted" style={{ marginBottom: 14 }}>Use the number you gave your cricket board.</p>
+      <h2>Verify your phone</h2>
       <Message note={note} />
       <form onSubmit={(event) => { event.preventDefault(); void (challenge ? verify() : send()); }}>
         <div className="wa-field">
-          <label htmlFor="phone">Phone number</label>
+          <label htmlFor="phone">Number you gave your board</label>
           <input id="phone" type="tel" autoComplete="tel" value={phone} onChange={(e) => { setPhone(e.target.value); setChallenge(""); }} placeholder="0771234567" />
         </div>
         {challenge && (
@@ -98,34 +97,33 @@ export default function PlayerIdPage() {
 
   return (
     <div className="wa">
-      <div className="wa-head"><h1>Cricket Board ID</h1></div>
+      <div className="wa-head"><h1>Board ID</h1></div>
       {error && <Message note={{ kind: "error", text: error }} />}
       {!data ? (error ? <button className="btn btn-outline" onClick={reload}>Try again</button> : <Loading />) : (
         <>
           {saved && (
             <>
               <Card card={data.card} id={saved} name={[user?.first_name, user?.last_name].filter(Boolean).join(" ")} />
-              <p className="muted" style={{ textAlign: "center", marginBottom: 16 }}>Tap the card to turn it over.</p>
+              <p className="muted" style={{ textAlign: "center", marginBottom: 16 }}>Tap to turn over</p>
             </>
           )}
           <Message note={note} />
           {!saved && (
             <form className="wa-card" onSubmit={save}>
-              <p style={{ marginBottom: 14 }}>Your cricket board uses this and your verified phone number to confirm you are its registered player.</p>
               <div className="wa-field">
                 <label htmlFor="pid">NIC or Board ID</label>
                 <input id="pid" value={value} onChange={(e) => setValue(e.target.value)} placeholder="199812345678" autoCapitalize="characters" autoCorrect="off" autoComplete="off" maxLength={40} />
-                <p className="hint">No NIC? Enter the Board ID from your cricket board, such as VAV-1001.</p>
+                <p className="hint">No NIC? Use your Board ID, such as VAV-1001.</p>
               </div>
               <button className="btn btn-primary btn-full" disabled={busy || !value.trim()}>{busy ? "Please wait..." : "Save"}</button>
             </form>
           )}
           {!data.phone_verified && <PhoneCheck onDone={reload} />}
           {saved && data.phone_verified && !data.card && (
-            <div className="wa-msg warn">Your cricket board has not verified you yet. Your card is completed when it does.</div>
+            <div className="wa-msg warn">Waiting for your board to verify you.</div>
           )}
-          {saved && <p className="muted">Only your cricket board can change this ID. If it is wrong, contact your board.</p>}
-          {!saved && <p className="muted">Your ID is not shown on your profile. When it and your phone number match a board record, that board can see your name, photo, date of birth, email, phone number and this ID.</p>}
+          {saved && <p className="muted">Wrong ID? Contact your board.</p>}
+          {!saved && <p className="muted">Your ID stays private. If it matches a board record, that board can see your name, photo, date of birth, email, phone and ID.</p>}
         </>
       )}
     </div>

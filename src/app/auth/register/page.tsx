@@ -129,7 +129,7 @@ export default function RegisterPage() {
   return (
     <main className="min-h-screen bg-gradient-radial px-4 py-4 theme-text-primary sm:px-6 sm:py-8 lg:px-8 lg:py-10">
       <div className="mx-auto grid min-h-[calc(100vh-2rem)] max-w-7xl gap-4 lg:min-h-[calc(100vh-5rem)] lg:grid-cols-[1.05fr_0.95fr] lg:items-start lg:gap-8">
-        <section className="order-2 rounded-[2rem] border p-6 shadow-2xl backdrop-blur sm:p-8 lg:order-1 lg:p-10 theme-border"
+        <section className="hidden lg:block order-2 rounded-[2rem] border p-6 shadow-2xl backdrop-blur sm:p-8 lg:order-1 lg:p-10 theme-border"
           style={{ backgroundColor: "color-mix(in srgb, var(--surface-2) 90%, transparent)" }}>
           <span className="inline-flex items-center gap-2 rounded-full border border-[var(--brand-primary)]/25 bg-[var(--brand-primary)]/10 px-4 py-1.5 text-sm font-semibold text-[var(--brand-primary)]">
             <CheckCircle2 className="h-4 w-4" />

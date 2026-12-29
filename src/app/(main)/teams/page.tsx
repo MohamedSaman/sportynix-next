@@ -34,7 +34,7 @@ export default function TeamsPage() {
         <>
           {data.invites.length > 0 && (
             <section className="wa-card">
-              <h2>Invitations and requests</h2>
+              <h2>Invitations</h2>
               <div className="wa-list">
                 {data.invites.map((i) => (
                   <div key={i.id}>
@@ -52,7 +52,7 @@ export default function TeamsPage() {
           )}
           <section className="wa-card">
             <h2>My teams</h2>
-            {data.teams.length ? <div className="wa-list">{data.teams.map((t) => <TeamRow key={t.id} team={t} />)}</div> : <p className="muted">You are not in a team yet. Find your team below and ask to join.</p>}
+            {data.teams.length ? <div className="wa-list">{data.teams.map((t) => <TeamRow key={t.id} team={t} />)}</div> : <p className="muted">No team yet.</p>}
           </section>
         </>
       )}
@@ -62,7 +62,7 @@ export default function TeamsPage() {
           <input className="grow" aria-label="Team name" placeholder="Team name" value={query} onChange={(e) => setQuery(e.target.value)} />
           <button className="btn btn-primary" disabled={busy || query.trim().length < 2}>Search</button>
         </form>
-        {found && <div className="wa-list" style={{ marginTop: 14 }}>{found.length ? found.map((t) => <TeamRow key={t.id} team={t} />) : <p className="muted">No team found with that name.</p>}</div>}
+        {found && <div className="wa-list" style={{ marginTop: 14 }}>{found.length ? found.map((t) => <TeamRow key={t.id} team={t} />) : <p className="muted">No team found.</p>}</div>}
       </section>
     </div>
   );

@@ -1,12 +1,25 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useAuth } from "@/contexts/AuthContext";
-import { api, Json, niceDate, rows } from "@/lib/client";
+import { Crown, MapPin } from "lucide-react";
+import { api, Json, rows } from "@/lib/client";
+import { toAbsoluteSportynixUrl } from "@/lib/sportynix-venues";
 import { Back, Loading, Logo, Message, Sheet, useAction, useLoad } from "@/components/app/ui";
 
 const KIND: Record<string, string> = { leave: "Leave", remove: "Remove", join: "Join" };
+
+function Cover({ src }: { src: string | null }) {
+  const [broken, setBroken] = useState(false);
+  return (
+    <div className="tp-cover">
+      {/* eslint-disable-next-line @next/next/no-img-element -- photos come from the API's own storage */}
+      {src && !broken && <img src={src} alt="" onError={() => setBroken(true)} />}
+    </div>
+  );
+}
 
 export default function TeamPage() {
   const { id } = useParams<{ id: string }>();
@@ -14,6 +27,7 @@ export default function TeamPage() {
   const { busy, note, run } = useAction();
   const [ask, setAsk] = useState<{ kind: "leave" | "remove"; member?: Json } | null>(null);
   const [reason, setReason] = useState("");
+  const [managing, setManaging] = useState(false);
   const { data, error, reload } = useLoad(async () => {
     const team = await api(`teams/${id}/`);
     const changes = team.role ? rows(await api(`teams/${id}/change_requests/`)) : [];
@@ -26,7 +40,8 @@ export default function TeamPage() {
   const mine = changes.find((c) => c.user === user?.id && c.status.startsWith("pending"));
   const requests: Json[] = manager ? team.pending_requests || [] : [];
   const open = changes.filter((c) => c.status.startsWith("pending") && c.kind !== "join");
-  const past = changes.filter((c) => !c.status.startsWith("pending"));
+  const players: Json[] = [...(team.members || [])].sort((a, b) => Number(b.role === "Captain") - Number(a.role === "Captain"));
+  const canRemove = (m: Json) => manager && m.role !== "Captain" && m.id !== user?.id && !open.some((c) => c.user === m.id);
   const act = (path: string, body: Json) => run(async () => {
     const reply = await api(`teams/${id}/${path}/`, "POST", body);
     await reload();
@@ -36,18 +51,23 @@ export default function TeamPage() {
   return (
     <div className="wa">
       <Back href="/teams">Teams</Back>
-      <section className="wa-card">
-        <div className="wa-row">
-          <Logo src={team.logo} name={team.name} />
-          <div className="grow"><h1>{team.name}</h1><p className="muted">{[team.location, `Captain ${team.admin_name}`].filter(Boolean).join(" · ")}</p></div>
-        </div>
-        {board && <p className="muted" style={{ marginTop: 10 }}>Registered with the cricket board. The board approves every player who joins or leaves.</p>}
-        <div className="wa-btns">
-          {!team.role && (team.join_status === "requested" || team.join_status === "pending"
-            ? <span className="muted">Your request to join is waiting.</span>
-            : team.join_status !== "invited" && <button type="button" className="btn btn-primary" disabled={busy} onClick={() => act("request_join", {})}>Ask to join</button>)}
-          {team.role && team.role !== "Captain" && !mine && <button type="button" className="btn btn-outline" disabled={busy} onClick={() => { setReason(""); setAsk({ kind: "leave" }); }}>Leave team</button>}
-        </div>
+      <section className="wa-card tp-head">
+        <Cover src={toAbsoluteSportynixUrl(team.cover_image)} />
+        <Logo src={team.logo} name={team.name} />
+        <h1>{team.name}</h1>
+        {(team.city_name || team.location) && <p className="muted tp-place"><MapPin size={14} aria-hidden="true" /> {team.city_name || team.location}</p>}
+        {board && <span className="badge badge-success">Board team</span>}
+        {team.description && <p className="tp-about">{team.description}</p>}
+        <dl className="tp-facts">
+          <div><dt>Players</dt><dd>{team.members_count}</dd></div>
+          <div><dt>Captain</dt><dd>{team.admin_name}</dd></div>
+          {team.founded_date && <div><dt>Since</dt><dd>{String(team.founded_date).slice(0, 4)}</dd></div>}
+        </dl>
+        {!team.role && (team.join_status === "requested" || team.join_status === "pending"
+          ? <span className="badge badge-warning">Request sent</span>
+          : team.join_status === "invited"
+            ? <Link href="/teams" className="btn btn-primary btn-full">See invitation</Link>
+            : <button type="button" className="btn btn-primary btn-full" disabled={busy} onClick={() => act("request_join", {})}>Ask to join</button>)}
       </section>
       <Message note={error ? { kind: "error", text: error } : note} />
 
@@ -92,28 +112,26 @@ export default function TeamPage() {
         </section>
       )}
 
-      <section className="wa-card">
-        <h2>Players ({team.members_count})</h2>
-        <div className="wa-list">
-          {(team.members || []).map((m: Json) => (
-            <div className="wa-row" key={m.id}>
+      <section>
+        <div className="wa-head" style={{ marginBottom: 8 }}>
+          <h2 style={{ margin: 0 }}>Players</h2>
+          {(managing || players.some(canRemove)) && <button type="button" className="btn btn-ghost" onClick={() => setManaging(!managing)}>{managing ? "Done" : "Manage"}</button>}
+        </div>
+        <div className="tp-players">
+          {players.map((m) => (
+            <div className="wa-card" key={m.id}>
               <Logo src={m.avatar} name={m.full_name} />
-              <div className="grow"><div className="wa-name">{m.full_name}</div><p className="muted">{[m.role !== "Member" && m.role, m.cricket_primary_role].filter(Boolean).join(" · ")}</p></div>
-              {manager && m.role !== "Captain" && m.id !== user?.id && !open.some((c) => c.user === m.id) && (
-                <button type="button" className="btn btn-ghost" disabled={busy} aria-label={`Remove ${m.full_name}`} onClick={() => { setReason(""); setAsk({ kind: "remove", member: m }); }}>Remove</button>
-              )}
+              <div className="wa-name">{m.full_name}</div>
+              {m.role !== "Member" && <span className="tp-role"><Crown size={13} aria-hidden="true" /> {m.role}</span>}
+              {m.cricket_primary_role && <p className="muted">{m.cricket_primary_role}</p>}
+              {managing && canRemove(m) && <button type="button" className="btn btn-outline" disabled={busy} aria-label={`Remove ${m.full_name}`} onClick={() => { setReason(""); setAsk({ kind: "remove", member: m }); }}>Remove</button>}
             </div>
           ))}
         </div>
       </section>
 
-      {past.length > 0 && (
-        <section className="wa-card">
-          <h2>Past requests</h2>
-          <div className="wa-list">
-            {past.map((c) => <div key={c.id}><div className="wa-name">{KIND[c.kind]}: {c.full_name}</div><p className="muted">{[c.status_text, c.decision_note, niceDate(c.decided_at)].filter(Boolean).join(" · ")}</p></div>)}
-          </div>
-        </section>
+      {team.role && team.role !== "Captain" && !mine && (
+        <button type="button" className="btn btn-ghost btn-full" disabled={busy} onClick={() => { setReason(""); setAsk({ kind: "leave" }); }}>Leave team</button>
       )}
 
       {ask && (
@@ -126,7 +144,7 @@ export default function TeamPage() {
           }}>
             {board && (
               <>
-                <p className="muted" style={{ marginBottom: 12 }}>{ask.kind === "leave" ? "The captain and then the cricket board must approve. You stay in the team until then." : "The cricket board must approve. The player stays in the team until then."}</p>
+                <p className="muted" style={{ marginBottom: 12 }}>{ask.kind === "leave" ? "Your captain and the board must approve." : "The board must approve."}</p>
                 <div className="wa-field"><label htmlFor="why">Reason</label><textarea id="why" rows={3} required maxLength={500} value={reason} onChange={(e) => setReason(e.target.value)} /></div>
               </>
             )}
