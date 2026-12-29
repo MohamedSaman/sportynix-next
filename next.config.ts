@@ -4,6 +4,7 @@ const nextConfig: NextConfig = {
   // Addresses used by the first web app version
   async redirects() {
     return [
+      { source: "/email-verify", destination: "/verify-email", permanent: false },
       { source: "/signin", destination: "/auth/sign-in", permanent: false },
       { source: "/signup", destination: "/auth/register", permanent: false },
       { source: "/welcome", destination: "/auth", permanent: false },

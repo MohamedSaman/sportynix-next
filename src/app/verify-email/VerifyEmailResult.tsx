@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { CheckCircle2, XCircle, AlertTriangle, MailX, Download } from "lucide-react";
+import { CheckCircle2, XCircle, AlertTriangle, MailX } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
@@ -23,7 +23,7 @@ const CONFIG: Record<VerifyStatus, Config> = {
     iconColor: "text-[var(--brand-primary)]",
     Icon: CheckCircle2,
     title: "Email verified",
-    body: "Your Sportynix account is ready to go. Head back to the app to continue where you left off.",
+    body: "You can go back to the app or continue here.",
     tone: "success",
   },
   invalid: {
@@ -31,7 +31,7 @@ const CONFIG: Record<VerifyStatus, Config> = {
     iconColor: "text-red-400",
     Icon: XCircle,
     title: "This link is invalid or expired",
-    body: "Verification links can only be used once and expire after a short window. Request a fresh link from inside the Sportynix app.",
+    body: "Open the newest email, or send a new link from your profile.",
     tone: "error",
   },
   unreachable: {
@@ -86,13 +86,12 @@ export default function VerifyEmailResult({ status }: { status: VerifyStatus }) 
 
               {config.tone === "success" ? (
                 <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-                  <a
-                    href="#download"
+                  <Link
+                    href="/profile"
                     className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[var(--brand-primary)] text-[#0F172A] font-semibold text-sm transition-all hover:bg-[var(--brand-secondary)]"
                   >
-                    <Download className="h-4 w-4" />
-                    Open the App
-                  </a>
+                    Continue
+                  </Link>
                   <Link
                     href="/"
                     className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-white/15 text-white font-medium text-sm transition-colors hover:bg-white/5"
@@ -119,7 +118,7 @@ export default function VerifyEmailResult({ status }: { status: VerifyStatus }) 
             </motion.div>
 
             <p className="text-center text-xs text-gray-500 mt-6">
-              Open Sportynix on your phone to request a new verification email if you need one.
+              Need a new link? Open your profile and tap Verify email.
             </p>
           </div>
         </section>

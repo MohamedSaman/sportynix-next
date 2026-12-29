@@ -5,7 +5,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Bell, CalendarDays, HelpCircle, IdCard, LogOut, Users } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
-import { Logo } from "@/components/app/ui";
+import { api } from "@/lib/client";
+import { Logo, Message, useAction } from "@/components/app/ui";
 
 const LINKS = [
   { icon: IdCard, text: "Board ID", href: "/player-id" },
@@ -17,6 +18,7 @@ const LINKS = [
 
 export default function ProfilePage() {
   const router = useRouter();
+  const { busy, note, run } = useAction();
   const { user, logout, refreshUser } = useAuth();
   // The phone number or photo may have changed in the mobile app
   // eslint-disable-next-line react-hooks/exhaustive-deps -- once, on open
@@ -35,7 +37,11 @@ export default function ProfilePage() {
         <p className="muted">{user?.email}</p>
         {user?.phone_number && <p className="muted">{user.phone_number}</p>}
         <span className={`badge ${user?.phone_verified_at ? "badge-success" : "badge-warning"}`}>{user?.phone_verified_at ? "Phone verified" : "Phone not verified"}</span>
+        {user && !user.email_verified_at && (
+          <button type="button" className="btn btn-outline" style={{ marginTop: 12 }} disabled={busy} onClick={() => run(() => api("auth/email/resend-verification/", "POST", {}), "Link sent. Check your email and spam folder.")}>Verify email</button>
+        )}
       </section>
+      <Message note={note} />
       <nav className="wa-card wa-list wa-links" aria-label="Account">
         {LINKS.map(({ icon: Icon, text, href }) => (
           <Link key={href} href={href} className="wa-row"><Icon size={20} aria-hidden="true" /><span className="wa-name grow">{text}</span><span aria-hidden="true">›</span></Link>

@@ -83,7 +83,8 @@ export default async function VerifyEmailPage({
       clearTimeout(timeout);
     }
 
-    nextStatus = response.ok ? "verified" : "invalid";
+    // Only a clear refusal means a bad link; a busy or broken server does not
+    nextStatus = response.ok ? "verified" : response.status === 400 ? "invalid" : "unreachable";
   } catch {
     nextStatus = "unreachable";
   }
