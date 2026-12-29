@@ -1,97 +1,18 @@
 "use client";
 
-import { useRef, useEffect, useState } from "react";
+import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
-import { Users, Download, Star, Trophy } from "lucide-react";
+import { MapPin, Star, Trophy, Users } from "lucide-react";
+import type { HomeStat } from "@/lib/home-stats";
 
-const stats = [
-  {
-    icon: Users,
-    value: 0,
-    suffix: "+",
-    label: "Active Players",
-    color: "var(--brand-primary)"
-  },
-  {
-    icon: Download,
-    value: 0,
-    suffix: "+",
-    label: "App Downloads",
-    color: "var(--brand-secondary)"
-  },
-  {
-    icon: Star,
-    value: 0,
-    suffix: "",
-    label: "App Store Rating",
-    color: "#FFD700",
-    decimals: 1
-  },
-  {
-    icon: Trophy,
-    value: 0,
-    suffix: "+",
-    label: "Bookings Completed",
-    color: "var(--brand-accent)"
-  }
-];
+const LOOK = {
+  players: { icon: Users, color: "var(--brand-primary)" },
+  rating: { icon: Star, color: "#D9A400" },
+  venues: { icon: MapPin, color: "var(--brand-secondary)" },
+  bookings: { icon: Trophy, color: "var(--brand-accent)" },
+};
 
-function Counter({ 
-  value, 
-  suffix, 
-  decimals = 0,
-  isInView 
-}: { 
-  value: number; 
-  suffix: string;
-  decimals?: number;
-  isInView: boolean;
-}) {
-  const [count, setCount] = useState(0);
-
-  useEffect(() => {
-    if (!isInView) return;
-
-    const duration = 2000;
-    const steps = 60;
-    const stepDuration = duration / steps;
-    const increment = value / steps;
-    let current = 0;
-
-    const timer = setInterval(() => {
-      current += increment;
-      if (current >= value) {
-        setCount(value);
-        clearInterval(timer);
-      } else {
-        setCount(current);
-      }
-    }, stepDuration);
-
-    return () => clearInterval(timer);
-  }, [value, isInView]);
-
-  const formatNumber = (num: number) => {
-    if (decimals > 0) {
-      return num.toFixed(decimals);
-    }
-    if (num >= 1000000) {
-      return `${(num / 1000000).toFixed(1)}M`;
-    }
-    if (num >= 1000) {
-      return `${(num / 1000).toFixed(0)}K`;
-    }
-    return Math.floor(num).toLocaleString();
-  };
-
-  return (
-    <span>
-      {formatNumber(count)}{suffix}
-    </span>
-  );
-}
-
-export default function TrustSection() {
+export default function TrustSection({ stats }: { stats: HomeStat[] }) {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
@@ -117,51 +38,49 @@ export default function TrustSection() {
             <span className="text-gradient">Players & Venues</span>
           </h2>
           <p className="theme-text-secondary mx-auto max-w-2xl text-lg">
-            Join thousands of players and venues using Sportynix to manage bookings and leagues
+            Book courts, join teams and play
           </p>
         </motion.div>
 
         {/* Stats Grid */}
         <div 
           ref={ref}
-          className="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8"
+          className="flex flex-wrap justify-center gap-6 lg:gap-8"
         >
-          {stats.map((stat, index) => (
+          {stats.map(({ id, value, label }, index) => {
+            const { icon: Icon, color } = LOOK[id];
+            return (
             <motion.div
-              key={index}
+              key={id}
               initial={{ opacity: 0, y: 30 }}
               animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
               transition={{ duration: 0.6, delay: index * 0.1 }}
-              className="text-center p-6 lg:p-8 rounded-2xl glass"
+              className="w-40 text-center p-6 lg:w-64 lg:p-8 rounded-2xl glass"
             >
               <div 
                 className="w-14 h-14 rounded-xl mx-auto mb-4 flex items-center justify-center"
                 style={{ 
-                  background: `linear-gradient(135deg, ${stat.color}20 0%, transparent 100%)`,
-                  border: `1px solid ${stat.color}30`
+                  background: `color-mix(in srgb, ${color} 12%, transparent)`,
+                  border: `1px solid color-mix(in srgb, ${color} 20%, transparent)`
                 }}
               >
-                <stat.icon 
+                <Icon 
                   className="w-7 h-7" 
-                  style={{ color: stat.color }}
+                  style={{ color: color }}
                 />
               </div>
               <div 
                 className="text-3xl lg:text-4xl font-bold mb-2"
-                style={{ color: stat.color }}
+                style={{ color: color }}
               >
-                <Counter 
-                  value={stat.value} 
-                  suffix={stat.suffix}
-                  decimals={stat.decimals}
-                  isInView={isInView}
-                />
+                {value}
               </div>
               <p className="theme-text-secondary text-sm lg:text-base">
-                {stat.label}
+                {label}
               </p>
             </motion.div>
-          ))}
+            );
+          })}
         </div>
 
         {/* Brands/Partners */}

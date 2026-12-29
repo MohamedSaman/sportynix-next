@@ -4,6 +4,7 @@ import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import Image from "next/image";
 import { Star, Quote } from "lucide-react";
+import type { HomeStats } from "@/lib/home-stats";
 
 const reviews = [
   {
@@ -32,7 +33,7 @@ const reviews = [
   }
 ];
 
-export default function Reviews() {
+export default function Reviews({ rating }: { rating: HomeStats["rating"] }) {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
@@ -112,8 +113,8 @@ export default function Reviews() {
           ))}
         </div>
 
-        {/* Trust Badge */}
-        <motion.div
+        {/* Real App Store rating */}
+        {rating && <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -134,11 +135,11 @@ export default function Reviews() {
               ))}
             </div>
             <div className="text-left">
-              <p className="text-sm font-medium theme-text-primary">0/5 Average Rating</p>
-              <p className="theme-text-muted text-xs">Based on 0 reviews</p>
+              <p className="text-sm font-medium theme-text-primary">{rating.average}/5 on the App Store</p>
+              <p className="theme-text-muted text-xs">Based on {rating.count} ratings</p>
             </div>
           </div>
-        </motion.div>
+        </motion.div>}
       </div>
     </section>
   );

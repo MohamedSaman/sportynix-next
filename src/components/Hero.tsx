@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
+import type { HomeStat } from "@/lib/home-stats";
 import DownloadSection from "./DownloadSection";
 import { 
   ChevronDown, 
@@ -19,9 +20,7 @@ import {
   Droplets
 } from "lucide-react";
 
-export type HeroStat = { value: string; label: string };
-
-export default function Hero({ stats }: { stats: HeroStat[] }) {
+export default function Hero({ stats }: { stats: HomeStat[] }) {
   return (
     <section className="relative min-h-[80vh] lg:min-h-screen flex items-center lg:items-start justify-center overflow-hidden bg-gradient-radial pt-12 sm:pt-16 lg:pt-20">
       <style>{`

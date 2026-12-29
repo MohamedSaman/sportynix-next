@@ -15,18 +15,18 @@ const TrustSection = dynamic(() => import("@/components/TrustSection"));
 const Footer = dynamic(() => import("@/components/Footer"));
 
 export default async function Home() {
-  const stats = await getHomeStats();
+  const { list, rating } = await getHomeStats();
   return (
     <>
       <Navbar />
       <main>
-        <Hero stats={stats} />
+        <Hero stats={list} />
         <LiveAuctionsSpotlight />
         <Features />
         <HowItWorks />
         <AppShowcase />
-        <Reviews />
-        <TrustSection />
+        <Reviews rating={rating} />
+        <TrustSection stats={list} />
       </main>
       <Footer />
     </>
