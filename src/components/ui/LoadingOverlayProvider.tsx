@@ -70,7 +70,7 @@ export function LoadingOverlayProvider({ children }: { children: React.ReactNode
         return;
       }
 
-      // Web app pages show their own progress; covering them would slow down scoring
+      // Web app pages show their own progress; covering them hides the score
       if (target.closest(".sx-app")) {
         return;
       }

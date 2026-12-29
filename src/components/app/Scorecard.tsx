@@ -1,5 +1,6 @@
-import React from "react";
+import React, { useState } from "react";
 import { Game } from "@/lib/scoring";
+import { Segments } from "./ui";
 
 export function ScoreBoard({ game }: { game: Game }) {
   const current = game.innings[game.innings.length - 1];
@@ -81,5 +82,19 @@ export function BallList({ game }: { game: Game }) {
         ))}
       </div>
     </section>
+  );
+}
+
+/** Everything a viewer sees. Scoring happens only in the mobile app. */
+export function WatchMatch({ game }: { game: Game }) {
+  const [tab, setTab] = useState<"live" | "card">("live");
+  return (
+    <>
+      <ScoreBoard game={game} />
+      <Segments label="Match sections" value={tab} onChange={setTab} options={[["live", "Balls"], ["card", "Scorecard"]]} />
+      {tab === "card" ? <Scorecard game={game} />
+        : game.status === "setup" ? <div className="wa-empty">This match has not started yet.</div>
+        : <BallList game={game} />}
+    </>
   );
 }

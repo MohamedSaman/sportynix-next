@@ -74,20 +74,6 @@
 .sx-app .sc-table th:first-child, .sx-app .sc-table td:first-child { text-align: left; padding-left: 0; word-break: break-word; }
 .sx-app .sc-table small { display: block; color: var(--text-secondary); font-size: 12px; }
 
-/* Scorer: big keys for thumbs */
-.sx-app .sk-people { display: grid; grid-template-columns: 1fr 1fr; grid-gap: 8px; margin-bottom: 8px; }
-.sx-app .sk-person { text-align: left; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px; padding: 10px 12px; min-height: 60px; color: var(--text-primary); }
-.sx-app .sk-person small { display: block; font-size: 12px; color: var(--text-secondary); }
-.sx-app .sk-person strong { display: block; font-size: 15px; word-break: break-word; }
-.sx-app .sk-person.on { border-color: var(--accent-primary); }
-.sx-app .sk-person.wide { grid-column: 1 / -1; }
-.sx-app .sk-keys { display: grid; grid-template-columns: repeat(4, 1fr); grid-gap: 8px; margin-top: 12px; }
-.sx-app .sk-keys button { min-height: 52px; border-radius: 12px; font-size: 20px; font-weight: 800; background: var(--bg-tertiary); color: var(--text-primary); touch-action: manipulation; }
-.sx-app .sk-keys button.t { font-size: 14px; }
-.sx-app .sk-keys button.four, .sx-app .sk-keys button.six { background: #15803d; color: #fff; }
-.sx-app .sk-keys button.out { background: #dc2626; color: #fff; }
-.sx-app .sk-keys button:disabled { opacity: .45; }
-
 /* Bottom sheet */
 .sx-app .wa-shade { position: fixed; top: 0; right: 0; bottom: 0; left: 0; background: rgba(0,0,0,.65); z-index: 200; display: flex; align-items: flex-end; justify-content: center; }
 .sx-app .wa-sheet { background: var(--bg-secondary); color: var(--text-primary); width: 100%; max-width: 520px; max-height: 88vh; overflow-y: auto; -webkit-overflow-scrolling: touch; border-radius: 18px 18px 0 0; padding: 18px 16px 24px; }
@@ -98,4 +84,3 @@
 .sx-app .wa-opts.n { grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); }
 .sx-app .wa-opts button { min-height: 48px; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border-secondary); background: var(--card-bg); color: var(--text-primary); font-weight: 600; font-size: 15px; word-break: break-word; }
 .sx-app .wa-opts button[aria-pressed="true"] { background: var(--accent-primary); border-color: var(--accent-primary); color: var(--text-inverse); }
-.sx-app .sk-field { display: block; width: 100%; max-width: 300px; margin: 0 auto 12px; touch-action: manipulation; cursor: crosshair; }

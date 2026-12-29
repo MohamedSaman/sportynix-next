@@ -7,6 +7,7 @@ const nextConfig: NextConfig = {
       { source: "/signin", destination: "/auth/sign-in", permanent: false },
       { source: "/signup", destination: "/auth/register", permanent: false },
       { source: "/welcome", destination: "/auth", permanent: false },
+      { source: "/matches/new", destination: "/matches", permanent: false },
       { source: "/booking", destination: "/complexes", permanent: false },
       { source: "/booking/history", destination: "/bookings", permanent: false },
       { source: "/venues/:id", destination: "/complexes/:id", permanent: false },

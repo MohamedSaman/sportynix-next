@@ -34,7 +34,7 @@ function MatchCard({ game, date }: { game: Game; date: string }) {
 }
 
 export default function MatchesPage() {
-  const [tab, setTab] = useState<"mine" | "all">("mine");
+  const [tab, setTab] = useState<"mine" | "all">("all");
   const [page, setPage] = useState(1);
   const { data, error } = useLoad(async () => {
     const reply = await api(`cricket-scoring/v2/matches/?page=${page}${tab === "mine" ? "&mine=1" : ""}`);
@@ -44,19 +44,16 @@ export default function MatchesPage() {
 
   return (
     <div className="wa">
-      <div className="wa-head">
-        <h1>Matches</h1>
-        <Link href="/matches/new" className="btn btn-primary">New match</Link>
-      </div>
-      <Segments label="Which matches" value={tab} onChange={(next) => { setTab(next); setPage(1); }} options={[["mine", "I can score"], ["all", "All matches"]]} />
+      <div className="wa-head"><h1>Matches</h1></div>
+      <Segments label="Which matches" value={tab} onChange={(next) => { setTab(next); setPage(1); }} options={[["all", "All matches"], ["mine", "My matches"]]} />
       {error && <Message note={{ kind: "error", text: error }} />}
       {!fresh ? !error && <Loading /> : (
         <>
           {fresh.list.map(({ game, date }) => <MatchCard key={game.id} game={game} date={date} />)}
           {!fresh.list.length && (
             <div className="wa-empty">
-              {tab === "mine" ? "You have no matches to score yet." : "No matches to show yet."}<br />
-              <Link href="/matches/new" className="btn btn-primary">Start a match</Link>
+              {tab === "mine" ? "You have no matches yet." : "No matches to show yet."}<br />
+              Start and score matches in the Sportynix mobile app.
             </div>
           )}
           {(page > 1 || fresh.more) && (
