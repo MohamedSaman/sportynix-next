@@ -9,42 +9,42 @@ const screenshots = [
   {
     id: 1,
     title: "Dashboard",
-    image: "/images/dashboard.PNG"
+    image: "/images/Dashboard.PNG"
   },
   {
     id: 2,
     title: "League & Tournaments ",
-    image: "/images/league.PNG"
+    image: "/images/League.PNG"
   },
   {
     id: 3,
     title: "Booking & Scheduling",
-    image: "/images/booking.PNG"
+    image: "/images/Booking.PNG"
   },
   {
     id: 4,
     title: "Profiles & Social",
-    image: "/images/profile.PNG"
+    image: "/images/Profile.PNG"
   },
   {
     id: 5,
     title: "Challenges",
-    image: "/images/challenges.PNG"
+    image: "/images/Challenges.PNG"
   },
   {
     id: 6,
     title: "Sports",
-    image: "/images/sports.PNG"
+    image: "/images/Sports.PNG"
   },
   {
     id: 7,
     title: "BookingSlot",
-    image: "/images/bookingSlot.PNG"
+    image: "/images/BookingSlot.PNG"
   },
   {
     id: 8,
     title: "Chat",
-    image: "/images/chat.PNG"
+    image: "/images/Chat.PNG"
   }
 ];
 
@@ -80,9 +80,9 @@ export default function AppShowcase() {
   };
 
   return (
-    <section ref={sectionRef} className="relative w-full overflow-hidden py-32 lg:py-40 bg-[#18181B] z-10">
-      {/* Background Glows */}
-      <div className="absolute inset-0 pointer-events-none">
+    <section ref={sectionRef} className="theme-surface-2 relative overflow-hidden py-24 lg:py-32">
+      {/* Background */}
+      <div className="absolute inset-0">
         <div className="absolute bottom-0 left-1/4 w-[600px] h-[300px] bg-[var(--brand-secondary)] opacity-[0.03] blur-[100px] rounded-full" />
         <div className="absolute top-0 right-1/4 w-[600px] h-[300px] bg-[var(--brand-primary)] opacity-[0.03] blur-[100px] rounded-full" />
       </div>
@@ -94,7 +94,7 @@ export default function AppShowcase() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-16 lg:mb-20 px-4"
+          className="text-center mb-12 lg:mb-16 px-4"
         >
           <motion.span
             initial={{ opacity: 0 }}
@@ -105,10 +105,10 @@ export default function AppShowcase() {
             App Preview
           </motion.span>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
-            Beautiful App{" "}
+            Beautiful App
             <span className="text-gradient">Interface</span>
           </h2>
-          <p className="text-gray-400 text-lg max-w-2xl mx-auto">
+          <p className="theme-text-secondary mx-auto max-w-2xl text-lg">
             Designed for players and venue managers — find courts, book slots,
             and manage leagues with ease.
           </p>
@@ -119,6 +119,7 @@ export default function AppShowcase() {
           {/* Navigation Buttons */}
           <button
             onClick={() => scroll("left")}
+            data-disable-loader="true"
             className={`absolute left-4 lg:left-12 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full glass flex items-center justify-center transition-all ${canScrollLeft
                 ? "opacity-100 hover:bg-white/10 cursor-pointer"
                 : "opacity-30 cursor-not-allowed"
@@ -131,6 +132,7 @@ export default function AppShowcase() {
 
           <button
             onClick={() => scroll("right")}
+            data-disable-loader="true"
             className={`absolute right-4 lg:right-12 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full glass flex items-center justify-center transition-all ${canScrollRight
                 ? "opacity-100 hover:bg-white/10 cursor-pointer"
                 : "opacity-30 cursor-not-allowed"
@@ -174,7 +176,7 @@ export default function AppShowcase() {
                   </div>
 
                   {/* Label */}
-                  <p className="text-center mt-4 text-sm font-medium text-gray-400 group-hover:text-[var(--brand-primary)] transition-colors">
+                  <p className="theme-text-secondary mt-4 text-center text-sm font-medium transition-colors group-hover:text-[var(--brand-primary)]">
                     {screenshot.title}
                   </p>
                 </div>
@@ -183,8 +185,14 @@ export default function AppShowcase() {
           </div>
 
           {/* Gradient Overlays */}
-          <div className="absolute left-0 top-0 bottom-0 w-20 bg-gradient-to-r from-[#0A0F1C] to-transparent pointer-events-none z-10" />
-          <div className="absolute right-0 top-0 bottom-0 w-20 bg-gradient-to-l from-[#0A0F1C] to-transparent pointer-events-none z-10" />
+          <div
+            className="pointer-events-none absolute bottom-0 left-0 top-0 z-10 w-20"
+            style={{ background: "linear-gradient(90deg, var(--surface-2) 0%, transparent 100%)" }}
+          />
+          <div
+            className="pointer-events-none absolute bottom-0 right-0 top-0 z-10 w-20"
+            style={{ background: "linear-gradient(270deg, var(--surface-2) 0%, transparent 100%)" }}
+          />
         </div>
       </div>
     </section>

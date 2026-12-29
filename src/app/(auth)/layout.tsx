@@ -3,6 +3,7 @@
 import React, { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/contexts/AuthContext";
+import "../webapp-shell.css";
 
 export default function AuthLayout({
   children,
@@ -20,7 +21,7 @@ export default function AuthLayout({
 
   if (isLoading) {
     return (
-      <div className="auth-loading-screen">
+      <div className="sx-app auth-loading-screen">
         <div className="spinner spinner-lg"></div>
       </div>
     );
@@ -31,7 +32,7 @@ export default function AuthLayout({
   }
 
   return (
-    <div className="auth-layout-container">
+    <div className="sx-app auth-layout-container">
       {children}
     </div>
   );

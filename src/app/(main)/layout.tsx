@@ -1,11 +1,12 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useAuth } from "@/contexts/AuthContext";
 import Header from "@/components/layout/Header";
 import Sidebar from "@/components/layout/Sidebar";
 import BottomNav from "@/components/layout/BottomNav";
+import "../webapp-shell.css";
 import "../webapp.css";
 
 export default function MainLayout({
@@ -15,17 +16,18 @@ export default function MainLayout({
 }) {
   const { isAuthenticated, isLoading } = useAuth();
   const router = useRouter();
+  const pathname = usePathname();
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   useEffect(() => {
     if (!isLoading && !isAuthenticated) {
-      router.replace("/welcome");
+      router.replace(`/auth/sign-in?next=${encodeURIComponent(pathname)}`);
     }
-  }, [isAuthenticated, isLoading, router]);
+  }, [isAuthenticated, isLoading, pathname, router]);
 
   if (isLoading) {
     return (
-      <div className="layout-loading-screen">
+      <div className="sx-app layout-loading-screen">
         <div className="spinner spinner-lg"></div>
         <p className="loading-text animate-pulse">Loading Sportynix...</p>
       </div>
@@ -37,7 +39,7 @@ export default function MainLayout({
   }
 
   return (
-    <div className="main-layout-wrapper">
+    <div className="sx-app main-layout-wrapper">
       <Header onToggleSidebar={() => setSidebarOpen(!sidebarOpen)} />
       
       <div className="main-layout-body">

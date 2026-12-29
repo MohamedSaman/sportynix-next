@@ -9,8 +9,9 @@ import React, {
   useRef,
   ReactNode,
 } from "react";
-import { setLoggedOut, abortAllPending, fetchWithAuth } from "@/lib/api";
+import { setLoggedOut, abortAllPending, fetchWithAuth, SESSION_EVENT } from "@/lib/api";
 import { baseUrl } from "@/lib/config";
+import { errorText } from "@/lib/client";
 
 interface CricketProfile {
   id?: number;
@@ -70,15 +71,14 @@ interface AuthContextType {
   logout: () => Promise<void>;
   refreshUser: () => Promise<User>;
   checkAuth: () => Promise<boolean>;
-  googleSignIn: (googleData: {
-    accessToken: string;
-    idToken?: string;
-    user: unknown;
-    dateOfBirth?: string;
-    termsAccepted?: boolean;
-  }) => Promise<void>;
-  isSocialLoading: boolean;
+  googleSignIn: (
+    idToken: string,
+    details?: { dateOfBirth: string; termsAccepted: boolean; nicOrBoardId?: string }
+  ) => Promise<void>;
 }
+
+/** Google needs more details before it can finish making this account. */
+export class GoogleDetailsNeeded extends Error {}
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
@@ -123,7 +123,6 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({
   const [token, setToken] = useState<string | null>(null);
   const [user, setUser] = useState<User | null>(null);
   const [isLoading, setIsLoading] = useState(true);
-  const [isSocialLoading, setIsSocialLoading] = useState(false);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [unreadNotificationsCount, setUnreadNotificationsCount] = useState(0);
   const [unreadMessagesCount, setUnreadMessagesCount] = useState(0);
@@ -148,6 +147,15 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({
     let storedUser: string | null = null;
 
     try {
+      // Keep people signed in who logged in on the website before the web app joined it
+      const old = ["accessToken", "refreshToken", "user"].map((key) => localStorage.getItem(`sportynix.${key}`));
+      if (old.every(Boolean) && !localStorage.getItem("refreshToken")) {
+        localStorage.setItem("accessToken", old[0]!);
+        localStorage.setItem("refreshToken", old[1]!);
+        localStorage.setItem("userData", old[2]!);
+      }
+      ["accessToken", "refreshToken", "user"].forEach((key) => localStorage.removeItem(`sportynix.${key}`));
+
       storedToken = localStorage.getItem("accessToken");
       storedRefreshToken = localStorage.getItem("refreshToken");
       storedUser = localStorage.getItem("userData");
@@ -219,6 +227,20 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({
     initializeAuth();
   }, [initializeAuth]);
 
+  // A request elsewhere renewed the login or found that it has ended
+  useEffect(() => {
+    const onSession = (event: Event) => {
+      const next = (event as CustomEvent<string | null>).detail;
+      setToken(next);
+      if (!next) {
+        setUser(null);
+        setIsAuthenticated(false);
+      }
+    };
+    window.addEventListener(SESSION_EVENT, onSession);
+    return () => window.removeEventListener(SESSION_EVENT, onSession);
+  }, []);
+
   // Fetch unread counts
   const fetchUnreadCounts = useCallback(async () => {
     if (!token || !isAuthenticated) return;
@@ -289,7 +311,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({
     }
   };
 
-  const login = async (
+  const login = useCallback(async (
     accessToken: string,
     refreshToken: string,
     userData: User
@@ -311,54 +333,33 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({
       setLoggedOut(true);
       throw error;
     }
-  };
+  }, [clearAuthStorage]);
 
-  const googleSignIn = async (googleData: {
-    accessToken: string;
-    idToken?: string;
-    user: unknown;
-    dateOfBirth?: string;
-    termsAccepted?: boolean;
-  }): Promise<void> => {
-    setIsSocialLoading(true);
-    try {
-      if (!googleData.idToken) {
-        throw new Error("No ID token received from Google");
-      }
+  const googleSignIn: AuthContextType["googleSignIn"] = useCallback(async (idToken, details) => {
+    const response = await fetchWithTimeout(`${baseUrl}/api/booking/auth/google/`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        id_token: idToken,
+        date_of_birth: details?.dateOfBirth,
+        terms_accepted: details?.termsAccepted,
+        nic_or_board_id: details?.nicOrBoardId,
+      }),
+    }, 20000);
+    const data = await response.json().catch(() => null);
 
-      const response = await fetch(`${baseUrl}/api/booking/auth/google/`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          id_token: googleData.idToken,
-          date_of_birth: googleData.dateOfBirth,
-          terms_accepted: googleData.termsAccepted,
-        }),
-      });
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        const errorMessage =
-          data?.error || data?.detail || "Google sign in failed";
-        throw new Error(errorMessage);
-      }
-
-      const authToken = data.access;
-      const refreshToken = data.refresh;
-      const userData = data.user;
-
-      if (!authToken || !refreshToken || !userData?.id) {
-        throw new Error("Invalid response from backend verification");
-      }
-
-      await login(authToken, refreshToken, userData);
-    } catch (error) {
-      throw error;
-    } finally {
-      setIsSocialLoading(false);
+    if (!response.ok) {
+      if (!details && (data?.requires_dob || data?.requires_terms_acceptance)) throw new GoogleDetailsNeeded();
+      throw new Error(errorText(data, "Google sign-in failed. Please try again."));
     }
-  };
+    if (!data?.access || !data?.refresh || !data?.user?.id) throw new Error("Google sign-in failed. Please try again.");
+
+    // This answer has only part of the profile
+    const profile = await fetchWithTimeout(`${baseUrl}/api/auth/profile/`, {
+      headers: { Authorization: `Bearer ${data.access}` },
+    }).then((res) => (res.ok ? res.json() : null)).catch(() => null);
+    await login(data.access, data.refresh, profile || data.user);
+  }, [login]);
 
   const logout = useCallback(async (): Promise<void> => {
     try {
@@ -393,7 +394,6 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({
         refreshUser,
         checkAuth,
         googleSignIn,
-        isSocialLoading,
       }}
     >
       {children}

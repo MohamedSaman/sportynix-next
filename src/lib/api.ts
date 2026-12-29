@@ -62,6 +62,20 @@ const isNetworkError = (error: unknown): boolean => {
   );
 };
 
+/** Fired with the new access token after a refresh, or null when the session ended. */
+export const SESSION_EVENT = "sportynix:session";
+const announce = (token: string | null) => {
+  window.dispatchEvent(new CustomEvent(SESSION_EVENT, { detail: token }));
+};
+
+const endSession = () => {
+  localStorage.removeItem("accessToken");
+  localStorage.removeItem("refreshToken");
+  localStorage.removeItem("userData");
+  setLoggedOut(true);
+  announce(null);
+};
+
 export const setLoggedOut = (value: boolean) => {
   isLoggedOut = value;
   if (value) {
@@ -119,10 +133,7 @@ const requestNewToken = async (): Promise<string | null> => {
 
     if (!response.ok) {
       console.warn("Token refresh failed:", response.status);
-      localStorage.removeItem("accessToken");
-      localStorage.removeItem("refreshToken");
-      localStorage.removeItem("userData");
-      setLoggedOut(true);
+      endSession();
       return null;
     }
 
@@ -133,6 +144,7 @@ const requestNewToken = async (): Promise<string | null> => {
       localStorage.setItem("accessToken", newAccessToken);
       // The server replaces the refresh token each time and rejects the old one
       if (data.refresh) localStorage.setItem("refreshToken", data.refresh);
+      announce(newAccessToken);
       return newAccessToken;
     }
 
@@ -218,17 +230,11 @@ export const fetchWithAuth = async (
         );
 
         if (response.status === 401) {
-          localStorage.removeItem("accessToken");
-          localStorage.removeItem("refreshToken");
-          localStorage.removeItem("userData");
-          setLoggedOut(true);
+          endSession();
           throw new Error("Authentication failed");
         }
       } else {
-        localStorage.removeItem("accessToken");
-        localStorage.removeItem("refreshToken");
-        localStorage.removeItem("userData");
-        setLoggedOut(true);
+        endSession();
         throw new Error("Authentication failed");
       }
     }

@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home, Trophy, Calendar, Bell, User, Users, LogOut, Play, IdCard } from "lucide-react";
+import { Home, Trophy, Calendar, Bell, User, Users, LogOut, Play, IdCard, MapPin } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 
 interface SidebarProps {
@@ -21,7 +21,8 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
     { name: "Tournaments", href: "/tournaments", icon: Trophy },
     { name: "Teams", href: "/teams", icon: Users },
     { name: "Cricket Board ID", href: "/player-id", icon: IdCard },
-    { name: "Bookings", href: "/booking/history", icon: Calendar },
+    { name: "Book a court", href: "/complexes", icon: MapPin },
+    { name: "Bookings", href: "/bookings", icon: Calendar },
     { name: "Notifications", href: "/notifications", icon: Bell, badge: unreadNotificationsCount },
     { name: "Profile", href: "/profile", icon: User },
   ];

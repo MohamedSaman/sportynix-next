@@ -96,11 +96,11 @@ export default function TrustSection() {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section className="relative w-full overflow-hidden py-32 lg:py-40 bg-[#18181B]">
-      {/* Background Decoration */}
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
-        <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+    <section className="relative overflow-hidden py-24 lg:py-32" style={{ background: "linear-gradient(180deg, var(--surface-2) 0%, var(--surface-3) 100%)" }}>
+      {/* Background */}
+      <div className="absolute inset-0">
+        <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[var(--brand-primary)]/30 to-transparent" />
+        <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[var(--brand-secondary)]/30 to-transparent" />
       </div>
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -110,13 +110,13 @@ export default function TrustSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-16 flex flex-col items-center"
+          className="text-center mb-16"
         >
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
             Trusted by{" "}
             <span className="text-gradient">Players & Venues</span>
           </h2>
-          <p className="text-gray-400 text-lg max-w-2xl mx-auto">
+          <p className="theme-text-secondary mx-auto max-w-2xl text-lg">
             Join thousands of players and venues using Sportynix to manage bookings and leagues
           </p>
         </motion.div>
@@ -157,7 +157,7 @@ export default function TrustSection() {
                   isInView={isInView}
                 />
               </div>
-              <p className="text-gray-400 text-sm lg:text-base">
+              <p className="theme-text-secondary text-sm lg:text-base">
                 {stat.label}
               </p>
             </motion.div>
@@ -172,14 +172,14 @@ export default function TrustSection() {
           transition={{ duration: 0.6, delay: 0.4 }}
           className="mt-16 text-center"
         >
-          <p className="text-sm text-gray-500 uppercase tracking-widest mb-8">
+          <p className="theme-text-muted mb-8 text-sm uppercase tracking-widest">
             Featured In
           </p>
           <div className="flex flex-wrap justify-center items-center gap-8 lg:gap-16 opacity-50">
             {["Webxkey", "Forbes", "ESPN", "Wired", "The Verge"].map((brand) => (
               <span 
                 key={brand}
-                className="text-xl lg:text-2xl font-bold text-gray-400"
+                className="theme-text-secondary text-xl font-bold lg:text-2xl"
               >
                 {brand}
               </span>

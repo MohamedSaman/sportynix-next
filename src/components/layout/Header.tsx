@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Bell, Sun, Moon, LogOut, User as UserIcon, IdCard, Menu } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
-import { useTheme } from "@/contexts/ThemeContext";
+import { useTheme } from "@/components/theme/ThemeProvider";
 
 interface HeaderProps {
   onToggleSidebar?: () => void;
@@ -32,7 +32,7 @@ export const Header: React.FC<HeaderProps> = ({ onToggleSidebar }) => {
   const handleLogout = async () => {
     try {
       await logout();
-      router.push("/welcome");
+      router.push("/auth/sign-in");
     } catch (error) {
       console.error("Logout failed", error);
     }

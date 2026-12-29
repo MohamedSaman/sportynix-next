@@ -87,7 +87,7 @@ export default function AboutClient() {
   return (
     <>
       <Navbar />
-      <main className="bg-[#0F172A] pt-20">
+      <main className="theme-surface-3 theme-text-primary pt-20">
         {/* Hero Section */}
         <section className="relative py-20 lg:py-32 overflow-hidden">
           <div className="absolute inset-0">
@@ -109,7 +109,7 @@ export default function AboutClient() {
                 Book. Play.{" "}
                 <span className="text-gradient">Connect.</span>
               </h1>
-              <p className="text-xl text-gray-400 leading-relaxed">
+              <p className="theme-text-secondary text-xl leading-relaxed">
                 Sportynix is your all-in-one platform for discovering indoor sports venues, booking slots instantly, managing teams, and connecting with the sports community.
               </p>
             </motion.div>
@@ -117,7 +117,7 @@ export default function AboutClient() {
         </section>
 
         {/* Story Section */}
-        <section className="py-20 bg-[#0A0F1C]">
+        <section className="theme-surface-2 py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <motion.div
@@ -127,7 +127,7 @@ export default function AboutClient() {
                 transition={{ duration: 0.6 }}
               >
                 <h2 className="text-3xl sm:text-4xl font-bold mb-6">Our Story</h2>
-                <div className="space-y-4 text-gray-400 leading-relaxed">
+                <div className="theme-text-secondary space-y-4 leading-relaxed">
                   <p>
                     Sportynix started with a simple frustration: finding and booking indoor sports venues was way too complicated. Endless phone calls, uncertain availability, and no easy way to coordinate with teammates.
                   </p>
@@ -171,7 +171,7 @@ export default function AboutClient() {
               className="text-center mb-16"
             >
               <h2 className="text-3xl sm:text-4xl font-bold mb-4">What We Offer</h2>
-              <p className="text-gray-400 text-lg max-w-2xl mx-auto">
+              <p className="theme-text-secondary mx-auto max-w-2xl text-lg">
                 Everything you need to enjoy indoor sports
               </p>
             </motion.div>
@@ -190,7 +190,7 @@ export default function AboutClient() {
                     <feature.icon className="w-7 h-7 text-[var(--brand-primary)]" />
                   </div>
                   <h3 className="text-xl font-semibold mb-2">{feature.title}</h3>
-                  <p className="text-gray-400 text-sm">{feature.description}</p>
+                  <p className="theme-text-secondary text-sm">{feature.description}</p>
                 </motion.div>
               ))}
             </div>
@@ -198,7 +198,7 @@ export default function AboutClient() {
         </section>
 
         {/* Values Section */}
-        <section className="py-20 bg-[#0A0F1C]">
+        <section className="theme-surface-2 py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -207,7 +207,7 @@ export default function AboutClient() {
               className="text-center mb-16"
             >
               <h2 className="text-3xl sm:text-4xl font-bold mb-4">Our Values</h2>
-              <p className="text-gray-400 text-lg max-w-2xl mx-auto">
+              <p className="theme-text-secondary mx-auto max-w-2xl text-lg">
                 The principles that guide everything we do
               </p>
             </motion.div>
@@ -232,7 +232,7 @@ export default function AboutClient() {
                     <value.icon className="w-7 h-7" style={{ color: value.color }} />
                   </div>
                   <h3 className="text-xl font-semibold mb-2">{value.title}</h3>
-                  <p className="text-gray-400 text-sm">{value.description}</p>
+                  <p className="theme-text-secondary text-sm">{value.description}</p>
                 </motion.div>
               ))}
             </div>
@@ -259,7 +259,7 @@ export default function AboutClient() {
                   <div className="text-4xl lg:text-5xl font-bold text-gradient mb-2">
                     {stat.value}
                   </div>
-                  <div className="text-gray-400">{stat.label}</div>
+                  <div className="theme-text-secondary">{stat.label}</div>
                 </motion.div>
               ))}
             </div>
@@ -267,7 +267,7 @@ export default function AboutClient() {
         </section>
 
         {/* App Features Highlight */}
-        <section className="py-20 bg-[#0A0F1C]">
+        <section className="theme-surface-2 py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -276,7 +276,7 @@ export default function AboutClient() {
               className="text-center mb-12"
             >
               <h2 className="text-3xl sm:text-4xl font-bold mb-4">Key App Features</h2>
-              <p className="text-gray-400 text-lg max-w-2xl mx-auto">
+              <p className="theme-text-secondary mx-auto max-w-2xl text-lg">
                 Designed for the best indoor sports experience
               </p>
             </motion.div>
@@ -317,7 +317,7 @@ export default function AboutClient() {
                   className="p-6 rounded-xl glass"
                 >
                   <h3 className="text-lg font-semibold mb-2">{feature.title}</h3>
-                  <p className="text-gray-400 text-sm">{feature.description}</p>
+                  <p className="theme-text-secondary text-sm">{feature.description}</p>
                 </motion.div>
               ))}
             </div>
@@ -325,7 +325,7 @@ export default function AboutClient() {
         </section>
 
         {/* Team Section */}
-        <section className="py-20 bg-[#0F172A]">
+        <section className="theme-surface-3 py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -334,7 +334,7 @@ export default function AboutClient() {
               className="text-center mb-16"
             >
               <h2 className="text-3xl sm:text-4xl font-bold mb-4">Meet the Team</h2>
-              <p className="text-gray-400 text-lg max-w-2xl mx-auto">
+              <p className="theme-text-secondary mx-auto max-w-2xl text-lg">
                 The passionate individuals behind the Sportynix revolution
               </p>
             </motion.div>
@@ -364,7 +364,7 @@ export default function AboutClient() {
                     <div className="absolute bottom-0 left-0 right-0 p-6">
                       <h3 className="text-xl font-bold text-white mb-1">{member.name}</h3>
                       <p className="text-[var(--brand-primary)] text-sm font-medium mb-3">{member.role}</p>
-                      <p className="text-gray-400 text-xs line-clamp-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                      <p className="theme-text-secondary line-clamp-2 text-xs opacity-0 transition-opacity duration-300 group-hover:opacity-100">
                         {member.bio}
                       </p>
                     </div>

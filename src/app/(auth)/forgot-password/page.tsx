@@ -251,7 +251,7 @@ export default function ForgotPasswordPage() {
             </form>
 
             <div className="auth-footer mt-lg">
-              <Link href="/signin" className="back-link-btn">
+              <Link href="/auth/sign-in" className="back-link-btn">
                 <ArrowLeft size={16} />
                 <span>Back to Sign In</span>
               </Link>
@@ -426,7 +426,7 @@ export default function ForgotPasswordPage() {
               </p>
             </div>
 
-            <Link href="/signin" className="btn btn-primary btn-full btn-lg mt-lg">
+            <Link href="/auth/sign-in" className="btn btn-primary btn-full btn-lg mt-lg">
               Go to Sign In
             </Link>
           </div>

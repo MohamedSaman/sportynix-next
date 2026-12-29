@@ -33,7 +33,7 @@ export default function ProfilePage() {
     if (confirm("Are you sure you want to sign out of Sportynix?")) {
       try {
         await logout();
-        router.push("/welcome");
+        router.push("/auth/sign-in");
       } catch (err) {
         console.error("Logout failed", err);
       }

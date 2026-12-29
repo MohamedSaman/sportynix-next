@@ -1,6 +1,17 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Addresses used by the first web app version
+  async redirects() {
+    return [
+      { source: "/signin", destination: "/auth/sign-in", permanent: false },
+      { source: "/signup", destination: "/auth/register", permanent: false },
+      { source: "/welcome", destination: "/auth", permanent: false },
+      { source: "/booking", destination: "/complexes", permanent: false },
+      { source: "/booking/history", destination: "/bookings", permanent: false },
+      { source: "/venues/:id", destination: "/complexes/:id", permanent: false },
+    ];
+  },
   images: {
     remotePatterns: [
       {

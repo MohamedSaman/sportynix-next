@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
-import { ThemeProvider } from "@/contexts/ThemeContext";
 import { AuthProvider } from "@/contexts/AuthContext";
+import { LoadingOverlayProvider } from "@/components/ui/LoadingOverlayProvider";
+import { ThemeProvider } from "@/components/theme/ThemeProvider";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
@@ -96,11 +97,11 @@ export default function RootLayout({
         <meta name="twitter:image" content="https://sportynix.com/og-image.png" />
         <meta name="theme-color" content="#0F172A" />
       </head>
-      <body className={`${inter.variable} font-sans antialiased`} suppressHydrationWarning>
+      <body className={`${inter.variable} font-sans antialiased`}>
         <ThemeProvider>
-          <AuthProvider>
-            {children}
-          </AuthProvider>
+          <LoadingOverlayProvider>
+            <AuthProvider>{children}</AuthProvider>
+          </LoadingOverlayProvider>
         </ThemeProvider>
       </body>
     </html>

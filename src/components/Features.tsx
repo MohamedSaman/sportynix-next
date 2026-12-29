@@ -8,7 +8,8 @@ import {
   Brain, 
   Trophy,
   Zap,
-  Target
+  Target,
+  Gavel
 } from "lucide-react";
 
 const features = [
@@ -53,6 +54,13 @@ const features = [
     description: "Earn points for bookings and participation; redeem rewards or free bookings.",
     color: "#EC4899",
     gradient: "from-pink-500/20 to-rose-500/20"
+  },
+  {
+    icon: Gavel,
+    title: "Live Auction Boards",
+    description: "Run league player auctions from the app and let web users follow every bid live on a public board.",
+    color: "#315EFB",
+    gradient: "from-blue-500/20 to-indigo-500/20"
   }
 ];
 
@@ -83,10 +91,10 @@ export default function Features() {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section id="features" className="relative w-full overflow-hidden py-32 lg:py-40 bg-[#18181B]">
-      {/* Background Glow */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-[var(--brand-primary)] opacity-[0.03] blur-[100px] rounded-full pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent pointer-events-none" />
+    <section id="features" className="relative py-24 lg:py-32 overflow-hidden">
+      {/* Background */}
+      <div className="absolute inset-0 theme-surface-2" />
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-[var(--brand-primary)] opacity-[0.03] blur-[100px] rounded-full" />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
@@ -109,7 +117,7 @@ export default function Features() {
             Everything You Need to{" "}
             <span className="text-gradient">Excel</span>
           </h2>
-          <p className="text-gray-400 text-lg max-w-2xl mx-auto">
+          <p className="theme-text-secondary text-lg max-w-2xl mx-auto">
             Powerful tools designed to track, analyze, and improve your athletic performance
           </p>
         </motion.div>
@@ -139,10 +147,10 @@ export default function Features() {
               </div>
 
               {/* Content */}
-              <h3 className="text-xl font-semibold mb-3 text-white group-hover:text-[var(--brand-primary)] transition-colors">
+              <h3 className="theme-text-primary text-xl font-semibold mb-3 group-hover:text-[var(--brand-primary)] transition-colors">
                 {feature.title}
               </h3>
-              <p className="text-gray-400 leading-relaxed">
+              <p className="theme-text-secondary leading-relaxed">
                 {feature.description}
               </p>
 
